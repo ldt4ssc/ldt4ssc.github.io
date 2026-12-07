@@ -5,11 +5,10 @@ title: Open calls
 # Open calls
 
 !!! info "Fourth open call"
-    **A fourth open call is now open!** Please check it out [here](https://ldt4ssc.eu/call-four/). Apply by **January 25th 2027**.
+    **A fourth open call is now open!** It includes [**Work Strand 1**](ws1.md): Interconnecting existing LDTs. Please check it out [here](https://ldt4ssc.eu/call-four/). Apply by **January 25th 2027**.
 
 !!! info "Three previous call rounds"
-    The third and final round closed on **13 July 2026**. This page is kept as a record of what
-    the calls asked for — useful to awarded pilots re-reading their commitments, and to anyone
+    The third round closed on **13 July 2026**. Requirements of previous open calls are kept in this page, useful to awarded pilots re-reading their commitments, and to anyone
     tracing how the pilot portfolio was assembled.
 
     Obligations that continue through implementation are collected on the

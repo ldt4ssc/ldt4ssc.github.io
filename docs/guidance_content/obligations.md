@@ -5,11 +5,10 @@ title: Pilot obligations
 # Pilot obligations
 
 What an awarded pilot has to do, build, assess and publish during implementation — gathered
-from the Call for Pilots Manuals and grouped by theme rather than by call section, so you can
-find an obligation by what it concerns rather than by where it appeared in the call text.
+from the Call for Pilots Manuals and grouped by theme.
 
 !!! pilot "Reading the codes"
-    **Rq** = requirement (binding) · **Rc** = recommendation (expected, not binding).
+    **Rq** = requirement (binding) · **Rc** = recommendation (expected).
 
     **Codes differ between work strands.** The interoperability self-assessment is Rq18 in WS2
     and WS3, while Rq18 in WS1 covers MIMs Plus engagement. Always read the code together with
@@ -67,7 +66,7 @@ The technical commitments every pilot makes, whichever strand it is in.
 | **Interoperability self-assessment, score ≥3** by project end | — | Rq18 | Rq18 |
 | Deploy a **SIMPL-Open Agent** (Governance Authority Agent) | Rq14 | — | — |
 
-!!! pilot "The ISAQ is a condition for payment"
+!!! pilot "The ISAQ"
     Complete the **Interoperability Self-Assessment Questionnaire** during **months 1–2** and
     again in the **second reporting period**. It is a predefined Pilot Deliverable, and
     **a final score above three is a condition for payment**. Submit the completed Excel file
@@ -104,7 +103,7 @@ steps.
 
 ## Share back
 
-Openness is a binding commitment, not an aspiration.
+Openness as a commitment.
 
 | Obligation | WS1 | WS2 | WS3 |
 |---|---|---|---|

@@ -2,11 +2,12 @@
 title: Pilot Guidance
 ---
 
+!!! info "Fourth open call"
+    **A fourth open call is now open!** It includes [**Work Strand 1**](ws1.md): Interconnecting existing LDTs. Please check it out [here](https://ldt4ssc.eu/call-four/). Apply by **January 25th 2027**.
+
 # Pilot Guidance
 
-The open calls are closed and the pilots are building. This section carries everything a pilot
-needs from that point on — what to build, how to build it so it connects, and what has to be
-delivered — alongside an archive of what the calls originally asked for.
+This section carries what pilots need throughout their journey — what to build, how to build it so it connects, and what has to be delivered — alongside an archive of previous open call requirements.
 
 ![The LDT4SSC growth concept: pilots build local twins, connect them, and feed reusable assets back to the ecosystem.](../assets/images/Growth_concept.jpg){ width="100%" }
 
@@ -81,16 +82,15 @@ delivered — alongside an archive of what the calls originally asked for.
     Codes differ between strands, so read your own column. For binding wording, go to the
     [Call for Pilots Manual](open-calls.md#call-for-pilots-manuals).
 
-    The two deadlines most often missed:
+    Two key deadlines:
 
-    - the **ISAQ** in months 1–2 *and* again in the second reporting period — a final score
-      above three is a **condition for payment**;
+    - the **ISAQ** in months 1–2 *and* again in the second reporting period;
     - **packaging and publishing** assets, which is far cheaper done continuously than at the
       end.
 
 === "I am looking for the call requirements"
 
-    The calls are closed, but the full reference is archived:
+    Full reference for all open calls is archived:
     **[open calls](open-calls.md)** for consortium conditions, financial rules and timelines,
     and the per-strand cheat sheets for the detailed breakdowns —
     [WS1](ws1.md) · [WS2](ws2.md) · [WS3](ws3.md).

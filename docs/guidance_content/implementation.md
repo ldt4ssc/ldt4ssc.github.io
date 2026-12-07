@@ -4,15 +4,11 @@ title: Implementation Guidance
 
 # Implementation Guidance
 
-The open calls are closed and pilots are moving from *being selected* to *building*. This
-page is the entry point for that phase: it brings the **methodology**, the **technical
-resources**, and the **LDT Interoperability Blueprint** into a single route from a use case
+This page is the entry point for the pilots' *building* phase: it brings the **methodology**, the **technical resources**, and the **LDT Interoperability Blueprint** into a single route from a use case
 on paper to a working, interoperable Local Digital Twin.
 
 Where the [Resources](../resources_content/index.md) section is a *library* — a
-catalogue of standards, tools and frameworks to draw from — this page is the *assembly
-instructions*: which pieces to pick up, in what order, and how they fit together for each
-work strand.
+catalogue of standards, tools, methodologies and frameworks to draw from — this page brings them together with reference workflows linking to the [**Blueprint**](../../blueprint/).
 
 
 ## Start here
@@ -106,11 +102,8 @@ feeds into and draws from.
 
 </div>
 
-!!! info "The Blueprint is being written **with** pilots, not handed **to** them"
-    The [LDT Interoperability Blueprint](../../blueprint/) is a **living, work-in-progress
-    document, co-created with the pilots**. It is deliberately not finished: the building
-    blocks, workflows and reference architectures in it are refined as pilots hit real
-    obstacles and report back what worked.
+!!! info "The Blueprint is being written **with** pilots"
+    The [LDT Interoperability Blueprint](../../blueprint/) is a **living, work-in-progress document, co-created with the pilots**. It is deliberately not finished: the building blocks, workflows and reference architectures in it are refined as pilots hit real obstacles and report back what worked.
 
     What this means for you, concretely:
 
