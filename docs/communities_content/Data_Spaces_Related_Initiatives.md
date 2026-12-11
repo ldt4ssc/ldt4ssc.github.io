@@ -1,3 +1,12 @@
+---
+id: page:data-spaces
+type: ldt4ssc:HubPage
+dcterms:title: Data Spaces
+dcterms:description: >-
+  Data Spaces are collaborative ecosystems that enable secure and trusted sharing of data across sectors and domains.
+dcat:resource: [res:dssc-blueprint, res:simpl-open]
+---
+
 # Data Spaces Related Initiatives
 
 **Data Spaces** are collaborative ecosystems that enable secure and trusted sharing of data across sectors and domains.  

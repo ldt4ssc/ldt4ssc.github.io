@@ -1,0 +1,371 @@
+{
+  "removed": [
+    {
+      "id": "res:eu-ldt-data-platform",
+      "title": "EU LDT Data Platform"
+    },
+    {
+      "id": "res:eu-ldt-integrated-environment",
+      "title": "EU LDT Integrated Environment"
+    },
+    {
+      "id": "res:kubeflow",
+      "title": "Kubeflow"
+    },
+    {
+      "id": "res:ngsi-ld-to-postgresql",
+      "title": "NGSI-LD to PostgreSQL"
+    },
+    {
+      "id": "res:onnx",
+      "title": "ONNX"
+    },
+    {
+      "id": "res:tdt",
+      "title": "TDT"
+    },
+    {
+      "id": "res:tractus-x",
+      "title": "Tractus-X"
+    },
+    {
+      "id": "res:unity-ml-agents",
+      "title": "Unity ML-Agents"
+    }
+  ],
+  "no_main_link": [
+    {
+      "id": "res:cim",
+      "title": "CIM"
+    },
+    {
+      "id": "res:etsi-tc-data",
+      "title": "ETSI TC Data"
+    },
+    {
+      "id": "res:iso-10303-step",
+      "title": "ISO 10303 STEP"
+    },
+    {
+      "id": "res:kubeedge",
+      "title": "KubeEdge"
+    },
+    {
+      "id": "res:mapbox",
+      "title": "Mapbox"
+    },
+    {
+      "id": "res:microshift",
+      "title": "MicroShift"
+    },
+    {
+      "id": "res:ng-eif",
+      "title": "NG-EIF"
+    },
+    {
+      "id": "res:openid",
+      "title": "OpenID"
+    },
+    {
+      "id": "res:power-bi",
+      "title": "Power BI"
+    },
+    {
+      "id": "res:siopv2",
+      "title": "SIOPv2"
+    },
+    {
+      "id": "res:flash-diagnostics-of-a-websites-accessibility",
+      "title": "Flash Diagnostics of a Websites accessibility"
+    },
+    {
+      "id": "res:practical-legal-guide",
+      "title": "Practical Legal Guide"
+    }
+  ],
+  "unmatched_publishers": [],
+  "layer_building_block": [
+    {
+      "id": "res:ai-technical-sandbox",
+      "layer": "Analytics",
+      "building_block": [
+        "bb:analysis"
+      ]
+    },
+    {
+      "id": "res:bim",
+      "layer": "Data sources",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:cesium-for-unreal",
+      "layer": "Visualisation",
+      "building_block": [
+        "bb:visualisation"
+      ]
+    },
+    {
+      "id": "res:cityjson",
+      "layer": "Data sources",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:community-solid-server",
+      "layer": "Data sources",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:dcat",
+      "layer": "Connectivity",
+      "building_block": [
+        "bb:data-exchange"
+      ]
+    },
+    {
+      "id": "res:dcp",
+      "layer": "Connectivity",
+      "building_block": [
+        "bb:data-exchange"
+      ]
+    },
+    {
+      "id": "res:edc",
+      "layer": "Data acquisition",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:edc-community-edition-by-sovity",
+      "layer": "Data acquisition",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:fiware-idas",
+      "layer": "Data sources",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:fuseki",
+      "layer": "Data acquisition",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:jitsi-meet",
+      "layer": "Decision-making",
+      "building_block": [
+        "bb:decision-making"
+      ]
+    },
+    {
+      "id": "res:matomo",
+      "layer": "Visualisation",
+      "building_block": [
+        "bb:visualisation"
+      ]
+    },
+    {
+      "id": "res:ogc-apis",
+      "layer": "Data sources",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:openbim",
+      "layer": "Connectivity",
+      "building_block": [
+        "bb:data-exchange"
+      ]
+    },
+    {
+      "id": "res:stardog",
+      "layer": "Data acquisition",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:three-js",
+      "layer": "Visualisation",
+      "building_block": [
+        "bb:visualisation"
+      ]
+    },
+    {
+      "id": "res:timescaledb",
+      "layer": "Data acquisition",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:virtuoso",
+      "layer": "Data acquisition",
+      "building_block": [
+        "bb:data-acquisition"
+      ]
+    },
+    {
+      "id": "res:eu-ldt-use-case-and-scenarios",
+      "layer": "Decision-making",
+      "building_block": [
+        "bb:decision-making"
+      ]
+    }
+  ],
+  "dropped_ids": [],
+  "written_description": [
+    {
+      "id": "res:ai-act-single-information-platform",
+      "title": "AI Act Single Information Platform",
+      "description": "The European Commission's online platform on the AI Act, with its service desk and tools to help organisations understand and apply the regulation."
+    }
+  ],
+  "origin_unmatched": [],
+  "origin_skipped": [
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT AI Notebook",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT City Innovation Planner",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Data Modeller",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Data Platform",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Data Space Ready",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Federated Learning",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Identity Management",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Integrated Environment",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Marketplace",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Participate",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Play & Visualise",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "EU LDT Toolbox",
+      "title": "EU LDT Use Case & Scenarios",
+      "why": "no page for this Origin"
+    },
+    {
+      "origin": "LDT4SSC",
+      "title": "ISAQ",
+      "why": "no page: leave out, list in the report"
+    },
+    {
+      "origin": "LDT4SSC",
+      "title": "LDT4SSC Pilot Project Repository",
+      "why": "no page: leave out, list in the report"
+    },
+    {
+      "origin": "LDT4SSC",
+      "title": "The Common Interoperability Blueprint",
+      "why": "no page: leave out, list in the report"
+    }
+  ],
+  "origin_fetch": [
+    "Fetched the live library sheet: https://docs.google.com/spreadsheets/d/e/2PACX-1vTO6rJ2HcNnnLBsvb_N-_Wo3tfvcWp2oGEwvUDPmfROGPk72kMClBq8M_qzXweyM-_MaJ62BITMJp1Z/pub?gid=0&single=true&output=csv"
+  ],
+  "demonstrator": {
+    "kept": [
+      "res:ngsi-ld",
+      "res:stellio",
+      "res:openstreetmap",
+      "res:open-meteo",
+      "res:timescaledb",
+      "res:postgis",
+      "res:grafana"
+    ],
+    "not records": [
+      "res:echarts"
+    ]
+  },
+  "unmatched_labels": [],
+  "counts": [
+    [
+      "organisations",
+      150
+    ],
+    [
+      "resources added from new_resources.csv",
+      50
+    ],
+    [
+      "resources updated from new_resources.csv",
+      8
+    ],
+    [
+      "resources",
+      284
+    ],
+    [
+      "resources that are tests (new)",
+      15
+    ],
+    [
+      "glossary terms",
+      168
+    ],
+    [
+      "open calls",
+      2
+    ],
+    [
+      "demonstrators",
+      1
+    ],
+    [
+      "Hub page records",
+      8
+    ]
+  ]
+}

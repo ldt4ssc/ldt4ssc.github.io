@@ -1,3 +1,14 @@
+---
+id: page:technical-resources
+type: ldt4ssc:HubPage
+dcterms:title: Technical Resources
+dcterms:description: >-
+  These technical resources offer pilots and community stakeholders a curated overview of the standards, tools,
+  frameworks, and implementations that permeate interoperable and scalable Local Digital Twin deployments in the
+  LDT4SSC project.
+dcterms:audience: [aud:technical]
+---
+
 # Technical Resources
 
 !!! tip "On this page"

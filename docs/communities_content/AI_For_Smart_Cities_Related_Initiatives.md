@@ -1,3 +1,13 @@
+---
+id: page:ai-for-smart-cities
+type: ldt4ssc:HubPage
+dcterms:title: AI for Smart Cities
+dcterms:description: >-
+  Artificial Intelligence is a critical enabler for smart cities, powering decision support, predictive analytics,
+  and adaptive services for citizens and infrastructure.
+dcat:resource: [res:ai-technical-sandbox, res:fairgame]
+---
+
 **Artificial Intelligence** is a critical enabler for smart cities, powering decision support, predictive analytics, and adaptive services for citizens and infrastructure. In the LDT4SCC context, AI initiatives provide the intelligence layer that enhances the usability and impact of local digital twins, ensuring they can support real-time monitoring, planning, and policy evaluation.
 Some initiatives that are useful and are related to LDT4SCC and can provide important information and resources are:
 

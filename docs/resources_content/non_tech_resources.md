@@ -1,3 +1,13 @@
+---
+id: page:non-technical-resources
+type: ldt4ssc:HubPage
+dcterms:title: Non-technical Resources
+dcterms:description: >-
+  These non-technical resources provide practical guidance for the organisational, strategic, legal, and governance
+  aspects of the pilot journey.
+dcterms:audience: [aud:non-technical]
+---
+
 # Non-technical Resources
 
 !!! tip "On this page"

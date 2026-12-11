@@ -1,3 +1,12 @@
+---
+id: page:local-digital-twins
+type: ldt4ssc:HubPage
+dcterms:title: Local Digital Twins
+dcterms:description: >-
+  Local Digital Twins (LDTs) are virtual replicas of physical assets, infrastructures, or urban systems, enabling
+  simulation, monitoring, and scenario testing.
+---
+
 # Local Digital Twins Related Initiatives
 
 **Local Digital Twins (LDTs)** are virtual replicas of physical assets, infrastructures, or urban systems, enabling simulation, monitoring, and scenario testing.  

@@ -1,3 +1,11 @@
+---
+id: page:interoperability-and-mims
+type: ldt4ssc:HubPage
+dcterms:title: Interoperability & MIMs
+dcterms:description: Interoperability ensures cities can integrate diverse digital solutions.
+dcat:resource: [res:eira, res:interoperability-test-bed]
+---
+
 # Interoperability and MIMs Plus Related Initiatives  
 
 Interoperability ensures cities can integrate diverse digital solutions.  

@@ -1,3 +1,12 @@
+---
+id: page:citiverse
+type: ldt4ssc:HubPage
+dcterms:title: CitiVerse
+dcterms:description: >-
+  The Citiverse extends Local Digital Twins into immersive, citizen-centric environments, blending metaverse technologies
+  with urban data and services.
+---
+
 The **Citiverse** extends Local Digital Twins into immersive, citizen-centric environments, blending metaverse technologies with urban data and services.  
 These initiatives promote participatory governance, citizen engagement, and innovative service design.  
 
