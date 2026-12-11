@@ -1,0 +1,4 @@
+# Names never linked automatically to a record, one per line, as written in the record's title or
+# other names (skos:altLabel). Matching is case-insensitive here. Lines starting with # are comments.
+# Used by scripts/kb/kblib.py, so the pages and the graph agree. `kb.py check-links --internal` lists
+# the names that are already left unlinked because several records share them.

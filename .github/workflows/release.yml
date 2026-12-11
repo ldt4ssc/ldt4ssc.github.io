@@ -1,0 +1,59 @@
+name: Knowledge Base release
+
+# Tag a release as kb-YYYY.MM (for example kb-2027.01). Zenodo archives each GitHub release with a DOI
+# once an organisation owner has switched on its GitHub integration for this repository.
+on:
+  push:
+    tags:
+      - 'kb-[0-9][0-9][0-9][0-9].[0-9][0-9]'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r scripts/requirements.txt
+
+      - name: Build the Knowledge Base
+        run: python scripts/kb/kb.py build
+
+      - name: Write the release notes
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          previous=$(git tag --list 'kb-*' --sort=-creatordate | grep -v "^${tag}$" | head -1)
+          {
+            echo "LDT4SSC Knowledge Base, release ${tag}."
+            echo
+            sed -n '5p' kb/INDEX.md
+            echo
+            echo "Attached: the graph (kb.ttl, kb.jsonld), the DCAT-AP catalogue (catalogue.ttl), the lists (vocab.ttl),"
+            echo "the ontology and shapes (ldt4ssc.ttl, shapes.ttl) and the pilot.yaml schema (pilot-v2.schema.json)."
+            echo "Licence: CC BY-SA 4.0. Browse it at https://knowledgehub.ldt4ssc.eu/."
+            echo
+            if [ -n "$previous" ]; then
+              echo "## Changes to kb/ since ${previous}"
+              echo
+              git log --no-merges --format='- %s' "${previous}..${tag}" -- kb/ | grep -v 'chore(aggregator)' | head -200
+            fi
+          } > "$RUNNER_TEMP/notes.md"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "Knowledge Base ${GITHUB_REF_NAME#kb-}" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            docs/kb/kb.ttl docs/kb/kb.jsonld docs/kb/catalogue.ttl docs/kb/vocab.ttl \
+            kb/model/ldt4ssc.ttl kb/model/shapes.ttl kb/model/pilot-v2.schema.json

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use the LDT4SSC Knowledge Base, please cite it as below."
+type: dataset
+title: "LDT4SSC Knowledge Base"
+abstract: >-
+  The Knowledge Base of the LDT4SSC project (Local Digital Twins for Smart and Sustainable Communities):
+  a linked graph of standards, tools, services, data, methodologies and tests for Local Digital Twins,
+  with the organisations that publish them, the project's pilots, their use cases and test results,
+  and a glossary. Published as Markdown records, RDF (Turtle and JSON-LD) and a DCAT-AP catalogue.
+authors:
+  - name: "LDT4SSC project consortium"
+    website: "https://ldt4ssc.eu/"
+license: CC-BY-SA-4.0
+url: "https://knowledgehub.ldt4ssc.eu/"
+repository-code: "https://github.com/ldt4ssc/ldt4ssc.github.io"
+keywords:
+  - local digital twins
+  - smart cities
+  - interoperability
+  - knowledge graph
+  - DCAT-AP

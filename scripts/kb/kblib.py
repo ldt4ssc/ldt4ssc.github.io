@@ -329,3 +329,548 @@ def record_file_for(curie: str) -> Path | None:
         if p.exists():
             return p
     return None
+
+
+# ---------------------------------------------------------------------------
+# The whole Knowledge Base
+# ---------------------------------------------------------------------------
+
+class KnowledgeBase:
+    """Records, Hub pages, other site pages (as documents), pilot updates and the lists."""
+
+    def __init__(self):
+        from rdflib import Graph
+
+        self.records = load_records()
+        all_pages = load_pages()
+        self.pages = [p for p in all_pages if p.kind == "page"]
+        self.documents = [p for p in all_pages if p.kind == "document"]
+        pilot_ids = {r.id for r in self.records if r.type == "ldt4ssc:Pilot"}
+        self.updates = load_updates(pilot_ids)
+        self.by_id: dict[str, Record] = {}
+        for r in self.records + self.pages + self.updates:
+            self.by_id.setdefault(r.id, r)
+        self.by_file = {r.path.resolve(): r for r in self.records}
+        self.vocab = Graph()
+        for p in sorted(VOCAB.glob("*.ttl")):
+            self.vocab.parse(p)
+        self.vocab_ids = {compact(str(s)) for s in self.vocab.subjects() if not hasattr(s, "n3") or str(s).startswith("http")}
+        self._labels = None
+
+    def all_subjects(self) -> list[Record]:
+        return self.records + self.pages + self.updates + self.documents
+
+    def resolves(self, curie: str) -> bool:
+        return curie in self.by_id or curie in self.vocab_ids
+
+    def label(self, curie_or_iri: str) -> str:
+        """A record's title, or a list value's label."""
+        cid = compact(curie_or_iri) if curie_or_iri.startswith("http") else curie_or_iri
+        if cid in self.by_id:
+            return self.by_id[cid].title
+        if self._labels is None:
+            from rdflib.namespace import SKOS
+            self._labels = {compact(str(s)): str(o) for s, o in self.vocab.subject_objects(SKOS.prefLabel)}
+        return self._labels.get(cid, cid)
+
+    def pilot_of(self, r: Record) -> str | None:
+        """The pilot a harvested record belongs to (organisations: None, they may serve several)."""
+        if r.type == "ldt4ssc:Pilot":
+            return r.id
+        if r.kind == "update":
+            return r.extra["pilot"]
+        if r.type == "earl:Assertion":
+            return r.fields.get("earl:subject")
+        if r.type == "adms:Asset" and str(r.fields.get("dcterms:isPartOf", "")).startswith("pilot:"):
+            return r.fields["dcterms:isPartOf"]
+        for p in self.records:
+            if p.type == "ldt4ssc:Pilot" and r.id in p.values("dcterms:subject"):
+                return p.id
+        return None
+
+
+# ---------------------------------------------------------------------------
+# RDF
+# ---------------------------------------------------------------------------
+
+def _plain(v):
+    """YAML gives ints and booleans where people wrote text: the model only has text, ids and dates."""
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_plain(x) for x in v]
+    if isinstance(v, (bool, int, float)):
+        return str(v)
+    return v
+
+
+def jsonld_node(r: Record) -> dict:
+    if r.kind == "document":
+        return {"@id": r.id[1:-1], "@type": "http://xmlns.com/foaf/0.1/Document", "dcterms:title": r.title}
+    if r.kind == "update":
+        node = {k: _plain(v) for k, v in r.fields.items()}
+        node["id"] = expand(r.id)
+        node["pilot"] = expand(r.extra["pilot"])
+        node["@type"] = NS + "PilotUpdate"
+        return node
+    return {k: _plain(v) for k, v in r.fields.items() if k != "hub"}
+
+
+def records_graph(kb: KnowledgeBase):
+    """The records, Hub pages, other pages (as foaf:Document) and pilot updates, without the lists."""
+    from rdflib import Graph
+
+    g = Graph()
+    main = [jsonld_node(r) for r in kb.records + kb.pages + kb.documents]
+    g.parse(data=json.dumps({"@context": context()["@context"], "@graph": main}), format="json-ld")
+    if kb.updates:
+        upd = [jsonld_node(r) for r in kb.updates]
+        g.parse(data=json.dumps({"@context": update_context()["@context"], "@graph": upd}), format="json-ld")
+    bind_prefixes(g)
+    return g
+
+
+def bind_prefixes(g) -> None:
+    for p, ns in prefixes().items():
+        g.bind(p, ns, override=True)
+    g.bind("sh", "http://www.w3.org/ns/shacl#")
+
+
+# ---------------------------------------------------------------------------
+# Links in fields and texts
+# ---------------------------------------------------------------------------
+
+MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+
+
+def field_ids(value, path=""):
+    """(field path, id) for every compact id in a front matter value."""
+    if isinstance(value, dict):
+        for k, v in value.items():
+            yield from field_ids(v, f"{path}/{k}" if path else k)
+    elif isinstance(value, list):
+        for v in value:
+            yield from field_ids(v, path)
+    elif is_curie(value):
+        yield path, value
+
+
+def resolve_relative(src: Path, target: str) -> Path:
+    return (src.parent / target.split("#", 1)[0]).resolve()
+
+
+def check_links(kb: KnowledgeBase) -> list[dict]:
+    """Ids in fields, and links in texts: relative links to record files, and ids as link targets."""
+    found = []
+
+    def add(r, kind, value, message):
+        found.append({"id": r.id, "file": r.rel, "harvested": r.harvested, "kind": kind, "value": value,
+                      "message": message, "pilot": kb.pilot_of(r) if r.harvested else None})
+
+    for r in kb.records + kb.pages + kb.updates:
+        skip = {"id", "type", "hub"} if r.kind != "update" else {"type", "work_strand", "authors"}
+        for key, value in r.fields.items():
+            if key in skip:
+                continue
+            for path, cid in field_ids(value, key):
+                if not kb.resolves(cid):
+                    add(r, "field", f"{path}: {cid}", "id does not resolve to a record or a list value")
+        for m in MD_LINK_RE.finditer(strip_code(r.text)):
+            target = m.group(2)
+            if is_curie(target):
+                if not kb.resolves(target):
+                    add(r, "text", target, "link target id does not resolve")
+            elif r.kind == "record" and target.split("#", 1)[0].endswith(".md") and not re.match(r"^[a-z]+:", target):
+                if resolve_relative(r.path, target) not in kb.by_file:
+                    add(r, "text", target, "relative link does not lead to a record file")
+    return found
+
+
+_CODE_RE = re.compile(r"(^```.*?^```|^~~~.*?^~~~|`[^`\n]*`)", re.S | re.M)
+
+
+def strip_code(text: str) -> str:
+    return _CODE_RE.sub(lambda m: " " * len(m.group(0)), text)
+
+
+# ---------------------------------------------------------------------------
+# Validation (SHACL)
+# ---------------------------------------------------------------------------
+
+_COMPONENT_TEXT = {
+    "MinCountConstraintComponent": "missing",
+    "MaxCountConstraintComponent": "more than one value",
+    "ClassConstraintComponent": "value is not a record of the expected class",
+    "DatatypeConstraintComponent": "value has the wrong datatype",
+    "NodeKindConstraintComponent": "value has the wrong kind (id or text)",
+    "PatternConstraintComponent": "value does not match the expected pattern",
+    "NodeConstraintComponent": "value is not in the expected list",
+    "OrConstraintComponent": "value is not in the lists this field takes",
+    "QualifiedMinCountConstraintComponent": "no value of the expected list",
+    "HasValueConstraintComponent": "value not in the list",
+}
+
+
+def validate(data_graph, shapes_path: Path = MODEL / "shapes.ttl", extra_shapes: list[Path] = ()) -> list[dict]:
+    """Validate with pySHACL, no inference. Returns findings: focus, path, severity, message, value."""
+    from pyshacl import validate as shacl_validate
+    from rdflib import Graph, URIRef
+    from rdflib.namespace import RDF, SH
+
+    shapes = Graph().parse(shapes_path)
+    for p in extra_shapes:
+        shapes.parse(p)
+    _, results, _ = shacl_validate(data_graph, shacl_graph=shapes, inference="none", allow_warnings=True,
+                                   advanced=True, abort_on_first=False)
+    out = []
+    for res in results.subjects(RDF.type, SH.ValidationResult):
+        focus = results.value(res, SH.focusNode)
+        path = results.value(res, SH.resultPath)
+        severity = str(results.value(res, SH.resultSeverity)).rsplit("#", 1)[-1]
+        source = results.value(res, SH.sourceShape)
+        component = str(results.value(res, SH.sourceConstraintComponent)).rsplit("#", 1)[-1]
+        value = results.value(res, SH.value)
+        shape_msg = shapes.value(source, SH.message) if source is not None else None
+        name = shapes.value(source, SH.name) if source is not None else None
+        path_text = _path_text(results, path)
+        if shape_msg is not None:
+            message = str(shape_msg)
+        else:
+            what = _COMPONENT_TEXT.get(component, component)
+            if component == "MinCountConstraintComponent":
+                what = "missing (required)" if severity == "Violation" else "missing (recommended)"
+            message = f"{name or path_text}: {what}"
+        out.append({
+            "focus": compact(str(focus)) if isinstance(focus, URIRef) else str(focus),
+            "path": path_text, "severity": severity, "message": message,
+            "value": compact(str(value)) if value is not None else "",
+        })
+    return out
+
+
+def _path_text(g, path) -> str:
+    from rdflib import BNode
+    from rdflib.collection import Collection
+    if path is None:
+        return ""
+    if isinstance(path, BNode):
+        try:
+            return "/".join(compact(str(p)) for p in Collection(g, path))
+        except Exception:
+            return str(path)
+    return compact(str(path))
+
+
+# ---------------------------------------------------------------------------
+# What is derived
+# ---------------------------------------------------------------------------
+
+class Derived:
+    """Used by, roles, components, tests of each standard, adherence, and mentions."""
+
+    def __init__(self, kb: KnowledgeBase, mentions: dict[str, set[str]] | None = None):
+        from rdflib.namespace import DCTERMS, SKOS
+
+        self.kb = kb
+        v = kb.vocab
+        resources = [r for r in kb.records if r.type == "adms:Asset"]
+        self.used_by: dict[str, list[str]] = {}
+        for r in kb.records:
+            for target in r.values("dcterms:requires"):
+                self.used_by.setdefault(target, []).append(r.id)
+
+        # Roles: the collection of resource-type.ttl that holds the resource's type.
+        self.role_of_type = {compact(str(m)): compact(str(c)) for c, m in v.subject_objects(SKOS.member)
+                             if compact(str(c)).startswith("role:")}
+        self.role = {r.id: self.role_of_type.get(str(r.fields.get("dcterms:type", ""))) for r in resources}
+
+        # Components and the building blocks above them.
+        self.components = sorted({compact(str(s)) for s in v.subjects(SKOS.inScheme, None)
+                                  if compact(str(s)).startswith("comp:")})
+        broader = {}
+        for s, o in v.subject_objects(SKOS.broader):
+            broader.setdefault(compact(str(s)), []).append(compact(str(o)))
+        self.broader = broader
+        self.comp_bbs = {c: broader.get(c, []) for c in self.components}
+        self.comp_close = {c: [compact(str(o)) for o in v.objects(_iri(c), SKOS.closeMatch)] for c in self.components}
+        self.recommends = {c: [compact(str(o)) for o in v.objects(_iri(c), DCTERMS.conformsTo)] for c in self.components}
+
+        def ancestors(x):
+            seen, todo = set(), [x]
+            while todo:
+                for b in broader.get(todo.pop(), []):
+                    if b not in seen:
+                        seen.add(b)
+                        todo.append(b)
+            return seen
+
+        self.resource_components: dict[str, list[str]] = {}
+        for r in resources:
+            themes = r.values("dcat:theme")
+            comps = [t for t in themes if t.startswith("comp:")]
+            rtype = r.fields.get("dcterms:type", "")
+            for c in self.components:
+                if c in comps:
+                    continue
+                if rtype and rtype in self.comp_close[c]:
+                    comps.append(c)
+                elif self.role[r.id] == "role:standard" and r.id in self.recommends[c]:
+                    comps.append(c)
+                elif self.role[r.id] == "role:methodology":
+                    bbs = [t for t in themes if t.startswith("bb:")]
+                    above = {b for bb in self.comp_bbs[c] for b in {bb} | ancestors(bb)}
+                    if any(b in above for b in bbs):
+                        comps.append(c)
+            self.resource_components[r.id] = sorted(set(comps))
+
+        # Tests: resources in role:test, by the standards they check.
+        self.tests_of: dict[str, list[str]] = {}
+        for r in resources:
+            for std in r.values("dcterms:subject"):
+                self.tests_of.setdefault(std, []).append(r.id)
+
+        # Mentions (computed by the caller from the texts) and their reverse.
+        self.mentions = mentions or {}
+        self.mentioned_in: dict[str, set[str]] = {}
+        for src, targets in self.mentions.items():
+            for t in targets:
+                self.mentioned_in.setdefault(t, set()).add(src)
+
+        self.adherence = {p.id: self._adherence(p) for p in kb.records if p.type == "ldt4ssc:Pilot"}
+
+    def pilot_resources(self, pilot: Record) -> list[str]:
+        own = [r.id for r in self.kb.records if r.type == "adms:Asset" and r.fields.get("dcterms:isPartOf") == pilot.id]
+        return list(dict.fromkeys(pilot.values("dcterms:requires") + own))
+
+    def latest_results(self, pilot_id: str) -> dict[str, Record]:
+        """The latest test result per standard for a pilot."""
+        latest: dict[str, Record] = {}
+        for r in self.kb.records:
+            if r.type == "earl:Assertion" and r.fields.get("earl:subject") == pilot_id:
+                std = r.fields.get("earl:test")
+                date = str((r.fields.get("earl:result") or {}).get("dcterms:date", ""))
+                if std not in latest or date > str((latest[std].fields.get("earl:result") or {}).get("dcterms:date", "")):
+                    latest[std] = r
+        return latest
+
+    def _adherence(self, pilot: Record) -> dict[str, dict]:
+        res = self.pilot_resources(pilot)
+        latest = self.latest_results(pilot.id)
+        out = {}
+        for c in self.components:
+            counting = [r for r in res if c in self.resource_components.get(r, [])]
+            recommended = self.recommends[c]
+            aligned = [r for r in res if r in recommended] + [
+                r for r in counting if set(self.kb.by_id[r].values("dcterms:conformsTo")) & set(recommended)]
+            results = [latest[s] for s in recommended if s in latest]
+            outcomes = [str((x.fields.get("earl:result") or {}).get("earl:outcome")) for x in results]
+            level = 3 if "earl:passed" in outcomes else 2 if aligned else 1 if counting else 0
+            out[c] = {"level": level, "resources": sorted(set(counting) | set(aligned)),
+                      "results": [x.id for x in results], "failed": "earl:failed" in outcomes,
+                      "recommends": bool(recommended)}
+        return out
+
+
+def _iri(curie: str):
+    from rdflib import URIRef
+    return URIRef(expand(curie))
+
+
+# ---------------------------------------------------------------------------
+# Mentions: the matching code shared by the build and the MkDocs hook
+# ---------------------------------------------------------------------------
+
+AUTOLINK_EXCLUDE = MODEL / "autolink-exclude.txt"
+NAME_MIN = 3            # never names shorter than this
+CASE_SENSITIVE_UNDER = 6  # names shorter than this match case-sensitively
+SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "code", "pre", "a", "script", "style", "kbd", "abbr", "svg"}
+LINKABLE_KINDS = {"adms:Asset", "foaf:Organization", "ldt4ssc:Pilot", "ldt4ssc:UseCase", "ldt4ssc:Demonstrator",
+                  "ldt4ssc:OpenCall", "ldt4ssc:GlossaryTerm"}
+
+
+def _name_key(name: str) -> str:
+    return name if len(name) < CASE_SENSITIVE_UNDER else name.lower()
+
+
+class Linker:
+    """Finds the records a text mentions: by id as a link target, by a relative link to a record
+    file, and by name (a record's title or other names), under the rules of automatic linking."""
+
+    def __init__(self, kb: KnowledgeBase):
+        self.kb = kb
+        excluded = set()
+        if AUTOLINK_EXCLUDE.exists():
+            excluded = {l.strip().lower() for l in AUTOLINK_EXCLUDE.read_text(encoding="utf-8").splitlines()
+                        if l.strip() and not l.lstrip().startswith("#")}
+        owners: dict[str, set[str]] = {}
+        spelled: dict[str, str] = {}
+        for r in kb.records:
+            if r.type not in LINKABLE_KINDS:
+                continue
+            names = [r.title] + [str(n) for n in r.values("skos:altLabel")]
+            for n in names:
+                n = n.strip()
+                if len(n) < NAME_MIN or n.lower() in excluded:
+                    continue
+                key = _name_key(n)
+                owners.setdefault(key, set()).add(r.id)
+                spelled.setdefault(key, n)
+        self.ambiguous = {spelled[k]: sorted(v) for k, v in owners.items() if len(v) > 1}
+        self.names = {k: next(iter(v)) for k, v in owners.items() if len(v) == 1}
+        alts = []
+        for key in sorted(self.names, key=len, reverse=True):
+            text = re.escape(spelled[key])
+            alts.append(text if len(key) < CASE_SENSITIVE_UNDER else f"(?i:{text})")
+        self.regex = re.compile(r"(?<!\w)(?:" + "|".join(alts) + r")(?!\w)") if alts else None
+
+    def find_names(self, text: str):
+        """(start, end, record id) for each name mentioned in a piece of plain text."""
+        if not self.regex or not text:
+            return
+        for m in self.regex.finditer(text):
+            rid = self.names.get(_name_key(m.group(0)))
+            if rid:
+                yield m.start(), m.end(), rid
+
+    def resolve_href(self, href: str, source: Path | None) -> str | None:
+        """The record an explicit link points to: an id, or (from a record) a relative link to its file."""
+        href = href.strip()
+        if is_curie(href) and href in self.kb.by_id:
+            return href
+        if source is not None and href.split("#", 1)[0].endswith(".md") and not re.match(r"^[a-z]+:", href):
+            r = self.kb.by_file.get(resolve_relative(source, href))
+            return r.id if r else None
+        return None
+
+
+try:
+    from markdown.extensions import Extension
+    from markdown.treeprocessors import Treeprocessor
+except ImportError:  # the build always has Markdown (MkDocs needs it)
+    Extension = Treeprocessor = object
+
+
+class MentionTreeprocessor(Treeprocessor):
+    """Walks the rendered page, never inside headings, code or existing links.
+
+    collect mode: records every record the page links to, explicitly or by name (for the graph).
+    link mode (the MkDocs hook): also turns the first mention of each name into a link, through
+    `make_link(element, record_id, text)`, and lets `on_explicit(element, record_id)` rewrite explicit links.
+    """
+
+    def __init__(self, md, linker: Linker, make_link=None, on_explicit=None, first_only: bool = True):
+        super().__init__(md)
+        self.linker = linker
+        self.make_link = make_link
+        self.on_explicit = on_explicit
+        self.first_only = first_only
+        self.subject: str | None = None      # the page's own record, never linked to itself
+        self.source: Path | None = None      # the record file, for relative links
+        self.found: set[str] = set()
+        self._seen: set[str] = set()
+
+    def reset(self, subject: str | None, source: Path | None) -> None:
+        self.subject, self.source = subject, source
+        self.found, self._seen = set(), set()
+
+    def run(self, root):
+        self._walk(root)
+        return None
+
+    def _walk(self, el):
+        if el.tag in SKIP_TAGS:
+            return
+        el.text = self._text(el, el.text, None)
+        for child in list(el):
+            if child.tag == "a":
+                rid = self.linker.resolve_href(child.get("href", ""), self.source)
+                if rid:
+                    if rid != self.subject:
+                        self.found.add(rid)
+                    if self.on_explicit:
+                        self.on_explicit(child, rid)
+            elif child.tag not in SKIP_TAGS:
+                self._walk(child)
+            child.tail = self._text(el, child.tail, child)
+        return
+
+    def _text(self, parent, text, after):
+        if not text:
+            return text
+        pieces, pos = [], 0
+        for start, end, rid in self.linker.find_names(text):
+            if rid == self.subject:
+                continue
+            self.found.add(rid)
+            if self.make_link is None or (self.first_only and rid in self._seen):
+                continue
+            self._seen.add(rid)
+            pieces.append((text[pos:start], rid, text[start:end]))
+            pos = end
+        if not pieces:
+            return text
+        index = list(parent).index(after) + 1 if after is not None else 0
+        for i, (before, rid, name) in enumerate(pieces):
+            link = self.make_link(parent, rid, name)
+            link.tail = pieces[i + 1][0] if i + 1 < len(pieces) else text[pos:]
+            parent.insert(index + i, link)
+        return pieces[0][0]
+
+
+class MentionExtension(Extension):
+    def __init__(self, processor_factory):
+        super().__init__()
+        self.factory = processor_factory
+        self.processor = None
+
+    def extendMarkdown(self, md):
+        self.processor = self.factory(md)
+        # After the inline patterns (20) have made the links, before prettify (10) and attr_list (8).
+        md.treeprocessors.register(self.processor, "kb_mentions", 15)
+
+
+def markdown_config() -> tuple[list, dict]:
+    """The site's Markdown extensions and their settings, as mkdocs.yml declares them."""
+    import contextlib
+    import io as _io
+    from mkdocs.config import load_config
+
+    with contextlib.redirect_stdout(_io.StringIO()), contextlib.redirect_stderr(_io.StringIO()):
+        cfg = load_config(str(ROOT / "mkdocs.yml"))
+    return list(cfg["markdown_extensions"]), dict(cfg["mdx_configs"])
+
+
+def compute_mentions(kb: KnowledgeBase, linker: Linker | None = None) -> dict[str, set[str]]:
+    """Every record each record, Hub page, update and other page links to, explicitly or by name."""
+    import markdown
+
+    linker = linker or Linker(kb)
+    exts, configs = markdown_config()
+    ext = MentionExtension(lambda md: MentionTreeprocessor(md, linker))
+    import contextlib
+    import io as _io
+    with contextlib.redirect_stdout(_io.StringIO()), contextlib.redirect_stderr(_io.StringIO()):
+        md = markdown.Markdown(extensions=exts + [ext], extension_configs=configs)
+    out: dict[str, set[str]] = {}
+    old = Path.cwd()
+    import os
+    os.chdir(ROOT)   # pymdownx.snippets reads relative to the project, as under MkDocs
+    quiet = contextlib.ExitStack()   # extensions print deprecation notices on first use
+    quiet.enter_context(contextlib.redirect_stdout(_io.StringIO()))
+    quiet.enter_context(contextlib.redirect_stderr(_io.StringIO()))
+    try:
+        for r in kb.all_subjects():
+            if not r.text.strip():
+                continue
+            md.reset()
+            ext.processor.reset(r.id, r.path if r.kind == "record" else None)
+            try:
+                md.convert(r.text)
+            except Exception:
+                continue
+            if ext.processor.found:
+                out[r.id] = set(ext.processor.found)
+    finally:
+        quiet.close()
+        os.chdir(old)
+    return out
