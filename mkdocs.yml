@@ -13,6 +13,9 @@ theme:
     - search.suggest
     - search.highlight
     - search.share
+    - content.tooltips
+    - navigation.instant
+    - navigation.instant.preview
     # Do not enable toc.integrate → removes right TOC
   palette:
     - scheme: default
@@ -28,6 +31,12 @@ theme:
 
 nav:
   - Welcome: index.md
+  - Getting started:
+    - getting-started/index.md
+    - Pilot technical lead: getting-started/pilot-technical-lead.md
+    - Pilot decision-maker: getting-started/pilot-decision-maker.md
+    - Municipal digital transformation manager: getting-started/municipal-digital-transformation-manager.md
+    - SME service provider: getting-started/sme-service-provider.md
   - Strategy & Sustainability:
     - strategy/index.md
     - Ecosystem diagnostics: strategy/diagnostics.md
@@ -56,6 +65,7 @@ nav:
     - resources_content/index.md
     - Technical Resources: resources_content/tech_resources.md
     - Non-technical Resources: resources_content/non_tech_resources.md
+    - Blueprint explorer: blueprint/explorer/index.md
   # - Solar LDT Demo:
   #   - Demo: demo/index.md
   #   - How it works: demo/how-it-works.md
@@ -66,12 +76,23 @@ nav:
     #   - Demo Pilot: journey/pilots/round1/demo-pilot/index.md
     #   - EU TwinLink: journey/pilots/round1/eu-twinlink/index.md
     #   - Municipal: journey/pilots/round1/municipal/index.md
+  - Glossary: glossary/index.md
 
 hooks:
   - docs/overrides/hooks/copy_pilot_updates.py
+  - docs/overrides/hooks/kb_pages.py   # Knowledge Base: record pages, catalogue, explorer, glossary, linking
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
 
 plugins:
   - search
+  - tags:
+      # Record pages carry their facets in kb_tags, so pilot updates keep their own "tags" to themselves.
+      tags_name_property: kb_tags
   - redirects:
       redirect_maps:
         'blueprint/index.md': 'https://spec.knows.idlab.ugent.be/ldt-interoperability-blueprint/v1/'
@@ -80,54 +101,45 @@ plugins:
 
 markdown_extensions:
   - admonition
-  - pymdownx.details
-  - md_in_html
-  - toc:
-      permalink: false
- # disables table of contents panel
-    
-extra_css:
-  - assets/extra.css
-  - css/resources_poc.css
-  - css/methodology_diagram.css
-  - css/feedback_widget.css
-  - css/journey.css
-  - css/pilot_page.css
-  - css/guidance.css
-
-markdown_extensions:
   - attr_list
+  - def_list
   - md_in_html
-  - pymdownx.snippets # allows embedding external content
-  - admonition
   - pymdownx.details
+  - pymdownx.snippets   # allows embedding external content
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-
   - pymdownx.tabbed:
       alternate_style: true
-
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: false
+
+extra_css:
+  - assets/extra.css
+  - css/methodology_diagram.css
+  - css/feedback_widget.css
+  - css/journey.css
+  - css/guidance.css
 
 extra:
   social:
   generator: false  # hide "Made with Material for MkDocs"
   homepage: https://ldt4ssc.eu/ # logo links back to project home, instead of KH home
+  kb:                       # settings of docs/overrides/hooks/kb_pages.py
+    link_first_only: true   # link only the first mention of each record on a page
+    terms_first_only: true  # highlight only the first mention of each glossary term on a page
 
 extra_javascript:
 #  - js/footer.js
   - js/logo-top-redirect.js # script to avoid the frameset loop in the project website
   - js/frame-escape.js # script to escape the frame for all external links
-  - js/papaparse.min.js # CSV parser for Google Sheets integration
-  - js/resources_poc.js # test resource interactive frame
-  - js/journey.js # pilot journey timeline and tracker
-  - js/marked.min.js
-  - js/pilot_page.js
+  - js/papaparse.min.js # CSV parser for the deliverables sheet (journey.js)
+  - js/journey.js # pilot journey timeline and deliverables tracker
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
 
 

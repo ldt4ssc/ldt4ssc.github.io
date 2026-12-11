@@ -1,0 +1,1117 @@
+"""The Knowledge Base's pages, as Markdown, generated at build time.
+
+Used by the MkDocs hook (docs/overrides/hooks/kb_pages.py), which serves every page below without
+writing a file, and by the aggregator, which writes each pilot's Journey page (write_pilot_pages).
+
+Pages link to records the way Hub pages do, with the id as the link target: [PostGIS](res:postgis),
+or [](res:postgis) for the record's title. The hook's link processor (kblib.MentionTreeprocessor)
+turns those into links to the records' pages, with a preview card, and links mentions by name.
+Generated blocks (fields, "used by", catalogues) sit in <div class="kb-meta">: names are not linked
+there, so a page and the graph (kb.py build) always agree on what a text mentions.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import posixpath
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+import kblib
+from kblib import DOCS, HUB, ID_BASE, KB, MODEL, ROOT, Record, compact, expand, is_curie
+
+REPO = "https://github.com/ldt4ssc/ldt4ssc.github.io"
+BLUEPRINT = "https://spec.knows.idlab.ugent.be/ldt-interoperability-blueprint/v1/"
+GRAPH = f"{HUB}/kb/"
+
+# The Blueprint's high-level components, in its order (kb/_import/ldt-stack-explorer.html).
+HIGH_LEVEL = ["Data Sources", "Data Acquisition", "Data Management", "Analysis", "Visualisations",
+              "Decision-Making", "Connectivity"]
+# Why some components recommend no standard (same source, Blueprint main@493f569).
+NO_STANDARD = {
+    "comp:rulebook-publication": "The Blueprint knows no standard yet for describing a rulebook.",
+    "comp:trust-services": "The rulebook these services check against has no standard description yet.",
+    "comp:ai-model-catalogue": "The Blueprint knows no standard yet for describing AI models.",
+    "comp:trust-anchors-and-trust-service-providers-publication":
+        "Publishing trust anchors and trust service providers is not standardised.",
+    "comp:raw-data-sources": "How sources feed the ETL is use-case dependent, so the Blueprint recommends nothing here.",
+}
+# The stages in the order of the LDT4SSC methodology.
+STAGE_ORDER = ["stage:explore", "stage:validate", "stage:define", "stage:implement"]
+
+ROLES = [("role:methodology", "Methodologies and frameworks"), ("role:standard", "Standards and specifications"),
+         ("role:tool", "Tools, services and data"), ("role:test", "Tests and assessments")]
+LEVELS = {0: ("Not covered", ":material-circle-outline:"), 1: ("Covered", ":material-circle-half-full:"),
+          2: ("Aligned", ":material-check-circle-outline:"), 3: ("Tested", ":material-check-decagram:")}
+
+# Facets: Material tags on record pages; each facet has a listing page at tags/<facet>/.
+FACETS = {
+    "type": ("Type", "Resources by type"),
+    "role": ("Role", "Resources by role"),
+    "building-block": ("Building block", "Records by building block"),
+    "component": ("Component", "Resources by Blueprint component"),
+    "work-strand": ("Work strand", "Records by work strand"),
+    "mim": ("MIM", "Records by MIM"),
+    "audience": ("Audience", "Records by audience"),
+    "pilot": ("Used by pilot", "Resources by the pilots that use them"),
+    "class": ("Class", "Records by class"),
+}
+CATALOGUE_FACETS = ["type", "role", "building-block", "component", "work-strand", "mim", "pilot"]
+
+# Field labels where the shapes give none, or give several (dcat:theme, by the value's list).
+THEME_LABELS = {"ws": "Work strand", "bb": "Building block", "comp": "Blueprint component", "mim": "MIM",
+                "theme": "Data theme"}
+FIELD_ORDER = ["dcterms:type", "dcterms:publisher", "dcat:landingPage", "doap:repository", "foaf:homepage",
+               "skos:altLabel", "dcterms:conformsTo", "dcterms:requires", "dcterms:isPartOf", "dcterms:subject",
+               "dcat:theme", "dcterms:audience", "ldt4ssc:stage", "dcterms:spatial", "dcterms:contributor",
+               "earl:subject", "earl:test", "earl:assertedBy", "earl:mode", "earl:result", "dcat:resource",
+               "rdfs:seeAlso", "dcterms:source"]
+NOT_FIELDS = {"id", "type", "hub", "dcterms:title", "foaf:name", "skos:prefLabel", "dcterms:description",
+              "skos:definition", "dcterms:references"}
+FALLBACK_LABELS = {"dcterms:type": "Type", "dcterms:source": "Source", "earl:result": "Result"}
+# Who points at a record, through which field: the heading of that section on its page.
+INBOUND = [("dcterms:requires", "Used by"), ("dcterms:conformsTo", "Implemented by"),
+           ("dcterms:subject@test", "Tests that check it"), ("dcterms:isPartOf", "Has parts"),
+           ("dcterms:publisher", "Publisher of"), ("dcterms:contributor", "Partner in"),
+           ("dcterms:subject", "Subject of"), ("earl:test", "Test results"), ("earl:assertedBy", "Results of this test"),
+           ("dcat:resource", "Presented on"), ("rdfs:seeAlso", "See also from")]
+CLASS_ORDER = ["ldt4ssc:Pilot", "ldt4ssc:Demonstrator", "ldt4ssc:UseCase", "adms:Asset", "foaf:Organization",
+               "ldt4ssc:OpenCall", "ldt4ssc:HubPage", "ldt4ssc:PilotUpdate", "earl:Assertion",
+               "ldt4ssc:GlossaryTerm", "foaf:Document"]
+
+
+def esc(text) -> str:
+    """Text safe inside a Markdown link label or a table cell."""
+    return re.sub(r"([\[\]|*_`<>])", r"\\\1", str(text)).replace("\n", " ")
+
+
+def front_matter(fields: dict, comment: str = "") -> str:
+    out = yaml.safe_dump({k: v for k, v in fields.items() if v not in (None, "", [])},
+                         allow_unicode=True, sort_keys=False, width=1000)
+    return "---\n" + comment + out + "---\n\n"
+
+
+def rel(here: str, target: str) -> str:
+    """A link from the page `here` to the file `target`, both relative to docs/."""
+    path, _, anchor = target.partition("#")
+    out = posixpath.relpath(path, posixpath.dirname(here) or ".")
+    return out + ("#" + anchor if anchor else "")
+
+
+def one_line(text, limit: int = 300) -> str:
+    text = re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", str(text or ""))).strip()
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
+
+
+class Site:
+    """The Knowledge Base, what is derived from it, and where each id's page is."""
+
+    def __init__(self, kb: kblib.KnowledgeBase | None = None, mentions: bool = True):
+        from rdflib import URIRef
+        from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS
+
+        self.kb = kb = kb or kblib.KnowledgeBase()
+        self.linker = kblib.Linker(kb)
+        self.mentions = kblib.compute_mentions(kb, self.linker) if mentions else {}
+        self.d = kblib.Derived(kb, self.mentions)
+        v = self.v = kb.vocab
+
+        # Lists: each value's list (its scheme), label, definition and the pages they appear on.
+        self.schemes: dict[str, dict] = {}
+        for s in v.subjects(RDF.type, SKOS.ConceptScheme):
+            iri = str(s)
+            folder = iri[len(ID_BASE):].strip("/") if iri.startswith(ID_BASE) else iri.rstrip("/").rsplit("/", 1)[-1]
+            self.schemes[iri] = {"iri": iri, "folder": folder, "title": str(v.value(s, DCTERMS.title) or folder),
+                                 "description": str(v.value(s, DCTERMS.description) or v.value(s, RDFS.comment) or ""),
+                                 "source": str(v.value(s, DCTERMS.source) or ""), "values": []}
+        self.scheme_of: dict[str, dict] = {}
+        for c in set(v.subjects(RDF.type, SKOS.Concept)):
+            sc = v.value(c, SKOS.inScheme) or v.value(c, SKOS.topConceptOf) or v.value(None, SKOS.hasTopConcept, c)
+            if sc is not None and str(sc) in self.schemes:
+                cid = compact(str(c))
+                self.scheme_of[cid] = self.schemes[str(sc)]
+                self.schemes[str(sc)]["values"].append(cid)
+        # The four roles are collections of resource types, listed on their own page.
+        self.schemes[ID_BASE + "role"] = {"iri": ID_BASE + "role", "folder": "role", "title": "Role",
+                                          "description": "The four roles of a resource in the Blueprint explorer. "
+                                                         "Each groups resource types.",
+                                          "source": "kb/model/vocab/resource-type.ttl", "values": []}
+        for rid, _ in ROLES:
+            self.scheme_of[rid] = self.schemes[ID_BASE + "role"]
+            self.schemes[ID_BASE + "role"]["values"].append(rid)
+        self.definition = {compact(str(s)): str(o) for s, o in v.subject_objects(SKOS.definition)}
+        self.alt = defaultdict(list)
+        for s, o in v.subject_objects(SKOS.altLabel):
+            self.alt[compact(str(s))].append(str(o))
+        self.scope = {compact(str(s)): str(o) for s, o in v.subject_objects(SKOS.scopeNote)}
+        self.narrower = defaultdict(list)
+        for child, parents in self.d.broader.items():
+            for p in parents:
+                self.narrower[p].append(child)
+        self.close = defaultdict(list)
+        for s, o in v.subject_objects(SKOS.closeMatch):
+            self.close[compact(str(s))].append(compact(str(o)))
+        self.members = defaultdict(list)
+        for c, m in v.subject_objects(SKOS.member):
+            self.members[compact(str(c))].append(compact(str(m)))
+        self.high_level = {c: self.scope.get(c, "").split(":", 1)[-1].strip() for c in self.d.components}
+
+        # Field labels from the shapes (sh:name), per class.
+        self.field_labels = self._shape_labels()
+
+        # Pages that are not record pages: pilots, Hub pages, updates and other site pages.
+        self.pilot_page = {}
+        for p in sorted(DOCS.glob("journey/pilots/*/*/index.md")):
+            pid = f"pilot:{p.parent.name}"
+            if pid in kb.by_id:
+                self.pilot_page[pid] = p.relative_to(DOCS).as_posix()
+        self.doc_path = {r.id: r.path.relative_to(DOCS).as_posix() for r in kb.pages + kb.updates + kb.documents}
+        self.doc_title = {r.id: r.title for r in kb.documents}
+
+        # Who points at each id, through which field.
+        self.inbound: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        for r in kb.records + kb.pages:
+            for key, value in r.fields.items():
+                if key in ("id", "type", "hub", "dcterms:references"):
+                    continue
+                for path, cid in kblib.field_ids(value, key):
+                    if "/" in path:
+                        continue
+                    if key == "dcterms:subject" and self.d.role.get(r.id) == "role:test":
+                        path = "dcterms:subject@test"
+                    self.inbound[cid].append((r.id, path))
+
+        # Removed records.
+        self.removed = []
+        removed = KB / "REMOVED.csv"
+        if removed.exists():
+            with removed.open(encoding="utf-8", newline="") as f:
+                self.removed = [row for row in csv.DictReader(f) if row.get("id")]
+
+        self.pilots = sorted((r for r in kb.records if r.type == "ldt4ssc:Pilot"), key=lambda r: r.title.lower())
+        self.resources = [r for r in kb.records if r.type == "adms:Asset"]
+
+    # -- labels and addresses ------------------------------------------------
+
+    def _shape_labels(self) -> dict[str, dict[str, str]]:
+        from rdflib import Graph, URIRef
+        from rdflib.namespace import RDF, SH
+        g = Graph().parse(MODEL / "shapes.ttl")
+        out: dict[str, dict[str, str]] = {}
+        for shape in g.subjects(RDF.type, SH.NodeShape):
+            target = g.value(shape, SH.targetClass)
+            if target is None:
+                continue
+            labels = out.setdefault(compact(str(target)), {})
+            for p in g.objects(shape, SH.property):
+                path, name = g.value(p, SH.path), g.value(p, SH.name)
+                if isinstance(path, URIRef) and name is not None and str(name) != "Classification":
+                    labels.setdefault(compact(str(path)), str(name))
+        return out
+
+    def label(self, cid: str) -> str:
+        if cid in self.kb.by_id:
+            return self.kb.by_id[cid].title
+        if cid in self.doc_title:
+            return self.doc_title[cid]
+        if cid.startswith("role:"):
+            return dict(ROLES).get(cid, cid)
+        return self.kb.label(cid)
+
+    def class_label(self, cls: str) -> str:
+        return kblib.CLASS_LABELS.get(cls, "Page" if cls == "foaf:Document" else cls)
+
+    def page_of(self, cid: str) -> str | None:
+        """The page (a file under docs/, generated or not) where an id resolves, with its anchor."""
+        if cid in self.pilot_page:
+            return self.pilot_page[cid]
+        if cid in self.doc_path:
+            return self.doc_path[cid]
+        if cid in self.kb.by_id:
+            return kblib.page_path(cid) + "index.md"
+        if cid.startswith("comp:"):
+            return f"id/component/{cid[5:]}/index.md"
+        scheme = self.scheme_of.get(cid)
+        if scheme:
+            return f"id/{scheme['folder']}/index.md#{anchor(cid)}"
+        return None
+
+    def link(self, cid: str, here: str | None = None, text: str | None = None) -> str:
+        """A Markdown link to an id's page (resolved by the link processor), or to a site page."""
+        label = esc(text if text is not None else self.label(cid))
+        if cid.startswith("<"):   # a site page without a record
+            return f"[{label}]({rel(here, self.doc_path[cid])})" if here else label
+        if self.page_of(cid) is None:
+            return label
+        return f"[{label}]({cid})"
+
+    def links(self, ids, here=None) -> str:
+        return ", ".join(self.link(x, here) for x in ids)
+
+    def resolve(self, href: str, source: Path | None) -> tuple[str, str | None] | None:
+        """For the link processor: the page an explicit link leads to, and the record it names."""
+        base, _, frag = href.strip().partition("#")
+        rid = self.linker.resolve_href(href, source)
+        if rid:
+            target = self.page_of(rid)
+        elif is_curie(base) and (base in self.scheme_of or base.startswith("comp:")):
+            target = self.page_of(base)
+        else:
+            return None
+        if target is None:
+            return None
+        if frag and "#" not in target:
+            target += "#" + frag
+        return target, rid
+
+    def tags_of(self, r: Record) -> list[str]:
+        def tag(facet, cid):
+            return f"{FACETS[facet][0]}: {self.label(cid)}"
+        themes = r.values("dcat:theme")
+        out = []
+        if r.type == "adms:Asset":
+            if r.fields.get("dcterms:type"):
+                out.append(tag("type", r.fields["dcterms:type"]))
+            if self.d.role.get(r.id):
+                out.append(tag("role", self.d.role[r.id]))
+        else:
+            out.append(f"{FACETS['class'][0]}: {self.class_label(r.type)}")
+        out += [tag("building-block", t) for t in themes if t.startswith("bb:")]
+        out += [tag("component", c) for c in self.d.resource_components.get(r.id, [])]
+        out += [tag("work-strand", t) for t in themes if t.startswith("ws:")]
+        out += [tag("mim", t) for t in themes if t.startswith("mim:")]
+        out += [tag("audience", a) for a in r.values("dcterms:audience")]
+        if r.type == "adms:Asset":
+            out += [tag("pilot", p.id) for p in self.pilots if r.id in self.d.pilot_resources(p)]
+        return list(dict.fromkeys(out))
+
+    # -- record pages ----------------------------------------------------------
+
+    def record_page(self, r: Record) -> str:
+        here = self.page_of(r.id)
+        desc = r.fields.get("dcterms:description") or r.fields.get("skos:definition") or ""
+        out = [front_matter({"title": r.title, "description": one_line(desc) or None, "kb_tags": self.tags_of(r)}),
+               f"# {r.title}\n"]
+        if r.type == "ldt4ssc:GlossaryTerm" and r.values("skos:altLabel"):
+            out.append(f'<div class="kb-meta" markdown>\n\n**Abbreviation:** '
+                       f'{", ".join(esc(a) for a in r.values("skos:altLabel"))}\n\n</div>\n')
+        if desc:
+            out.append(str(desc).strip() + "\n")
+        elif r.type == "ldt4ssc:GlossaryTerm":
+            out.append("*No definition yet.*\n")
+        out.append(self.fields_block(r, here))
+        if r.text.strip():
+            out.append(r.text.strip() + "\n")
+        out.append(self.links_in_block(r.id, here))
+        if r.type == "ldt4ssc:GlossaryTerm":
+            out.append(f"[All terms in the Glossary]({rel(here, 'glossary/index.md#' + anchor(r.id))})\n")
+        out.append(self.data_block(r, here))
+        return "\n".join(out)
+
+    def field_rows(self, r: Record) -> list[tuple[str, str]]:
+        labels = self.field_labels.get(r.type, {})
+        rows = []
+        keys = sorted((k for k in r.fields if k not in NOT_FIELDS),
+                      key=lambda k: FIELD_ORDER.index(k) if k in FIELD_ORDER else len(FIELD_ORDER))
+        for key in keys:
+            if r.type == "ldt4ssc:GlossaryTerm" and key == "skos:altLabel":
+                continue
+            values = r.values(key)
+            if key == "dcat:theme":
+                by_list = defaultdict(list)
+                for t in values:
+                    by_list[t.split(":", 1)[0]].append(t)
+                for prefix, ids in by_list.items():
+                    rows.append((THEME_LABELS.get(prefix, "Classification"), self.links(ids)))
+                continue
+            if key == "earl:result":
+                res = r.fields[key] or {}
+                if res.get("earl:outcome"):
+                    rows.append(("Outcome", self.link(res["earl:outcome"])))
+                if res.get("dcterms:date"):
+                    rows.append(("Date", esc(res["dcterms:date"])))
+                continue
+            rows.append((labels.get(key) or FALLBACK_LABELS.get(key) or key, self.values_md(values)))
+            if key == "dcterms:type" and r.type == "adms:Asset":
+                if self.d.role.get(r.id):
+                    rows.append(("Role", self.link(self.d.role[r.id])))
+                if self.d.resource_components.get(r.id):
+                    rows.append(("Blueprint components", self.links(self.d.resource_components[r.id])))
+        return rows
+
+    def values_md(self, values) -> str:
+        out = []
+        for v in values:
+            if isinstance(v, str) and is_curie(v) and (v in self.kb.by_id or self.page_of(v)):
+                out.append(self.link(v))
+            elif isinstance(v, str) and v.startswith(("http://", "https://")):
+                out.append(f"<{v}>")
+            else:
+                out.append(esc(v))
+        return ", ".join(out)
+
+    def fields_block(self, r: Record, here: str) -> str:
+        rows = self.field_rows(r)
+        if not rows:
+            return ""
+        body = "\n".join(f"{name}\n:   {value}\n" for name, value in rows)
+        return f'<div class="kb-meta" markdown>\n\n{body}\n</div>\n'
+
+    def links_in_block(self, cid: str, here: str) -> str:
+        sections = []
+        groups = defaultdict(list)
+        for src, path in self.inbound.get(cid, []):
+            groups[path].append(src)
+        for path, heading in INBOUND:
+            if groups.get(path):
+                sections.append((heading, groups.pop(path)))
+        for path, srcs in sorted(groups.items()):
+            sections.append((f"Linked from ({path})", srcs))
+        if self.mentions.get(cid):
+            sections.append(("Mentions", sorted(self.mentions[cid])))
+        if self.d.mentioned_in.get(cid):
+            sections.append(("Mentioned in", sorted(self.d.mentioned_in[cid])))
+        if not sections:
+            return ""
+        out = ['<div class="kb-meta" markdown>\n']
+        for heading, ids in sections:
+            out.append(f"## {heading}\n")
+            out.append(self.grouped_list(ids, here))
+        out.append("</div>\n")
+        return "\n".join(out)
+
+    def grouped_list(self, ids, here: str) -> str:
+        """A list of links, grouped by class when there are several."""
+        by_class = defaultdict(list)
+        for x in dict.fromkeys(ids):
+            cls = self.kb.by_id[x].type if x in self.kb.by_id else "foaf:Document"
+            by_class[cls].append(x)
+        classes = sorted(by_class, key=lambda c: CLASS_ORDER.index(c) if c in CLASS_ORDER else 99)
+        lines = []
+        for cls in classes:
+            items = sorted(by_class[cls], key=lambda x: self.label(x).lower())
+            links = ", ".join(self.link(x, here) for x in items)
+            lines.append(f"- **{self.class_label(cls)}:** {links}" if len(classes) > 1 else
+                         "\n".join(f"- {self.link(x, here)}" for x in items))
+        return "\n".join(lines) + "\n"
+
+    def data_block(self, r: Record, here: str) -> str:
+        parts = ["[Turtle](index.ttl)", "[JSON-LD](index.jsonld)"]
+        if r.harvested and r.fields.get("dcterms:source"):
+            parts.append(f"harvested from <{r.fields['dcterms:source']}>")
+        else:
+            parts.append(f"record file [{r.rel}]({REPO}/blob/main/{r.rel})")
+        return '<div class="kb-meta" markdown>\n\n' \
+               f':material-database: `{r.id}` · ' + " · ".join(parts) + "\n\n</div>\n"
+
+    # -- the record's data, beside its page ------------------------------------
+
+    def record_graph(self):
+        """Records, pages and updates, with their mentions (as kb.py build writes kb.ttl)."""
+        from rdflib import URIRef
+        from rdflib.namespace import DCTERMS
+        g = kblib.records_graph(self.kb)
+        for src, targets in self.mentions.items():
+            s = URIRef(src[1:-1]) if src.startswith("<") else URIRef(expand(src))
+            for t in targets:
+                g.add((s, DCTERMS.references, URIRef(expand(t))))
+        return g
+
+    def record_turtle(self, g, cid: str) -> str:
+        from rdflib import Graph, URIRef
+        sub = Graph()
+        kblib.bind_prefixes(sub)
+        for t in g.cbd(URIRef(expand(cid))):
+            sub.add(t)
+        return sub.serialize(format="turtle")
+
+    def record_jsonld(self, r: Record) -> str:
+        node = {"@context": f"{HUB}/ns/context.jsonld", **kblib.jsonld_node(r)}
+        if self.mentions.get(r.id):
+            node["dcterms:references"] = sorted(self.mentions[r.id])
+        return json.dumps(node, indent=2, ensure_ascii=False) + "\n"
+
+    # -- lists -------------------------------------------------------------------
+
+    def list_order(self, scheme: dict) -> list[str]:
+        values = scheme["values"]
+        if scheme["folder"] == "stage":
+            return [s for s in STAGE_ORDER if s in values] + sorted(set(values) - set(STAGE_ORDER))
+        if scheme["folder"] == "role":
+            return values
+        tops = [x for x in values if not any(b in values for b in self.d.broader.get(x, []))]
+        out = []
+
+        def walk(x):
+            out.append(x)
+            for c in sorted(self.narrower.get(x, []), key=lambda c: self.label(c).lower()):
+                if c in values and c not in out:
+                    walk(c)
+        for t in sorted(tops, key=lambda c: self.label(c).lower()):
+            walk(t)
+        return out
+
+    def list_page(self, scheme: dict) -> str:
+        here = f"id/{scheme['folder']}/index.md"
+        out = [front_matter({"title": scheme["title"], "description": one_line(scheme["description"]) or None}),
+               f"# {scheme['title']}\n"]
+        if scheme["description"]:
+            out.append(scheme["description"] + "\n")
+        meta = []
+        if scheme["source"]:
+            meta.append(f"**Source:** {esc(scheme['source'])}")
+        meta.append(f"**Address:** <{scheme['iri']}>")
+        meta.append("**Data:** [all lists in Turtle](" + GRAPH + "vocab.ttl)")
+        out.append('<div class="kb-meta" markdown>\n\n' + "  \n".join(meta) + "\n\n</div>\n")
+        for cid in self.list_order(scheme):
+            out.append(f"## {self.label(cid)} {{ #{anchor(cid)} }}\n")
+            if self.definition.get(cid):
+                out.append(self.definition[cid] + "\n")
+            rows = []
+            if self.alt.get(cid):
+                rows.append(("Other names", ", ".join(esc(a) for a in self.alt[cid])))
+            if cid.startswith("comp:"):
+                rows.append(("High-level component", esc(self.high_level.get(cid, ""))))
+            broader = [b for b in self.d.broader.get(cid, [])]
+            if broader:
+                rows.append(("Broader", self.links(broader)))
+            narrower = [n for n in self.narrower.get(cid, []) if n in scheme["values"]]
+            if narrower:
+                rows.append(("Narrower", self.links(sorted(narrower, key=lambda c: self.label(c).lower()))))
+            if self.close.get(cid):
+                rows.append(("Closest EIRA building blocks", self.links(self.close[cid])))
+            if cid.startswith("role:") and self.members.get(cid):
+                rows.append(("Resource types", self.links(sorted(self.members[cid], key=lambda c: self.label(c)))))
+            if cid.startswith("comp:"):
+                rows.append(("Page", f"[{esc(self.label(cid))}]({cid})"))
+            count = len(self.inbound.get(cid, [])) + sum(cid in self.d.resource_components.get(r.id, [])
+                                                         for r in self.resources if cid.startswith("comp:"))
+            if count:
+                rows.append(("Records", str(count)))
+            rows.append(("Id", f"`{cid}`"))
+            out.append('<div class="kb-meta" markdown>\n\n' +
+                       "\n".join(f"{n}\n:   {v}\n" for n, v in rows) + "\n</div>\n")
+        return "\n".join(out)
+
+    # -- components and the explorer -----------------------------------------------
+
+    def component_resources(self, comp: str) -> dict[str, list[str]]:
+        by_role = {r: [] for r, _ in ROLES}
+        for r in self.resources:
+            if comp in self.d.resource_components.get(r.id, []):
+                by_role.setdefault(self.d.role.get(r.id) or "role:tool", []).append(r.id)
+        # Tests and assessments: also the tests that check the component's standards (dcterms:subject).
+        for std in by_role["role:standard"]:
+            by_role["role:test"] += [t for t in self.d.tests_of.get(std, []) if t not in by_role["role:test"]]
+        rec = self.d.recommends.get(comp, [])
+        for role in by_role:
+            by_role[role].sort(key=lambda x: (x not in rec, self.label(x).lower()))
+        return by_role
+
+    def component_page(self, comp: str) -> str:
+        here = f"id/component/{comp[5:]}/index.md"
+        title = self.label(comp)
+        out = [front_matter({"title": title, "description": one_line(self.definition.get(comp)) or None}),
+               f"# {title}\n"]
+        if self.definition.get(comp):
+            out.append(self.definition[comp] + "\n")
+        rec = self.d.recommends.get(comp, [])
+        rows = [("High-level component", esc(self.high_level.get(comp, ""))),
+                ("Building blocks", self.links(self.d.comp_bbs.get(comp, []))),
+                ("Closest EIRA building blocks", self.links(self.d.comp_close.get(comp, [])) or "None"),
+                ("Recommended standards", self.links(rec) if rec else
+                 "None yet, so pilots can reach adherence level 1 (covered) only. " + NO_STANDARD.get(comp, ""))]
+        out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in rows) + "\n</div>\n")
+        by_role = self.component_resources(comp)
+        tabs = ['<div class="kb-meta" markdown>\n']
+        for role, name in ROLES:
+            ids = by_role.get(role, [])
+            tabs.append(f'=== "{name} ({len(ids)})"\n')
+            if not ids:
+                tabs.append("    None in the Knowledge Base yet.\n")
+                continue
+            if role == "role:test":
+                tabs.append("    | Test | Method | Checks | |\n    |---|---|---|---|")
+                for x in ids:
+                    r = self.kb.by_id[x]
+                    method = self.links(r.values("dcterms:conformsTo")) or esc(self.label(r.fields.get("dcterms:type", "")))
+                    run = ""
+                    if r.fields.get("dcterms:type") == "eira:ConformanceTestingApplicationService" and r.fields.get("dcat:landingPage"):
+                        run = f"[Run online]({r.fields['dcat:landingPage']}){{ .md-button }}"
+                    tabs.append(f"    | {self.link(x)} | {method} | {self.links(r.values('dcterms:subject'))} | {run} |")
+            elif role == "role:standard":
+                tabs.append("    | Standard | Recommended | Used by |\n    |---|---|---|")
+                for x in ids:
+                    star = ':material-star: <span class="kb-badge">Recommended</span>' if x in rec else ""
+                    tabs.append(f"    | {self.link(x)} | {star} | {self.used_by_pilots(x)} |")
+            else:
+                tabs.append("    | Resource | Type | Used by |\n    |---|---|---|")
+                for x in ids:
+                    r = self.kb.by_id[x]
+                    tabs.append(f"    | {self.link(x)} | {self.links(r.values('dcterms:type'))} | {self.used_by_pilots(x)} |")
+            tabs.append("")
+        tabs.append("</div>\n")
+        out.append("\n".join(tabs))
+        out.append(f"[:octicons-arrow-left-24: Blueprint explorer]({rel(here, 'blueprint/explorer/index.md')}) · "
+                   f"[The Blueprint]({BLUEPRINT}) · [All components]({rel(here, 'id/component/index.md')})\n")
+        return "\n".join(out)
+
+    def used_by_pilots(self, rid: str) -> str:
+        pilots = [p.id for p in self.pilots if rid in self.d.pilot_resources(p)]
+        return self.links(pilots)
+
+    def explorer_page(self) -> str:
+        here = "blueprint/explorer/index.md"
+        out = [front_matter({"title": "Blueprint explorer",
+                             "description": "The components of the LDT4SSC Interoperability Blueprint, with the "
+                                            "methodologies, standards, tools and tests of the Knowledge Base for each."}),
+               "# Blueprint explorer\n",
+               "The components of the [LDT4SSC Interoperability Blueprint](" + BLUEPRINT + ")'s technical "
+               "architecture, grouped by high-level component. Each card counts the Knowledge Base's resources for the "
+               "component, by role; open it for the resources themselves, the standards the Blueprint recommends, and "
+               "the tests that check them.\n"]
+        out.append('<div class="kb-meta" markdown>\n')
+        groups = defaultdict(list)
+        for c in self.d.components:
+            groups[self.high_level.get(c, "")].append(c)
+        order = HIGH_LEVEL + sorted(set(groups) - set(HIGH_LEVEL))
+        short = {"role:methodology": "methodologies", "role:standard": "standards", "role:tool": "tools",
+                 "role:test": "tests"}
+        for hlc in order:
+            comps = sorted(groups.get(hlc, []), key=lambda c: self.label(c).lower())
+            if not comps:
+                continue
+            out.append(f'=== "{hlc or "Other"}"\n')
+            out.append('    <div class="grid cards" markdown>\n')
+            for c in comps:
+                by_role = self.component_resources(c)
+                counts = " · ".join(f"{len(by_role.get(r, []))} {short[r]}" for r, _ in ROLES)
+                rec = "" if self.d.recommends.get(c) else " · no recommended standard yet"
+                out.append(f"    -   **[{esc(self.label(c))}]({c})**\n\n        ---\n\n"
+                           f"        {self.definition.get(c, '')}\n\n        {counts}{rec}\n")
+            out.append("    </div>\n")
+        out.append("</div>\n")
+        out.append("## Blueprint adherence of the pilots\n")
+        out.append(LEGEND + "\n")
+        out.append('<div class="kb-meta" markdown>\n')
+        out.append("| Pilot | " + " | ".join(LEVELS[n][0] for n in range(4)) + " |\n|---|---|---|---|---|")
+        for p in self.pilots:
+            counts = [sum(1 for a in self.d.adherence[p.id].values() if a["level"] == n) for n in range(4)]
+            link = f"[{esc(p.title)}]({rel(here, f'blueprint/adherence/{p.id[6:]}/index.md')})"
+            out.append(f"| {link} | " + " | ".join(str(n) for n in counts) + " |")
+        out.append("\n</div>\n")
+        return "\n".join(out)
+
+    # -- adherence -------------------------------------------------------------
+
+    def level_md(self, a: dict) -> str:
+        name, icon = LEVELS[a["level"]]
+        out = f'<span class="kb-level kb-level-{a["level"]}">{icon} {name}</span>'
+        if a["failed"]:
+            out += ' <span class="kb-failed">:material-alert: failed</span>'
+        if not a["recommends"]:
+            out += ' <span class="kb-badge" title="No recommended standard: level 1 at most">max 1</span>'
+        return out
+
+    def adherence_rows(self, pilot_id: str, here: str, compact_table: bool = False) -> list[str]:
+        rows = []
+        adh = self.d.adherence.get(pilot_id, {})
+        comps = sorted(adh, key=lambda c: (-adh[c]["level"], HIGH_LEVEL.index(self.high_level[c])
+                                           if self.high_level.get(c) in HIGH_LEVEL else 99, self.label(c).lower()))
+        for c in comps:
+            a = adh[c]
+            if compact_table:
+                if a["level"]:
+                    rows.append(f"| {self.link(c)} | {self.level_md(a)} | {self.links(a['resources'])} |")
+                continue
+            results = []
+            for x in a["results"]:
+                res = self.kb.by_id[x]
+                outcome = (res.fields.get("earl:result") or {}).get("earl:outcome", "")
+                results.append(f"{self.link(x)} ({esc(self.label(outcome))})")
+            rows.append(f"| {self.link(c)} | {self.level_md(a)} | {self.links(a['resources'])} | {', '.join(results)} |")
+        return rows
+
+    def adherence_page(self, pilot: Record) -> str:
+        here = f"blueprint/adherence/{pilot.id[6:]}/index.md"
+        out = [front_matter({"title": f"Blueprint adherence: {pilot.title}",
+                             "description": f"How {pilot.title} covers each component of the LDT4SSC Interoperability "
+                                            f"Blueprint, from the resources it uses and its test results."}),
+               f"# Blueprint adherence: {pilot.title}\n", LEGEND + "\n",
+               f"Computed at each build from the resources {self.link(pilot.id)} uses or produced and from its latest "
+               f"test results. A component whose Blueprint recommends no standard can reach level 1 only (*max 1*).\n",
+               '<div class="kb-meta" markdown>\n',
+               "| Component | Level | Resources that count | Latest results |\n|---|---|---|---|"]
+        out += self.adherence_rows(pilot.id, here)
+        out.append("\n</div>\n")
+        out.append(f"[:octicons-arrow-left-24: {esc(pilot.title)}]({pilot.id}) · "
+                   f"[Blueprint explorer]({rel(here, 'blueprint/explorer/index.md')})\n")
+        return "\n".join(out)
+
+    def adherence_summary(self, pilot_id: str, here: str) -> str:
+        """The compact table on a pilot's page (marker kb:adherence)."""
+        adh = self.d.adherence.get(pilot_id, {})
+        counts = [sum(1 for a in adh.values() if a["level"] == n) for n in range(4)]
+        link = rel(here, f"blueprint/adherence/{pilot_id[6:]}/index.md")
+        out = ['<div class="kb-meta" markdown>\n', LEGEND + "\n",
+               f"Components by level: " + ", ".join(f"{LEVELS[n][0].lower()} {counts[n]}" for n in range(4)) + ".\n"]
+        rows = self.adherence_rows(pilot_id, here, compact_table=True)
+        if rows:
+            out.append("| Component | Level | Resources that count |\n|---|---|---|")
+            out += rows
+            out.append("")
+        else:
+            out.append("No component is covered yet: the pilot lists no resources it uses in its `pilot.yaml`.\n")
+        out.append(f"[:material-table: Adherence per component]({link})\n\n</div>\n")
+        return "\n".join(out)
+
+    # -- the glossary -------------------------------------------------------------
+
+    def glossary_page(self) -> str:
+        here = "glossary/index.md"
+        terms = sorted((r for r in self.kb.records if r.type == "ldt4ssc:GlossaryTerm"), key=lambda r: r.title.lower())
+        by_letter = defaultdict(list)
+        for t in terms:
+            first = kblib.norm_name(t.title)[:1].upper()
+            by_letter[first if first.isalpha() else "#"].append(t)
+        letters = sorted(by_letter, key=lambda l: (l == "#", l))
+        out = [front_matter({"title": "Glossary", "description": "The terms and abbreviations used on the LDT4SSC "
+                                                                 "Knowledge Hub, A to Z."}),
+               "# Glossary\n",
+               "The terms and abbreviations used on the Knowledge Hub. Across the Hub, the first mention of a term on a "
+               "page is underlined: hover it for its definition, or open it for its page.\n",
+               " · ".join(f"[{l}](#letter-{l.lower() if l != '#' else 'other'})" for l in letters) + "\n"]
+        for l in letters:
+            out.append(f"## {l} {{ #letter-{l.lower() if l != '#' else 'other'} }}\n")
+            for t in by_letter[l]:
+                out.append(f"### {t.title} {{ #{anchor(t.id)} }}\n")
+                if t.values("skos:altLabel"):
+                    out.append(f'<div class="kb-meta" markdown>\n\n**Abbreviation:** '
+                               f'{", ".join(esc(a) for a in t.values("skos:altLabel"))}\n\n</div>\n')
+                out.append((str(t.fields.get("skos:definition") or "").strip() or "*No definition yet.*") + "\n")
+                more = [f"[Term page]({t.id})"]
+                if t.values("rdfs:seeAlso"):
+                    more.append("see also " + self.values_md(t.values("rdfs:seeAlso")))
+                out.append('<div class="kb-meta" markdown>\n\n' + " · ".join(more) + "\n\n</div>\n")
+        return "\n".join(out)
+
+    # -- facets, removed records, the ontology, the index --------------------------
+
+    def facet_tags(self) -> dict[str, list[str]]:
+        tags = defaultdict(set)
+        names = {v[0]: k for k, v in FACETS.items()}
+        for r in self.kb.records:
+            for t in self.tags_of(r):
+                tags[names[t.split(": ", 1)[0]]].add(t)
+        return {k: sorted(v, key=str.lower) for k, v in tags.items()}
+
+    def facet_page(self, facet: str, tags: list[str]) -> str:
+        name, title = FACETS[facet]
+        out = (front_matter({"title": title}) + f"# {title}\n\n"
+               f"Every record page carries tags; this page lists the pages under each *{name}* tag. "
+               f"[All facets](../index.md)\n\n")
+        if not tags:
+            why = " Pilots list the resources they use under `uses` in their `pilot.yaml`." if facet == "pilot" else ""
+            return out + f"No record carries a *{name}* tag yet.{why}\n"
+        return out + f"<!-- material/tags {{ include: {json.dumps(tags, ensure_ascii=False)} }} -->\n"
+
+    def facets_index(self, facets: dict[str, list[str]]) -> str:
+        out = [front_matter({"title": "Facets"}), "# Facets\n",
+               "The record pages of the Knowledge Base carry tags. Each facet lists the pages under each of its tags.\n"]
+        for f, (name, title) in FACETS.items():
+            out.append(f"- [{title}]({f}/index.md): {len(facets.get(f, []))} tags")
+        return "\n".join(out) + "\n"
+
+    def removed_page(self, row: dict) -> str:
+        cid = row["id"]
+        out = [front_matter({"title": f"{cid} (removed)", "search": {"exclude": True}}),
+               f"# {cid}\n",
+               f"!!! warning \"Removed on {row.get('date', '')}\"\n    {esc(row.get('reason', ''))}\n"]
+        if row.get("replaced_by"):
+            out.append(f"Replaced by {self.link(row['replaced_by'])}.\n")
+        out.append(f"Removed records are listed in [kb/REMOVED.csv]({REPO}/blob/main/kb/REMOVED.csv). "
+                   "Ids never change and are never reused.\n")
+        return "\n".join(out)
+
+    def ns_page(self) -> str:
+        from rdflib import Graph
+        from rdflib.namespace import OWL, RDF, RDFS, SKOS
+        g = Graph().parse(MODEL / "ldt4ssc.ttl")
+        out = [front_matter({"title": "LDT4SSC ontology", "description": "The classes and property of the LDT4SSC "
+                                                                         "Knowledge Base, and its shapes."}),
+               "# LDT4SSC ontology\n",
+               f"The namespace `{kblib.NS}`: the Knowledge Base's own classes and property. Everything else uses "
+               "standard vocabularies (DCAT, Dublin Core, ADMS, FOAF, SKOS, DOAP, W3C EARL).\n",
+               '<div class="kb-meta" markdown>\n',
+               "| Term | Kind | Definition |\n|---|---|---|"]
+        for s in sorted(set(g.subjects(RDF.type, OWL.Class)) | set(g.subjects(RDF.type, OWL.ObjectProperty)), key=str):
+            kind = "Class" if (s, RDF.type, OWL.Class) in g else "Property"
+            name = compact(str(s))
+            out.append(f"| `{name}` {{ #{name.split(':', 1)[1]} }} | {kind} | "
+                       f"{esc(g.value(s, SKOS.definition) or g.value(s, RDFS.comment) or '')} |")
+        out.append("\n</div>\n")
+        out.append("**Files:** [the ontology (Turtle)](index.ttl) · [the SHACL shapes](shapes.ttl) · "
+                   "[JSON-LD context of the records](context.jsonld) · "
+                   "[JSON-LD context of pilot updates](update-context.jsonld) · "
+                   f"[all lists]({GRAPH}vocab.ttl)\n")
+        out.append(f"How records use them: [kb/README.md]({REPO}/blob/main/kb/README.md).\n")
+        return "\n".join(out)
+
+    def index_page(self, facets: dict[str, list[str]]) -> str:
+        here = "id/index.md"
+        counts = defaultdict(int)
+        for r in self.kb.records + self.kb.pages + self.kb.updates:
+            counts[r.type] += 1
+        out = [front_matter({"title": "Knowledge Base", "description": "The records of the LDT4SSC Knowledge Base, "
+                                                                       "its lists and its data."}),
+               "# Knowledge Base\n",
+               "Every record of the Knowledge Base has a page at `/id/<kind>/<name>/`, its id's web address, with its "
+               "data beside it (`index.ttl`, `index.jsonld`).\n", "## Records\n"]
+        for cls in CLASS_ORDER:
+            if counts.get(cls):
+                tag = f"{FACETS['class'][0]}: {self.class_label(cls)}"
+                where = "tags/class/index.md" if any(tag in t for t in facets.get("class", [])) else None
+                label = f"[{self.class_label(cls)}]({rel(here, where)})" if where else self.class_label(cls)
+                out.append(f"- {label}: {counts[cls]}")
+        out.append("\n## Lists\n")
+        for s in sorted(self.schemes.values(), key=lambda s: s["title"].lower()):
+            out.append(f"- [{esc(s['title'])}]({rel(here, 'id/' + s['folder'] + '/index.md')})")
+        out.append("\n## Facets\n")
+        out.append(f"[All facets]({rel(here, 'tags/index.md')}), the tag listings behind the resource catalogues.\n")
+        out.append("## Data\n")
+        out.append(f"- The whole graph: [kb.ttl]({GRAPH}kb.ttl), [kb.jsonld]({GRAPH}kb.jsonld), [kb.nt]({GRAPH}kb.nt)\n"
+                   f"- The catalogue (DCAT-AP 3): [catalogue.ttl]({GRAPH}catalogue.ttl)\n"
+                   f"- The lists: [vocab.ttl]({GRAPH}vocab.ttl)\n"
+                   f"- The ontology and shapes: [ns]({rel(here, 'ns/index.md')})\n"
+                   f"- For LLMs and agents: [llms.txt]({HUB}/llms.txt) and [AGENTS.md]({REPO}/blob/main/AGENTS.md)\n")
+        return "\n".join(out)
+
+    def llms_txt(self) -> str:
+        counts = defaultdict(int)
+        for r in self.kb.records:
+            counts[self.class_label(r.type)] += 1
+        summary = ", ".join(f"{n} {k.lower()}{'s' if n != 1 else ''}"
+                            for k, n in sorted(counts.items(), key=lambda x: -x[1]))
+        return f"""# LDT4SSC Knowledge Hub
+
+> The Knowledge Hub of LDT4SSC (Local Digital Twins for Smart and Sustainable Communities), an EU project
+> funded by the Digital Europe Programme. It guides the project's pilots and any city building a Local
+> Digital Twin, and keeps a Knowledge Base: a linked graph of {summary}.
+
+## Main pages
+
+- [Getting started]({HUB}/getting-started/): four user journeys
+- [Technical resources]({HUB}/resources_content/tech_resources/) and [non-technical resources]({HUB}/resources_content/non_tech_resources/): the resource catalogues
+- [Blueprint explorer]({HUB}/blueprint/explorer/): resources by component of the LDT4SSC Interoperability Blueprint, and each pilot's adherence
+- [Pilot Journey]({HUB}/journey/): the pilots, their pages and updates
+- [Glossary]({HUB}/glossary/)
+- [Knowledge Base]({HUB}/id/): records by class, lists and data
+
+## Records and ids
+
+- Every record has an id such as `res:postgis`, which is also its web address: {HUB}/id/resource/postgis/
+- The page at that address shows the record; `index.ttl` and `index.jsonld` beside it give its data.
+- Prefixes: res (resource), agent (organisation), pilot, usecase (use case), demo (demonstrator), call (open call), term (glossary term), result (test result), update (pilot update), page (Hub page). Lists: {HUB}/id/<list>/
+- Ontology and shapes: {HUB}/ns/
+
+## Data
+
+- [kb.ttl]({GRAPH}kb.ttl), [kb.jsonld]({GRAPH}kb.jsonld), [kb.nt]({GRAPH}kb.nt): the whole graph, with derived links ("used by", mentions)
+- [catalogue.ttl]({GRAPH}catalogue.ttl): the resources as a DCAT-AP 3 catalogue
+- [vocab.ttl]({GRAPH}vocab.ttl): all lists (SKOS)
+- [sitemap.xml]({HUB}/sitemap.xml)
+
+## Optional
+
+- [AGENTS.md]({REPO}/blob/main/AGENTS.md): how an agent navigates the Knowledge Base from a clone, with `kb.py show`, `search`, `used-by` and `query`
+- [Source repository]({REPO})
+"""
+
+    # -- markers on Hub pages ----------------------------------------------------------
+
+    def catalogue(self, audience: str, here: str) -> str:
+        aud = f"aud:{audience}"
+        res = [r for r in self.resources if aud in r.values("dcterms:audience")]
+        bb_parent = {b: ps for b, ps in self.d.broader.items() if b.startswith("bb:")}
+        pillars = [b for b in self.scheme_of if b.startswith("bb:")
+                   and any(p in ("bb:technical", "bb:business-and-organisational") for p in bb_parent.get(b, []))]
+        tops = {"bb:technical": 0, "bb:business-and-organisational": 1 if audience == "technical" else -1}
+
+        def pillar_of(b):
+            seen = b
+            while seen and seen not in pillars:
+                ps = bb_parent.get(seen, [])
+                seen = ps[0] if ps else None
+            return seen
+        sections = defaultdict(lambda: defaultdict(list))
+        for r in res:
+            bbs = [t for t in r.values("dcat:theme") if t.startswith("bb:")]
+            for b in bbs or [None]:
+                p = pillar_of(b) if b else None
+                sections[p][b if b != p else None].append(r.id)
+        pillar_order = sorted((p for p in sections if p), key=lambda p: (
+            tops.get(bb_parent.get(p, [None])[0], 2), self.label(p).lower())) + ([None] if None in sections else [])
+        out = ['<div class="kb-meta" markdown>\n',
+               f"{len(res)} resources, by pillar and building block of the Blueprint. Browse them by facet: " +
+               " ".join(f"[{FACETS[f][0]}]({rel(here, f'tags/{f}/index.md')}){{ .md-button }}"
+                        for f in CATALOGUE_FACETS) +
+               f" or by component in the [Blueprint explorer]({rel(here, 'blueprint/explorer/index.md')}).\n"]
+        for p in pillar_order:
+            out.append(f'=== "{self.label(p) if p else "No building block yet"}"\n')
+            groups = sections[p]
+            for b in sorted(groups, key=lambda b: (b is not None, self.label(b).lower() if b else "")):
+                heading = self.label(b) if b else ("General" if p else "Not classified yet")
+                out.append(f"    ### {heading}\n")
+                out.append("    | Resource | Type | Role | Publishers | Used by |\n    |---|---|---|---|---|")
+                for x in sorted(groups[b], key=lambda x: self.label(x).lower()):
+                    r = self.kb.by_id[x]
+                    out.append(f"    | {self.link(x)} | {self.links(r.values('dcterms:type'))} | "
+                               f"{self.link(self.d.role[x]) if self.d.role.get(x) else ''} | "
+                               f"{self.links(r.values('dcterms:publisher'))} | {self.used_by_pilots(x)} |")
+                out.append("")
+        out.append("</div>\n")
+        return "\n".join(out)
+
+    def pilot_directory(self, here: str) -> str:
+        by_call = defaultdict(list)
+        for p in self.pilots:
+            by_call[p.fields.get("dcterms:isPartOf", "")].append(p)
+        out = ['<div class="kb-meta" markdown>\n']
+        for call in sorted(by_call):
+            out.append(f"### {self.label(call) if call else 'Other pilots'}\n")
+            out.append('<div class="grid cards" markdown>\n')
+            for p in by_call[call]:
+                facts = [self.links(p.values("dcat:theme")), self.links(p.values("ldt4ssc:stage"))]
+                places = self.links(p.values("dcterms:spatial"))
+                out.append(f"-   **{self.link(p.id)}**\n\n    ---\n\n    {' · '.join(f for f in facts if f)}\n\n"
+                           f"    {esc(one_line(p.fields.get('dcterms:description', ''), 220))}\n" +
+                           (f"\n    :material-map-marker: {places}\n" if places else ""))
+            out.append("</div>\n")
+        out.append("</div>\n")
+        return "\n".join(out)
+
+    def updates_feed(self, here: str) -> str:
+        index = DOCS / "journey" / "all_updates_index.json"
+        entries = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
+        if not entries:
+            return "No updates posted yet.\n"
+        out = ['<div class="kb-meta" markdown>\n']
+        month = None
+        for e in entries:
+            if str(e.get("date", ""))[:7] != month:
+                month = str(e.get("date", ""))[:7]
+                out.append(f"### {month}\n")
+            uid = f"update:{e.get('short_name')}/{e.get('slug')}"
+            title = self.link(uid, here, e.get("title") or e.get("slug")) if uid in self.kb.by_id else esc(e.get("title"))
+            authors = ", ".join(a.get("name", "") if isinstance(a, dict) else str(a) for a in e.get("authors") or [])
+            pilot = f"pilot:{e.get('short_name')}"
+            out.append(f"**{title}**  \n{esc(e.get('date', ''))} · {esc(e.get('type', ''))} · "
+                       f"{self.link(pilot) if pilot in self.kb.by_id else esc(e.get('pilot_name', ''))}"
+                       + (f" · {esc(authors)}" if authors else "") + "\n")
+            if e.get("summary"):
+                out.append(f"{esc(one_line(e['summary'], 300))}\n")
+        out.append("</div>\n")
+        return "\n".join(out)
+
+    def expand_markers(self, markdown: str, here: str) -> str:
+        def repl(m):
+            kind, arg = m.group(1), (m.group(2) or "").strip()
+            if kind == "catalogue":
+                return self.catalogue(arg.split("=", 1)[-1] or "technical", here)
+            if kind == "adherence":
+                return self.adherence_summary(arg, here)
+            if kind == "pilots":
+                return self.pilot_directory(here)
+            if kind == "updates":
+                return self.updates_feed(here)
+            return m.group(0)
+        return MARKER_RE.sub(repl, markdown)
+
+
+MARKER_RE = re.compile(r"^<!--\s*kb:(catalogue|adherence|pilots|updates)\b([^>]*?)-->\s*$", re.M)
+LEGEND = ("**Levels:** " + " · ".join(f'<span class="kb-level kb-level-{n}">{LEVELS[n][1]} {n} {LEVELS[n][0]}</span>'
+                                      for n in range(4)) +
+          ' · <span class="kb-failed">:material-alert: failed</span>: the latest result for a recommended standard failed')
+
+
+def anchor(cid: str) -> str:
+    """The anchor of a list value or a term on its list page: the last part of its address."""
+    iri = expand(cid)
+    return re.split(r"[/#]", iri.rstrip("/"))[-1] if iri != cid else cid.split(":", 1)[-1]
+
+
+# ---------------------------------------------------------------------------
+# Pilot pages: written by the aggregator (scripts/aggregate_pilots.py)
+# ---------------------------------------------------------------------------
+
+PILOTS_DIR = DOCS / "journey" / "pilots"
+
+
+def pilot_extras(kb: kblib.KnowledgeBase, pid: str) -> dict:
+    """use_cases, resources, assets and results, for pilot.json and all_pilots.json."""
+    p = kb.by_id[pid]
+    def item(cid, *keys):
+        r = kb.by_id.get(cid)
+        out = {"id": cid, "title": r.title if r else cid}
+        for k, name in keys:
+            if r and r.fields.get(k):
+                out[name] = r.fields[k]
+        return out
+    assets = [r.id for r in kb.records if r.type == "adms:Asset" and r.fields.get("dcterms:isPartOf") == pid]
+    results = [r for r in kb.records if r.type == "earl:Assertion" and r.fields.get("earl:subject") == pid]
+    return {
+        "use_cases": [item(u, ("dcterms:description", "description")) for u in p.values("dcterms:subject")],
+        "resources": [item(x, ("dcat:landingPage", "url")) for x in p.values("dcterms:requires")],
+        "assets": [item(x, ("dcat:landingPage", "url"), ("dcterms:type", "type")) for x in assets],
+        "results": [{"id": r.id, "standard": r.fields.get("earl:test"), "test": r.fields.get("earl:assertedBy"),
+                     "mode": r.fields.get("earl:mode"), **{k.split(":")[1]: v for k, v in
+                                                          (r.fields.get("earl:result") or {}).items()}}
+                    for r in results],
+    }
+
+
+def _record_links_to_ids(kb: kblib.KnowledgeBase, r: Record) -> str:
+    """A harvested record's text, with its relative links to record files written as ids (Hub page style)."""
+    def repl(m):
+        target = m.group(2)
+        if target.split("#", 1)[0].endswith(".md") and not re.match(r"^[a-z]+:", target):
+            hit = kb.by_file.get(kblib.resolve_relative(r.path, target))
+            if hit:
+                return f"[{m.group(1)}]({hit.id})"
+        return m.group(0)
+    return kblib.MD_LINK_RE.sub(repl, r.text)
+
+
+def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dict]) -> str:
+    """A pilot's Journey page, from its harvested records, pilot.json (contact) and its updates."""
+    p = kb.by_id[pid]
+    slug = pid.split(":", 1)[1]
+    here = f"journey/pilots/{pilot.get('round', 'round1')}/{slug}/index.md"
+
+    def lk(cid, text=None):
+        return f"[{esc(text if text is not None else (kb.by_id[cid].title if cid in kb.by_id else kb.label(cid)))}]({cid})"
+
+    out = [front_matter({"title": p.title, "description": one_line(p.fields.get("dcterms:description"))},
+                        comment=f"# GENERATED by scripts/aggregate_pilots.py from kb/harvested/pilot/{slug}.md, "
+                                "pilot.json and the pilot's updates. Do not edit.\n"),
+           f"# {p.title}\n"]
+    if p.fields.get("dcterms:description"):
+        out.append(str(p.fields["dcterms:description"]).strip() + "\n")
+    facts = []
+    if p.fields.get("dcterms:isPartOf"):
+        facts.append(("Open call", lk(p.fields["dcterms:isPartOf"])))
+    ws = [t for t in p.values("dcat:theme") if t.startswith("ws:")]
+    if ws:
+        facts.append(("Work strand", ", ".join(lk(w) for w in ws)))
+    if p.fields.get("ldt4ssc:stage"):
+        facts.append(("Stage", lk(p.fields["ldt4ssc:stage"])))
+    if p.values("dcterms:spatial"):
+        facts.append(("Places", ", ".join(lk(x) for x in p.values("dcterms:spatial"))))
+    roles = {kblib.norm_name(c.get("name", "")): c.get("role", "") for c in pilot.get("consortium") or []
+             if isinstance(c, dict)}
+    partners = []
+    for a in p.values("dcterms:contributor"):
+        role = next((v for k, v in roles.items() if kb.by_id.get(a) and
+                     k in {kblib.norm_name(n) for n in [kb.by_id[a].title] + [str(x) for x in kb.by_id[a].values("skos:altLabel")]}), "")
+        partners.append(lk(a) + (f" ({esc(role)})" if role else ""))
+    if partners:
+        facts.append(("Partners", ", ".join(partners)))
+    contact = pilot.get("contact") or {}
+    if isinstance(contact, dict) and (contact.get("name") or contact.get("email")):
+        who = esc(contact.get("name", ""))
+        if contact.get("organisation"):
+            who += f" ({esc(contact['organisation'])})"
+        if contact.get("email"):
+            who += f", <{contact['email']}>"
+        facts.append(("Contact", who.strip(", ")))
+    if p.fields.get("doap:repository"):
+        facts.append(("Repository", f"<{p.fields['doap:repository']}>"))
+    out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in facts) + "\n</div>\n")
+    text = _record_links_to_ids(kb, p).strip()
+    if text:
+        out.append(text + "\n")
+    out.append("## Use cases\n")
+    ucs = p.values("dcterms:subject")
+    if ucs:
+        for u in ucs:
+            r = kb.by_id.get(u)
+            if not r:
+                continue
+            out.append(f"### {r.title}\n")
+            if r.fields.get("dcterms:description"):
+                out.append(str(r.fields["dcterms:description"]).strip() + "\n")
+            themes = [t for t in r.values("dcat:theme") if t.startswith("theme:")]
+            out.append('<div class="kb-meta" markdown>\n\n' + lk(u, "Use case page") +
+                       (" · Data themes: " + ", ".join(lk(t) for t in themes) if themes else "") + "\n\n</div>\n")
+    else:
+        out.append("None listed yet.\n")
+    if "## Resources we use" not in text:
+        out.append("## Resources we use\n")
+        out.append(('<div class="kb-meta" markdown>\n\n' + "\n".join(f"- {lk(x)}" for x in p.values("dcterms:requires"))
+                    + "\n\n</div>\n") if p.values("dcterms:requires") else
+                   "None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.\n")
+    out.append("## Assets\n")
+    assets = sorted((r for r in kb.records if r.type == "adms:Asset" and r.fields.get("dcterms:isPartOf") == pid),
+                    key=lambda r: r.title.lower())
+    if assets:
+        out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(
+            f"- {lk(a.id)}: {esc(one_line(a.fields.get('dcterms:description', ''), 200))}" for a in assets) +
+                   "\n\n</div>\n")
+    else:
+        out.append("None listed yet.\n")
+    out.append("## Blueprint adherence\n")
+    out.append(f"<!-- kb:adherence {pid} -->\n")
+    out.append("## Updates\n")
+    out.append(f"[:material-rss: Subscribe via RSS]({rel(here, f'feeds/{slug}.xml')})\n"
+               if (DOCS / "feeds" / f"{slug}.xml").exists() else "")
+    if updates:
+        rows = []
+        for e in sorted(updates, key=lambda e: str(e.get("date", "")), reverse=True):
+            f = f"updates/{e.get('slug')}.md"
+            title = f"[{esc(e.get('title') or e.get('slug'))}]({f})" if (PILOTS_DIR / pilot.get("round", "") / slug / f).exists() \
+                else esc(e.get("title") or e.get("slug"))
+            authors = ", ".join(a.get("name", "") if isinstance(a, dict) else str(a) for a in e.get("authors") or [])
+            rows.append(f"**{title}**  \n{esc(e.get('date', ''))} · {esc(e.get('type', ''))}"
+                        + (f" · {esc(authors)}" if authors else "")
+                        + (f"  \n{esc(one_line(e['summary'], 300))}" if e.get("summary") else "") + "\n")
+        out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(rows) + "\n</div>\n")
+    else:
+        out.append("No updates posted yet.\n")
+    source = p.fields.get("dcterms:source", "")
+    m = re.search(r"/blob/([0-9a-f]{7,40})/", str(source))
+    where = f"`pilot.yaml` at {m.group(1)[:7]}" if m and "pilot-profiles" not in source else \
+        "the pilot's profile" if "pilot-profiles" in str(source) else "the pilot registry"
+    out.append("---\n")
+    out.append(f"Source: [{where}]({source})" if str(source).startswith("http") else f"Source: {where}")
+    out.append(f" · [:octicons-arrow-left-24: Pilot Journey]({rel(here, 'journey/index.md')})\n")
+    return "\n".join(out)
+
+
+def write_pilot_pages(all_pilots_path: Path = DOCS / "journey" / "all_pilots.json") -> int:
+    """Rewrite each harvested pilot's Journey page, and add its records to pilot.json and all_pilots.json."""
+    kb = kblib.KnowledgeBase()
+    pilots = json.loads(all_pilots_path.read_text(encoding="utf-8")) if all_pilots_path.exists() else []
+    n = 0
+    for pilot in pilots:
+        pid = f"pilot:{pilot.get('short_name')}"
+        if pid not in kb.by_id:
+            continue
+        dest = PILOTS_DIR / pilot.get("round", "round1") / pilot["short_name"]
+        dest.mkdir(parents=True, exist_ok=True)
+        pilot.update(pilot_extras(kb, pid))
+        (dest / "pilot.json").write_text(json.dumps(pilot, indent=2, sort_keys=True, ensure_ascii=True),
+                                         encoding="utf-8")
+        idx = dest / "updates_index.json"
+        updates = json.loads(idx.read_text(encoding="utf-8")) if idx.exists() else []
+        (dest / "index.md").write_text(pilot_page(kb, pid, pilot, updates), encoding="utf-8", newline="\n")
+        n += 1
+    all_pilots_path.write_text(json.dumps(pilots, indent=2), encoding="utf-8")
+    return n
+
+
+if __name__ == "__main__":   # rewrite the pilot pages from the last harvest, offline
+    print(f"Wrote {write_pilot_pages()} pilot pages.")

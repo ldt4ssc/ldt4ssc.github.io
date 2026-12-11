@@ -290,9 +290,13 @@ def load_pages() -> list[Record]:
         if fm.get("type") == "ldt4ssc:HubPage" and isinstance(fm.get("id"), str):
             out.append(Record(id=fm["id"], type="ldt4ssc:HubPage", fields=fm, text=body, path=path, kind="page"))
         else:
-            out.append(Record(id=f"<{HUB}/{site_url(rel)}>", type="foaf:Document",
-                              fields={"title": fm.get("title") or first_heading(body) or rel},
-                              text=body, path=path, kind="document"))
+            doc = Record(id=f"<{HUB}/{site_url(rel)}>", type="foaf:Document",
+                         fields={"title": fm.get("title") or first_heading(body) or rel},
+                         text=body, path=path, kind="document")
+            m = re.fullmatch(r"journey/pilots/[^/]+/([^/]+)/index\.md", rel)
+            if m:   # a pilot's Journey page is the pilot's own page: it never links to itself
+                doc.extra["self"] = f"pilot:{m.group(1)}"
+            out.append(doc)
     return out
 
 
@@ -750,20 +754,29 @@ except ImportError:  # the build always has Markdown (MkDocs needs it)
     Extension = Treeprocessor = object
 
 
+META_CLASS = "kb-meta"   # generated blocks (fields, "used by", catalogues): explicit links only, no names
+
+
 class MentionTreeprocessor(Treeprocessor):
     """Walks the rendered page, never inside headings, code or existing links.
 
-    collect mode: records every record the page links to, explicitly or by name (for the graph).
-    link mode (the MkDocs hook): also turns the first mention of each name into a link, through
-    `make_link(element, record_id, text)`, and lets `on_explicit(element, record_id)` rewrite explicit links.
+    Explicit links (an id as the target, or a relative link from a record to a record file) are
+    mentions. Plain names are mentions too, except inside blocks with the class `kb-meta`.
+
+    collect mode (kb.py build): only records what the page mentions, for the graph.
+    link mode (the MkDocs hook): also turns mentions of names into links, through
+    `make_link(parent, record_id, text)`, the first one per page or all of them, and passes every
+    existing link to `on_explicit(element, record_id or None)`, which may rewrite it.
     """
 
-    def __init__(self, md, linker: Linker, make_link=None, on_explicit=None, first_only: bool = True):
+    def __init__(self, md, linker: Linker, make_link=None, on_explicit=None, first_only: bool = True,
+                 terms_first_only: bool = True):
         super().__init__(md)
         self.linker = linker
         self.make_link = make_link
         self.on_explicit = on_explicit
         self.first_only = first_only
+        self.terms_first_only = terms_first_only
         self.subject: str | None = None      # the page's own record, never linked to itself
         self.source: Path | None = None      # the record file, for relative links
         self.found: set[str] = set()
@@ -774,25 +787,32 @@ class MentionTreeprocessor(Treeprocessor):
         self.found, self._seen = set(), set()
 
     def run(self, root):
-        self._walk(root)
+        # Explicit links win: a record the page links explicitly is not linked again by name.
+        for a in root.iter("a"):
+            rid = self.linker.resolve_href(a.get("href", ""), self.source)
+            if rid:
+                self._seen.add(rid)
+        self._walk(root, True)
         return None
 
-    def _walk(self, el):
+    def _walk(self, el, names: bool):
         if el.tag in SKIP_TAGS:
             return
-        el.text = self._text(el, el.text, None)
-        for child in list(el):
+        names = names and META_CLASS not in (el.get("class") or "").split()
+        children = list(el)   # before linking names: the new links need no walk
+        if names:
+            el.text = self._text(el, el.text, None)
+        for child in children:
             if child.tag == "a":
                 rid = self.linker.resolve_href(child.get("href", ""), self.source)
-                if rid:
-                    if rid != self.subject:
-                        self.found.add(rid)
-                    if self.on_explicit:
-                        self.on_explicit(child, rid)
+                if rid and rid != self.subject:
+                    self.found.add(rid)
+                if self.on_explicit:
+                    self.on_explicit(child, rid)
             elif child.tag not in SKIP_TAGS:
-                self._walk(child)
-            child.tail = self._text(el, child.tail, child)
-        return
+                self._walk(child, names)
+            if names:
+                child.tail = self._text(el, child.tail, child)
 
     def _text(self, parent, text, after):
         if not text:
@@ -802,7 +822,8 @@ class MentionTreeprocessor(Treeprocessor):
             if rid == self.subject:
                 continue
             self.found.add(rid)
-            if self.make_link is None or (self.first_only and rid in self._seen):
+            first_only = self.terms_first_only if rid.startswith("term:") else self.first_only
+            if self.make_link is None or (first_only and rid in self._seen):
                 continue
             self._seen.add(rid)
             pieces.append((text[pos:start], rid, text[start:end]))
@@ -829,6 +850,10 @@ class MentionExtension(Extension):
         md.treeprocessors.register(self.processor, "kb_mentions", 15)
 
 
+# Extensions that only work inside MkDocs (they need its link resolver): left out when rendering offline.
+_MKDOCS_ONLY = {"material.extensions.preview"}
+
+
 def markdown_config() -> tuple[list, dict]:
     """The site's Markdown extensions and their settings, as mkdocs.yml declares them."""
     import contextlib
@@ -837,7 +862,22 @@ def markdown_config() -> tuple[list, dict]:
 
     with contextlib.redirect_stdout(_io.StringIO()), contextlib.redirect_stderr(_io.StringIO()):
         cfg = load_config(str(ROOT / "mkdocs.yml"))
-    return list(cfg["markdown_extensions"]), dict(cfg["mdx_configs"])
+    exts = [e for e in cfg["markdown_extensions"] if not (isinstance(e, str) and e in _MKDOCS_ONLY)]
+    return exts, {k: v for k, v in dict(cfg["mdx_configs"]).items() if k not in _MKDOCS_ONLY}
+
+
+def mention_source(r: Record) -> str:
+    """The Markdown whose links and names count as the record's mentions: a record's description and
+    text (its page shows both), or a page's text. The MkDocs hook renders the same text."""
+    if r.kind == "record":
+        desc = r.fields.get("dcterms:description") or r.fields.get("skos:definition") or ""
+        return (str(desc).strip() + "\n\n" + r.text) if desc else r.text
+    return r.text
+
+
+def own_record(r: Record) -> str:
+    """The record a page or text is about, which it never links to by name."""
+    return r.extra.get("self", r.id)
 
 
 def compute_mentions(kb: KnowledgeBase, linker: Linker | None = None) -> dict[str, set[str]]:
@@ -860,12 +900,13 @@ def compute_mentions(kb: KnowledgeBase, linker: Linker | None = None) -> dict[st
     quiet.enter_context(contextlib.redirect_stderr(_io.StringIO()))
     try:
         for r in kb.all_subjects():
-            if not r.text.strip():
+            source = mention_source(r)
+            if not source.strip():
                 continue
             md.reset()
-            ext.processor.reset(r.id, r.path if r.kind == "record" else None)
+            ext.processor.reset(own_record(r), r.path if r.kind == "record" else None)
             try:
-                md.convert(r.text)
+                md.convert(source)
             except Exception:
                 continue
             if ext.processor.found:
