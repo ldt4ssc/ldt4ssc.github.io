@@ -1,20 +1,19 @@
-document.addEventListener("DOMContentLoaded", () => {
+// The logo leads to the project home, in the top window (escapes the project website's frameset).
+// Delegated and in the capture phase, so it runs before Material's instant navigation.
+document.addEventListener("click", event => {
   // Material for MkDocs logo element
-  const logo = document.querySelector(".md-header__button.md-logo, .md-logo");
-
+  const logo = event.target.closest(".md-header__button.md-logo, .md-logo");
   if (!logo) return;
+  event.preventDefault();
+  event.stopPropagation();
 
-  logo.addEventListener("click", (event) => {
-    event.preventDefault();
+  const targetUrl = "https://ldt4ssc.eu/";
 
-    const targetUrl = "https://ldt4ssc.eu/";
-
-    try {
-      // Try to navigate the top-level window (escapes the frameset)
-      window.top.location = targetUrl;
-    } catch (e) {
-      // Fallback: at least navigate the current frame
-      window.location = targetUrl;
-    }
-  });
-});
+  try {
+    // Try to navigate the top-level window (escapes the frameset)
+    window.top.location = targetUrl;
+  } catch (e) {
+    // Fallback: at least navigate the current frame
+    window.location = targetUrl;
+  }
+}, true);

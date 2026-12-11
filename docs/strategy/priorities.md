@@ -73,7 +73,7 @@ leadership and coordination across initiatives.
 === "For LDT4SSC"
 
     1. Provide practical guidance and tools for implementing the
-       [Interoperability Blueprint](../../blueprint/), especially through training for awarded
+       [Interoperability Blueprint](/blueprint/), especially through training for awarded
        pilots and capacity building for end-users.
     2. Build **governance and coordination mechanisms** to support federation of LDTs beyond
        pilots.
@@ -83,7 +83,7 @@ leadership and coordination across initiatives.
 === "For other stakeholders"
 
     1. **Get prepared to participate** in the LDT ecosystem by aligning with the
-       [Interoperability Blueprint](../../blueprint/).
+       [Interoperability Blueprint](/blueprint/).
     2. Where possible, **contribute to standardisation and interoperability efforts**, including
        policy interoperability and the delivery and adoption of legal enablers.
 
@@ -141,7 +141,7 @@ economic sustainability and supports the emergence of a structured LDT market.
     2. **Contribute to the evolution of business and governance models** (cost-sharing, PPPs) by
        testing viable alternatives and documenting learnings.
     3. **Valorise your services** by following the validation framework — converging alignment
-       with the [Interoperability Blueprint](../../blueprint/), the [ISAQ assessment](../resources_content/tech_resources.md#interoperability-self-assessment-questionnaire-isaq), [Responsible AI Label badges](https://citcomai-hub.github.io/documentation/ai_assessment/),
+       with the [Interoperability Blueprint](/blueprint/), the [ISAQ assessment](../resources_content/tech_resources.md#interoperability-self-assessment-questionnaire-isaq), [Responsible AI Label badges](https://citcomai-hub.github.io/documentation/ai_assessment/),
        [MIM8](https://mims.oascities.org/local-digital-twins), and LDT Toolbox adoption.
 
 === "For LDT4SSC"

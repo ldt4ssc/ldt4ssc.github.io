@@ -1,13 +1,19 @@
 // docs/js/journey.js
+// The Pilot Journey timeline and the deliverables tracker. The pilots come from /journey/all_pilots.json
+// (written by the aggregator); the deliverables from the deliverables sheet, which only this script reads.
+// Runs on each page Material loads (instant navigation), and removes its document listeners first.
 
-document.addEventListener("DOMContentLoaded", () => {
+let journeyCleanup = null;
+
+function initJourney() {
+  if (journeyCleanup) { journeyCleanup(); journeyCleanup = null; }
   // Only run on pages that have journey elements
   const timelineTabs = document.getElementById("timeline-tabs");
   if (!timelineTabs) return;
 
   // ---- Data source configuration ----
   const BASE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT9r0KcIhKLggTKbkD4HJM5zmCXYoVlTIhhriJw9RvlHdAGdZW7Sf6tq0w6wq9UBbVbNSnhMHn5Uf7e/pub";
-  const PILOTS_CSV_URL = BASE_CSV_URL + "?gid=0&single=true&output=csv";
+  const PILOTS_JSON_URL = "/journey/all_pilots.json";
   const DELIVERABLES_CSV_URL = BASE_CSV_URL + "?gid=1738906418&single=true&output=csv";
 
   // ---- Constants ----
@@ -59,24 +65,21 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
-  function mapPilotRow(row) {
+  // all_pilots.json holds only the pilots shown on the Hub.
+  function mapPilot(p) {
     return {
-      id: (row["Pilot ID"] || "").trim(),
-      name: (row["Name"] || "").trim(),
-      cohort: (row["Cohort"] || "").trim(),
-      workStrand: (row["Work Strand"] || "").trim(),
-      composition: (row["Composition"] || "").split(",").map(s => s.trim()).filter(Boolean),
-      pilotLead: (row["Pilot Lead"] || "").trim(),
-      municipalities: (row["Municipalities"] || "").split(",").map(s => s.trim()).filter(Boolean),
-      thirdPartyPartners: (row["Third-party partners"] || "").split(",").map(s => s.trim()).filter(Boolean),
-      startDate: (row["Start Date"] || "").trim(),
-      description: (row["Description"] || "").trim(),
-      useCases: (row["Use-Cases"] || "").split(",").map(s => s.trim()).filter(Boolean),
-      status: (row["Status"] || "").trim(),
-      pageUrl: (row["Page URL"] || "").trim(),
-      kh: (row["KH?"] || "").trim(),
-      pilotPageUrl: (row["pilot_page_url"] || "").trim(),
-      repositoryUrl: (row["repository_url"] || "").trim()
+      id: p.pilot_id || "",
+      name: p.name || "",
+      cohort: "C" + String(p.round || "").replace(/\D/g, ""),
+      workStrand: p.work_strand || "",
+      municipalities: (p.locations || []).map(l => l.city).filter(Boolean),
+      startDate: p.start_date || "",
+      description: p.description || "",
+      status: p.status || "",
+      pageUrl: p.external_page_url || "",
+      kh: "Y",
+      pilotPageUrl: p.pilot_page_url || "",
+      repositoryUrl: p.repository_url || ""
     };
   }
 
@@ -457,15 +460,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  document.addEventListener("mouseover", (e) => {
+  const onOver = (e) => {
     const marker = e.target.closest("[data-tooltip]");
     if (marker && marker.closest(".timeline-grid")) showTooltip({ currentTarget: marker });
-  });
-
-  document.addEventListener("mouseout", (e) => {
+  };
+  const onOut = (e) => {
     const marker = e.target.closest("[data-tooltip]");
     if (marker && marker.closest(".timeline-grid")) hideTooltip();
-  });
+  };
+  document.addEventListener("mouseover", onOver);
+  document.addEventListener("mouseout", onOut);
+  journeyCleanup = () => {
+    document.removeEventListener("mouseover", onOver);
+    document.removeEventListener("mouseout", onOut);
+    window.removeEventListener("resize", syncTimelineDividerHeight);
+    hideTooltip();
+  };
 
   // ---- Utilities ----
   function escapeHtml(str) {
@@ -480,13 +490,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---- Data Loading ----
   async function loadJourneyData() {
     try {
-      console.log("Loading pilot data from Google Sheets...");
       const [pilotsData, deliverablesData] = await Promise.all([
-        fetchCsv(PILOTS_CSV_URL),
+        fetch(PILOTS_JSON_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }),
         fetchCsv(DELIVERABLES_CSV_URL)
       ]);
 
-      allPilots = pilotsData.map(mapPilotRow);
+      allPilots = pilotsData.map(mapPilot);
       allDeliverables = deliverablesData.map(mapDeliverableRow);
 
       console.log(`Loaded ${allPilots.length} pilots, ${allDeliverables.length} deliverables`);
@@ -500,4 +509,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   loadJourneyData();
-});
+}
+
+// Material's document$ emits on the first load and after each instant navigation.
+document$.subscribe(initJourney);

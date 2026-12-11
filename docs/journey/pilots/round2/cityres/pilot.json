@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "Municipality of Ko\u010devje, Municipality of Onda, VTC, Riko",
   "consortium": [
     {
@@ -46,9 +47,21 @@
   "pilot_page_url": "../journey/pilots/round2/cityres/",
   "provider": "",
   "repository_url": "",
+  "resources": [],
+  "results": [],
   "round": "round2",
   "short_name": "cityres",
   "start_date": "2026-09-15",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:cityres-multi-hazard-early-warning",
+      "title": "Multi-hazard early warning"
+    },
+    {
+      "id": "usecase:cityres-resilience-impact-assessment-for-spatial-planning",
+      "title": "Resilience impact assessment for spatial planning"
+    }
+  ],
   "work_strand": "WS2"
 }

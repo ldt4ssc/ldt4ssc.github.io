@@ -87,7 +87,24 @@
     "short_name": "eu-twinlink",
     "start_date": "2026-05-15",
     "status": "EXPLORE",
-    "work_strand": "WS1"
+    "work_strand": "WS1",
+    "use_cases": [
+      {
+        "id": "usecase:eu-twinlink-positive-energy-districts",
+        "title": "Positive energy districts"
+      },
+      {
+        "id": "usecase:eu-twinlink-low-emission-zones",
+        "title": "Low emission zones"
+      },
+      {
+        "id": "usecase:eu-twinlink-sustainable-travel-corridors",
+        "title": "Sustainable travel corridors"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "Ubitech, Technical University of Denmark, Murcia, Ai-nergy, Nicosia Municipality, University of Cyprus, Odins (Odins)",
@@ -179,7 +196,24 @@
         "label": "UBITECH MUNICIPAL Press Release",
         "url": "https://ubitech.eu/ubitech-awarded-ldt4ssc-cascading-grant-to-advance-cross-border-digital-twin-interconnection/"
       }
-    ]
+    ],
+    "use_cases": [
+      {
+        "id": "usecase:municipal-mobility",
+        "title": "Mobility"
+      },
+      {
+        "id": "usecase:municipal-air-quality",
+        "title": "Air-quality"
+      },
+      {
+        "id": "usecase:municipal-public-lighting",
+        "title": "Public lighting"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "City of Kranj, City of Pula, Riko, 3fs",
@@ -234,7 +268,24 @@
     "short_name": "urbanintelligence",
     "start_date": "2026-09-15",
     "status": "EXPLORE",
-    "work_strand": "WS1"
+    "work_strand": "WS1",
+    "use_cases": [
+      {
+        "id": "usecase:urbanintelligence-traffic-environmental-data-sharing",
+        "title": "Traffic & environmental data sharing"
+      },
+      {
+        "id": "usecase:urbanintelligence-predictive-traffic-event-planning",
+        "title": "Predictive traffic & event planning"
+      },
+      {
+        "id": "usecase:urbanintelligence-environmental-measure-scenario-analysis",
+        "title": "Environmental measure scenario analysis"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "City of Helsinki, Prague Institute of Planning and Development, Operator ICT Prague, Czech Academy of Sciences, Land Survey of Finland / Finnish Geospatial Research Institute (NLS FGI)",
@@ -320,7 +371,24 @@
     "status": "EXPLORE",
     "work_strand": "WS3",
     "schema_version": 1,
-    "end_date": "2028-02-29"
+    "end_date": "2028-02-29",
+    "use_cases": [
+      {
+        "id": "usecase:alex-building-energy-retrofit-prioritisation",
+        "title": "Building energy retrofit prioritisation"
+      },
+      {
+        "id": "usecase:alex-climate-action-scenario-simulation",
+        "title": "Climate action scenario simulation"
+      },
+      {
+        "id": "usecase:alex-sustainable-urban-planning",
+        "title": "Sustainable urban planning"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "Lioncode EE, Nestos Municipality, Sandanski Municipality, Kavala Chamber of Commerce, Laboratory of Geoinformatics - AUTH (LabGeo)",
@@ -379,7 +447,20 @@
     "short_name": "geotwin-elbg",
     "start_date": "2026-09-15",
     "status": "EXPLORE",
-    "work_strand": "WS2"
+    "work_strand": "WS2",
+    "use_cases": [
+      {
+        "id": "usecase:geotwin-elbg-predictive-air-quality-risk-assessment",
+        "title": "Predictive air quality risk assessment"
+      },
+      {
+        "id": "usecase:geotwin-elbg-environmental-policy-scenario-analysis",
+        "title": "Environmental policy scenario analysis"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "Multiversal IKE, Lioncode, Union Code X Monoproso pi IKE, Municipality of Pangaio, Municipality of Limanu, Progresso, International Hellenic University (IHU) -- Department of Science and Technology, Fundatia Magdalena Deijs",
@@ -453,7 +534,20 @@
     "short_name": "aquaguard-twin",
     "start_date": "2026-09-15",
     "status": "EXPLORE",
-    "work_strand": "WS2"
+    "work_strand": "WS2",
+    "use_cases": [
+      {
+        "id": "usecase:aquaguard-twin-predictive-flood-risk-forecasting",
+        "title": "Predictive flood risk forecasting"
+      },
+      {
+        "id": "usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning",
+        "title": "Drainage maintenance prioritisation & resilience planning"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "Municipality of Ko\u010devje, Municipality of Onda, VTC, Riko",
@@ -507,7 +601,20 @@
     "short_name": "cityres",
     "start_date": "2026-09-15",
     "status": "EXPLORE",
-    "work_strand": "WS2"
+    "work_strand": "WS2",
+    "use_cases": [
+      {
+        "id": "usecase:cityres-multi-hazard-early-warning",
+        "title": "Multi-hazard early warning"
+      },
+      {
+        "id": "usecase:cityres-resilience-impact-assessment-for-spatial-planning",
+        "title": "Resilience impact assessment for spatial planning"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "City of Ingolstadt, Baral Geohaus - Geoconsulting AG, City of Zagreb",
@@ -556,7 +663,20 @@
     "short_name": "civictwinlab",
     "start_date": "2026-09-15",
     "status": "EXPLORE",
-    "work_strand": "WS2"
+    "work_strand": "WS2",
+    "use_cases": [
+      {
+        "id": "usecase:civictwinlab-public-climate-statistics-dashboard",
+        "title": "Public climate & statistics dashboard"
+      },
+      {
+        "id": "usecase:civictwinlab-emergency-disaster-scenario-planning",
+        "title": "Emergency & disaster scenario planning"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "Ayuntamiento de Madrid, Comune di Codogno, capillar IT, SEAMWARE, Mines Paris - PSL, Politecnico di Milano (POLIMI)",
@@ -670,7 +790,24 @@
         "label": "LDT4SSC Knowledge Hub \u2014 NeWG+ Pilot Page",
         "url": "https://knowledgehub.ldt4ssc.eu/journey/pilots/round2/newg/"
       }
-    ]
+    ],
+    "use_cases": [
+      {
+        "id": "usecase:newg-fresh-food-logistics-optimisation",
+        "title": "Fresh-food logistics optimisation"
+      },
+      {
+        "id": "usecase:newg-governed-data-publishing",
+        "title": "Governed data publishing"
+      },
+      {
+        "id": "usecase:newg-agrifood-corridor-simulation-planning",
+        "title": "Agrifood corridor simulation & planning"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   },
   {
     "composition": "Clockwork, Ubitech, Municipality of Naoussa, Stereograph, Municipality of Vila Franca de Xira, Technical University of Denmark, Nhood Services Portugal, AI-nergy, Austrian Institute of Technology",
@@ -766,6 +903,19 @@
     "start_date": "2026-09-15",
     "status": "EXPLORE",
     "work_strand": "WS2",
-    "schema_version": 1
+    "schema_version": 1,
+    "use_cases": [
+      {
+        "id": "usecase:perform-building-energy-monitoring-optimisation",
+        "title": "Building energy monitoring & optimisation"
+      },
+      {
+        "id": "usecase:perform-renewable-energy-storage-investment-planning",
+        "title": "Renewable energy & storage investment planning"
+      }
+    ],
+    "resources": [],
+    "assets": [],
+    "results": []
   }
 ]

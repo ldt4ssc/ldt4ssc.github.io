@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "Lioncode EE, Nestos Municipality, Sandanski Municipality, Kavala Chamber of Commerce, Laboratory of Geoinformatics - AUTH (LabGeo)",
   "consortium": [
     {
@@ -51,9 +52,21 @@
   "pilot_page_url": "../journey/pilots/round2/geotwin-elbg/",
   "provider": "",
   "repository_url": "",
+  "resources": [],
+  "results": [],
   "round": "round2",
   "short_name": "geotwin-elbg",
   "start_date": "2026-09-15",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:geotwin-elbg-predictive-air-quality-risk-assessment",
+      "title": "Predictive air quality risk assessment"
+    },
+    {
+      "id": "usecase:geotwin-elbg-environmental-policy-scenario-analysis",
+      "title": "Environmental policy scenario analysis"
+    }
+  ],
   "work_strand": "WS2"
 }

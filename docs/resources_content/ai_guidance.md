@@ -167,7 +167,7 @@ A major risk is over-reliance on automation, which can lead to outcomes that lac
 
 The deployment of AI-powered LDTs must be assessed through the lens of societal impact — benefits should not be solely technical or economic but should also contribute to the common good.
 
-**Cost-benefit analysis** — Comprehensive assessments should evaluate not only technical performance but also social equity, environmental sustainability, and legal compliance. See the [Cost-benefit analysis](../non_tech_resources/#cost-benefit-analysis) section for more information.
+**Cost-benefit analysis** — Comprehensive assessments should evaluate not only technical performance but also social equity, environmental sustainability, and legal compliance. See the [Cost-benefit analysis](non_tech_resources.md#cost-benefit-analysis) section for more information.
 
 The need to balance innovation with ecological responsibility must also be taken into account. LDTs rely on vast computational resources, and their carbon footprint must be justified by tangible societal benefits. See [Environmental Impact of AI](#environmental-impact-of-ai) above.
 

@@ -1,5 +1,7 @@
 # Welcome to the LDT4SSC Knowledge Hub
 
+New here? [Getting started](getting-started/index.md) shows what the Hub offers you, and where to start.
+
 The Knowledge Hub is the central reference point for **Local Digital Twins for Smart and
 Sustainable Communities (LDT4SSC)**. It collects the project's outputs — strategy, guidance,
 technical resources and pilot work — and keeps them openly available for reuse beyond the
@@ -57,7 +59,7 @@ project's lifetime.
     Building blocks, workflows and reference architectures for building an interoperable LDT —
     co-created with the pilots and under active development.
 
-    [:octicons-arrow-right-24: Blueprint](blueprint/)
+    [:octicons-arrow-right-24: Blueprint](/blueprint/)
 
 </div>
 

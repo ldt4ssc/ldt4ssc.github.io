@@ -159,7 +159,7 @@ a deployment without standing up their own stack first.
     Building blocks, workflows and reference architectures — co-created with pilots and under
     active development.
 
-    [:octicons-arrow-right-24: Blueprint](../blueprint/)
+    [:octicons-arrow-right-24: Blueprint](/blueprint/)
 
 -   :material-compass-outline:{ .lg .middle } __Strategy & Sustainability__
 

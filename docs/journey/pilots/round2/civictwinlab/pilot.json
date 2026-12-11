@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "City of Ingolstadt, Baral Geohaus - Geoconsulting AG, City of Zagreb",
   "consortium": [
     {
@@ -41,9 +42,21 @@
   "pilot_page_url": "../journey/pilots/round2/civictwinlab/",
   "provider": "",
   "repository_url": "",
+  "resources": [],
+  "results": [],
   "round": "round2",
   "short_name": "civictwinlab",
   "start_date": "2026-09-15",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:civictwinlab-public-climate-statistics-dashboard",
+      "title": "Public climate & statistics dashboard"
+    },
+    {
+      "id": "usecase:civictwinlab-emergency-disaster-scenario-planning",
+      "title": "Emergency & disaster scenario planning"
+    }
+  ],
   "work_strand": "WS2"
 }

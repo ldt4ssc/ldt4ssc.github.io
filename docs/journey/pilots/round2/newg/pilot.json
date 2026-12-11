@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "Ayuntamiento de Madrid, Comune di Codogno, capillar IT, SEAMWARE, Mines Paris - PSL, Politecnico di Milano (POLIMI)",
   "consortium": [
     {
@@ -105,10 +106,26 @@
   "pilot_page_url": "../journey/pilots/round2/newg/",
   "provider": "github",
   "repository_url": "https://github.com/Capillar-IT/ldt4ssc-newg",
+  "resources": [],
+  "results": [],
   "round": "round2",
   "schema_version": 1,
   "short_name": "newg",
   "start_date": "2026-08-31",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:newg-fresh-food-logistics-optimisation",
+      "title": "Fresh-food logistics optimisation"
+    },
+    {
+      "id": "usecase:newg-governed-data-publishing",
+      "title": "Governed data publishing"
+    },
+    {
+      "id": "usecase:newg-agrifood-corridor-simulation-planning",
+      "title": "Agrifood corridor simulation & planning"
+    }
+  ],
   "work_strand": "WS1"
 }

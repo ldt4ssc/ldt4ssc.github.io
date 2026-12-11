@@ -19,7 +19,6 @@ import io
 import json
 import os
 import re
-import shutil
 import sys
 import urllib.parse
 import urllib.request
@@ -33,6 +32,7 @@ from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).parent / "kb"))
 import harvest  # noqa: E402  (scripts/kb/harvest.py)
+import kbpages  # noqa: E402  (scripts/kb/kbpages.py: the pilot pages)
 
 
 class _DateEncoder(json.JSONEncoder):
@@ -92,7 +92,6 @@ HUB_BASE_URL = "https://knowledgehub.ldt4ssc.eu"
 REPO_ROOT = Path(__file__).parent.parent
 PILOTS_DIR = REPO_ROOT / "docs" / "journey" / "pilots"
 FEEDS_DIR = REPO_ROOT / "docs" / "feeds"
-TEMPLATE_MD = PILOTS_DIR / "_template.md"
 
 UPDATE_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$")
 REPO_URL_RE = re.compile(r"^https?://([^/]+)/(.+?)(?:\.git)?/?$")
@@ -813,10 +812,6 @@ def main() -> None:
         dest = PILOTS_DIR / pilot["round"] / pilot["short_name"]
         dest.mkdir(parents=True, exist_ok=True)
 
-        index_path = dest / "index.md"
-        if not index_path.exists() and TEMPLATE_MD.exists():
-            shutil.copy(TEMPLATE_MD, index_path)
-
         (dest / "pilot.json").write_text(
             json.dumps(pilot, indent=2, sort_keys=True, cls=_DateEncoder), encoding="utf-8"
         )
@@ -868,6 +863,10 @@ def main() -> None:
     records = sum(len(r) for r, _ in harvested)
     print(f"Knowledge Base: {records} records harvested from {len(harvested)} pilots "
           f"({len(kb_index.harvested_agents)} new partner organisations); see kb/harvested/REPORT.md")
+
+    # Each pilot's Journey page, written whole from its harvested records and updates; pilot.json and
+    # all_pilots.json gain its use cases, resources, assets and results.
+    print(f"Pilot pages: {kbpages.write_pilot_pages()} written")
 
     print(
         f"{pilots_ok} pilots ok, {pilots_skipped_yaml} with a pilot.yaml or profile not used, "

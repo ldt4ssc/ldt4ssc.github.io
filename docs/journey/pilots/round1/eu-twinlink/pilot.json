@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "Ayuntamiento de Cartagena, City of Almelo, Almelo Energie, Ertico, iLabs Technologies, FHC Corp, Nunsys, iSHARE, LogiNex, University of the Aegean, HyEnSys",
   "consortium": [
     {
@@ -82,9 +83,25 @@
   "pilot_page_url": "../journey/pilots/round1/eu-twinlink/",
   "provider": "gitlab",
   "repository_url": "",
+  "resources": [],
+  "results": [],
   "round": "round1",
   "short_name": "eu-twinlink",
   "start_date": "2026-05-15",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:eu-twinlink-positive-energy-districts",
+      "title": "Positive energy districts"
+    },
+    {
+      "id": "usecase:eu-twinlink-low-emission-zones",
+      "title": "Low emission zones"
+    },
+    {
+      "id": "usecase:eu-twinlink-sustainable-travel-corridors",
+      "title": "Sustainable travel corridors"
+    }
+  ],
   "work_strand": "WS1"
 }

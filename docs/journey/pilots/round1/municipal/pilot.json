@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "Ubitech, Technical University of Denmark, Murcia, Ai-nergy, Nicosia Municipality, University of Cyprus, Odins (Odins)",
   "consortium": [
     {
@@ -83,10 +84,26 @@
   "pilot_page_url": "../journey/pilots/round1/municipal/",
   "provider": "github",
   "repository_url": "https://github.com/ptriantis-ubitech/ldt4ssc-municipal",
+  "resources": [],
+  "results": [],
   "round": "round1",
   "schema_version": 1,
   "short_name": "municipal",
   "start_date": "2026-05-14",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:municipal-mobility",
+      "title": "Mobility"
+    },
+    {
+      "id": "usecase:municipal-air-quality",
+      "title": "Air-quality"
+    },
+    {
+      "id": "usecase:municipal-public-lighting",
+      "title": "Public lighting"
+    }
+  ],
   "work_strand": "WS1"
 }

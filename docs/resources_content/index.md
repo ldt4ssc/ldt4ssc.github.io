@@ -28,7 +28,7 @@ We've organized resources into two complementary categories: **Technical Resourc
 
 ## The LDT Interoperability Blueprint
 
-The [**LDT Interoperability Blueprint**](../blueprint/) provides guidelines on how to build a Local Digital Twin (LDT). The blueprint has a focus on an LDT’s interoperability to enable:
+The [**LDT Interoperability Blueprint**](/blueprint/) provides guidelines on how to build a Local Digital Twin (LDT). The blueprint has a focus on an LDT’s interoperability to enable:
 
 - the easy addition of new Surface-level components on top of existing LDTs, including visualisations, analysis, and decision-making,
 - the reuse of Core and Base-level components for the development of new services,

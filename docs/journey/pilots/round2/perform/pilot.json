@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "Clockwork, Ubitech, Municipality of Naoussa, Stereograph, Municipality of Vila Franca de Xira, Technical University of Denmark, Nhood Services Portugal, AI-nergy, Austrian Institute of Technology",
   "consortium": [
     {
@@ -87,10 +88,22 @@
   "pilot_page_url": "../journey/pilots/round2/perform/",
   "provider": "github",
   "repository_url": "https://github.com/Clockwork-Eng/ldt4ssc-perform",
+  "resources": [],
+  "results": [],
   "round": "round2",
   "schema_version": 1,
   "short_name": "perform",
   "start_date": "2026-09-15",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:perform-building-energy-monitoring-optimisation",
+      "title": "Building energy monitoring & optimisation"
+    },
+    {
+      "id": "usecase:perform-renewable-energy-storage-investment-planning",
+      "title": "Renewable energy & storage investment planning"
+    }
+  ],
   "work_strand": "WS2"
 }

@@ -185,7 +185,7 @@ must be sufficiently in place for an LDT to function, generate value and keep ev
     Anchored in [MIMs Plus](https://living-in.eu/group/7/commitments/mims-plus-version-8-2025),
     [NGSI-LD](https://ngsi-ld.org/) and
     [FAIR principles](https://www.openscience.eu/article/infrastructure/guide-fair-principles).
-    The [LDT Interoperability Blueprint](../blueprint/), the
+    The [LDT Interoperability Blueprint](/blueprint/), the
     [technical resources](../resources_content/tech_resources.md) and the
     [implementation guidance](../guidance_content/implementation.md) do most of the work here.
 

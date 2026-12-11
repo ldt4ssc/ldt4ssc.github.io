@@ -1,4 +1,5 @@
 {
+  "assets": [],
   "composition": "City of Kranj, City of Pula, Riko, 3fs",
   "consortium": [
     {
@@ -47,9 +48,25 @@
   "pilot_page_url": "../journey/pilots/round2/urbanintelligence/",
   "provider": "",
   "repository_url": "",
+  "resources": [],
+  "results": [],
   "round": "round2",
   "short_name": "urbanintelligence",
   "start_date": "2026-09-15",
   "status": "EXPLORE",
+  "use_cases": [
+    {
+      "id": "usecase:urbanintelligence-traffic-environmental-data-sharing",
+      "title": "Traffic & environmental data sharing"
+    },
+    {
+      "id": "usecase:urbanintelligence-predictive-traffic-event-planning",
+      "title": "Predictive traffic & event planning"
+    },
+    {
+      "id": "usecase:urbanintelligence-environmental-measure-scenario-analysis",
+      "title": "Environmental measure scenario analysis"
+    }
+  ],
   "work_strand": "WS1"
 }

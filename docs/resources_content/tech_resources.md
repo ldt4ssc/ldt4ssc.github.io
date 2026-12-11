@@ -16,7 +16,6 @@ dcterms:audience: [aud:technical]
     - [Interoperability Self-Assessment Questionnaire (ISAQ)](#interoperability-self-assessment-questionnaire-isaq) - Assess your interoperability level
     - [What is a Local Digital Twin?](#what-is-a-local-digital-twin) - Core concepts
     - [Example Implementations](#example-implementations) - See LDTs in action
-    - [Reference Architecture](#reference-architecture) - Technical architecture
     - 📚 [Technical Resource Library](#technical-resource-library) - Browse tools & standards
 
 ## 🎯 What you'll find here
@@ -195,106 +194,11 @@ As part of WS1 requirements, pilots are expected to have implemented a [SIMPL Go
 
 ## 📚 Technical Resource Library
 
-!!! note "How to use this library"
-    Filter resources by **Layer**, **MIMs Plus**, **Category**, **Scope**, or **origin within the Smart Communities Ecosystem**. Click any badge on a resource card to filter by that value directly. Use the search bar to find specific standards or tools, and suggest new resources using the button below.
+The library lists every technical resource of the Knowledge Base, by pillar and building block of the LDT4SSC Interoperability Blueprint. Each resource has its own page: hover a title for a summary. To browse by type, role, component, work strand, MIM or the pilots that use a resource, use the facet buttons; to search, use the search bar at the top.
 
-The technical resource library is categorised by layer (according to the MIM8 layers), by category (standards, protocols and specs; tools and implementations; frameworks and methodologies; or assessment and alignment), by scope, and by origin — resources from the LDT4SSC project or the broader Smart Communities Ecosystem are highlighted alongside general external resources.
+[Suggest a Resource](#suggest-a-resource){ .md-button }
 
-<div style="text-align: center; margin-bottom: 1.5rem;">
-  <a href="#suggest-a-resource" class="suggest-resource-button">Suggest a Resource</a>
-</div>
-
-<div id="resource-filters" class="md-typeset">
-  <!-- Top row: Layer and MIMs -->
-  <div class="filter-row-badges">
-    <div class="filter-section">
-      <label>
-        Layer
-        <span class="info-tooltip-wrapper">
-          <span class="info-icon">?</span>
-          <div class="info-tooltip-content">
-            Based on the MIM8 layers
-            <a href="https://mims.oascities.org/mims-specification-v9.0/local-digital-twins" target="_blank" class="tooltip-link">See more</a>
-          </div>
-        </span>
-      </label>
-      <div id="filter-category" class="layer-filter-checkboxes">
-        <!-- Layer checkboxes will be filled by JS -->
-      </div>
-    </div>
-
-    <div class="filter-section">
-      <label>
-        MIMs Plus
-        <span class="info-tooltip-wrapper">
-          <span class="info-icon">?</span>
-          <div class="info-tooltip-content">
-            Based on the Minimal Interoperability Mechanisms (MIMs) Plus Specification 9.0
-            <a href="https://mims.oascities.org/mims-plus-specification-9.0" target="_blank" class="tooltip-link">See more</a>
-          </div>
-        </span>
-      </label>
-      <div id="filter-mims" class="mim-filter-checkboxes">
-        <!-- MIM checkboxes will be filled by JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Middle row: Dropdowns -->
-  <div class="filter-row-dropdowns">
-    <div class="filter-section">
-      <label for="filter-resource-category">Category</label>
-      <select id="filter-resource-category">
-        <option value="">All Categories</option>
-        <!-- Categories will be filled by JS -->
-      </select>
-    </div>
-
-    <div class="filter-section">
-      <label for="sort-by">Sort By</label>
-      <select id="sort-by">
-        <option value="title">Title (A–Z)</option>
-        <option value="mim">MIMs Plus</option>
-        <option value="thematic-area">Layer</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Badge filters row: Scope + Origin -->
-  <div class="filter-row-badges">
-    <div class="filter-section">
-      <label>Scope</label>
-      <div id="filter-scope" class="scope-filter-checkboxes">
-        <!-- Scope badges will be filled by JS -->
-      </div>
-    </div>
-
-    <div class="filter-section">
-      <label>From the Ecosystem</label>
-      <div id="filter-origin" class="origin-filter-checkboxes">
-        <!-- Origin badges will be filled by JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom row: Search -->
-  <div class="filter-row-search">
-    <div class="filter-section-search">
-      <label for="filter-search">Search</label>
-      <input type="text" id="filter-search" placeholder="Title, tags, description...">
-    </div>
-  </div>
-
-  <div class="filter-summary">
-    <div id="results-count"></div>
-    <button id="clear-filters" type="button">Clear filters</button>
-  </div>
-</div>
-
-<div id="resource-cards">
-  <!-- Cards will be injected by JS -->
-  <p style="text-align: center; color: #616161;">Loading resources...</p>
-</div>
+<!-- kb:catalogue audience=technical -->
 
 ## Suggest a Resource
 
@@ -304,9 +208,7 @@ description, why it matters for Local Digital Twins, the publisher, and who it i
 
 Others can upvote or comment, and curators add agreed suggestions to the catalogue.
 
-<p style="text-align: center; margin-top: 1.5rem;">
-  <a href="https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/new?category=knowledge-base-suggestions" class="suggest-resource-button" target="_blank" rel="noopener">Suggest a resource on GitHub</a>
-</p>
+[Suggest a resource on GitHub](https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/new?category=knowledge-base-suggestions){ .md-button .md-button--primary target="_blank" rel="noopener" }
 
 <p style="text-align: center; color: #616161; font-size: 0.8rem;">
   Posting needs a free GitHub account. To report an error in an existing entry,

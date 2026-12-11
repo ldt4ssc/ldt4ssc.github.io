@@ -8,7 +8,7 @@ This page is the entry point for the pilots' *building* phase: it brings the **m
 on paper to a working, interoperable Local Digital Twin.
 
 Where the [Resources](../resources_content/index.md) section is a *library* — a
-catalogue of standards, tools, methodologies and frameworks to draw from — this page brings them together with reference workflows linking to the [**Blueprint**](../../blueprint/).
+catalogue of standards, tools, methodologies and frameworks to draw from — this page brings them together with reference workflows linking to the [**Blueprint**](/blueprint/).
 
 
 ## Start here
@@ -89,7 +89,7 @@ feeds into and draws from.
     LDT building blocks, workflows, and reference architectures that make components
     reusable and twins interconnectable.
 
-    [:octicons-arrow-right-24: LDT Interoperability Blueprint](../../blueprint/)
+    [:octicons-arrow-right-24: LDT Interoperability Blueprint](/blueprint/)
 
 -   :material-package-variant:{ .lg .middle } __The EU LDT Toolbox__
 
@@ -103,7 +103,7 @@ feeds into and draws from.
 </div>
 
 !!! info "The Blueprint is being written **with** pilots"
-    The [LDT Interoperability Blueprint](../../blueprint/) is a **living, work-in-progress document, co-created with the pilots**. It is deliberately not finished: the building blocks, workflows and reference architectures in it are refined as pilots hit real obstacles and report back what worked.
+    The [LDT Interoperability Blueprint](/blueprint/) is a **living, work-in-progress document, co-created with the pilots**. It is deliberately not finished: the building blocks, workflows and reference architectures in it are refined as pilots hit real obstacles and report back what worked.
 
     What this means for you, concretely:
 
@@ -227,7 +227,7 @@ which workflow apply to you.
 
 ![High-level view of a Local Digital Twin: LDT Base holds raw data sources and data spaces; LDT Core holds data acquisition and data management within a connectivity envelope; LDT Surface holds analysis, visualisations and decision-making, with services spanning the upper layers](../assets/blueprint/high-level-ldt.jpg){ width="100%" }
 
-*Source: [LDT Interoperability Blueprint](../../blueprint/) — [high-level overview of an LDT](https://spec.knows.idlab.ugent.be/ldt-interoperability-blueprint/latest/#high-level-overview-ldt).*
+*Source: [LDT Interoperability Blueprint](/blueprint/) — [high-level overview of an LDT](https://spec.knows.idlab.ugent.be/ldt-interoperability-blueprint/latest/#high-level-overview-ldt).*
 
 | Level | Layers | Primary work strand |
 |---|---|---|
@@ -714,7 +714,7 @@ end. This is the step that makes the next pilot cheaper than yours.
 | [**EU LDT Toolbox** Marketplace](https://interoperable-europe.ec.europa.eu/collection/ldttoolbox) | Reusable tools and services other European cities can adopt |
 | **LDT4SSC Asset Repository** | Pilot-produced components, configurations and deployment recipes |
 | [**Smart Data Models**](https://github.com/smart-data-models) | New or extended entity models (e.g. `PredictedTrafficFlow`) |
-| [**Interoperability Blueprint**](../../blueprint/) | Gap analyses, obstacles hit, patterns that worked |
+| [**Interoperability Blueprint**](/blueprint/) | Gap analyses, obstacles hit, patterns that worked |
 | [**Knowledge Hub**](../journey/index.md) | Progress updates, lessons learned, published assets |
 
 **How to package**
@@ -759,7 +759,7 @@ end. This is the step that makes the next pilot cheaper than yours.
 
     Building blocks, workflows and reference architectures — co-created with pilots.
 
-    [:octicons-arrow-right-24: Interoperability Blueprint](../../blueprint/)
+    [:octicons-arrow-right-24: Interoperability Blueprint](/blueprint/)
 
 -   :material-package-variant:{ .lg .middle } __Reuse and publish__
 

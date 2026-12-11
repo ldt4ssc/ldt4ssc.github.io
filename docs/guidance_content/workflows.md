@@ -15,7 +15,7 @@ and start being a sequence.
     concrete but **not technology-agnostic**: they name specific open standards, protocols and
     open-source tools that facilitate interoperability, while recognising other technical
     pathways achieve the same result. Where you deviate, write down why — that reasoning is what
-    the [Blueprint](../../blueprint/) needs back from you.
+    the [Blueprint](/blueprint/) needs back from you.
 
     The Blueprint documents two workflows at a finer grain than these strand-level recipes —
     [adding a new Surface-level component](https://spec.knows.idlab.ugent.be/ldt-interoperability-blueprint/latest/#workflow-adding-new-slc-existing-ldt)

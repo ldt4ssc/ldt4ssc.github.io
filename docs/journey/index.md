@@ -238,7 +238,7 @@ The progress tracker shows the 21-month pilot journey with key phases and delive
   <iframe src="https://knowledgehub.ldt4ssc.eu/LDT4SSC_Pilots_Map/index.html"></iframe>
 </div>
 
-<div id="pilot-directory"></div>
+<!-- kb:pilots -->
 
 ---
 
