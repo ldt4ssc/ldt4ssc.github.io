@@ -7,8 +7,7 @@ dcterms:description: >-
   affected stakeholder groups and vulnerable communities.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:un-habitat]
-dcat:landingPage: >-
-  https://unhabitat.org/a-step-by-step-guide-for-a-people-centred-smart-city-strategy-a-playbook-for-national-regional-and-local-governments
+dcat:landingPage: https://unhabitat.org/a-step-by-step-guide-for-a-people-centred-smart-city-strategy-a-playbook-for-national-regional-and-local-governments
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:organisational-form-and-governance-authority]
 ---

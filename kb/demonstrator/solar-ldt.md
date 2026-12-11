@@ -7,6 +7,12 @@ dcterms:description: >-
   entities, and a 7-day weather forecast drives a solar production model.
 dcat:landingPage: https://knowledgehub.ldt4ssc.eu/demo/
 dcat:theme: [bb:visualisation, bb:analysis]
-dcterms:requires: ['res:ngsi-ld', 'res:stellio', 'res:openstreetmap', 'res:open-meteo', 'res:timescaledb', 'res:postgis',
-  'res:grafana']
+dcterms:requires:
+- res:ngsi-ld
+- res:stellio
+- res:openstreetmap
+- res:open-meteo
+- res:timescaledb
+- res:postgis
+- res:grafana
 ---

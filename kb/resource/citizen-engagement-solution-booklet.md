@@ -7,8 +7,7 @@ dcterms:description: >-
   and co‑design.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:european-commission]
-dcat:landingPage: >-
-  https://smart-cities-marketplace.ec.europa.eu/insights/solutions/solution-booklet-citizen-engagement-0
+dcat:landingPage: https://smart-cities-marketplace.ec.europa.eu/insights/solutions/solution-booklet-citizen-engagement-0
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:organisational-form-and-governance-authority]
 ---

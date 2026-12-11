@@ -10,7 +10,13 @@ dcterms:type: eira:ReportingAndDashboardingTechnologyService
 dcterms:publisher: [agent:grafana]
 dcat:landingPage: https://grafana.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:provenance-traceability-and-observability, bb:visualisation, mim:mim8]
+dcat:theme:
+- ws:ws1
+- ws:ws2
+- ws:ws3
+- bb:provenance-traceability-and-observability
+- bb:visualisation
+- mim:mim8
 doap:repository: https://github.com/grafana/grafana
 ---
 

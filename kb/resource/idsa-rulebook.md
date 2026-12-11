@@ -7,8 +7,7 @@ dcterms:description: |-
   It also presents a Political, Economic, Social, Technological, Ecological, Legal Analysis (PESTEL) of the overarching considerations of data spaces which is interesting regarding the impact assessment.
 dcterms:type: eira:OrganisationalAgreementContract
 dcterms:publisher: [agent:idsa]
-dcat:landingPage: >-
-  https://github.com/International-Data-Spaces-Association/IDSA-Rulebook/blob/main/documentation/2.%20Guiding_Principles/2.1%20Overaching_considerations.md
+dcat:landingPage: https://github.com/International-Data-Spaces-Association/IDSA-Rulebook/blob/main/documentation/2.%20Guiding_Principles/2.1%20Overaching_considerations.md
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:organisational-form-and-governance-authority]
 ---

@@ -7,8 +7,7 @@ dcterms:description: >-
   management.
 dcterms:type: eira:SharedPlatformApplicationComponent
 dcterms:publisher: [agent:eu-ldt-toolbox]
-dcat:landingPage: >-
-  https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-city-innovation-planner
+dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-city-innovation-planner
 dcterms:audience: [aud:technical]
 dcat:theme: [ws:ws2, bb:decision-making, mim:mim8]
 dcterms:isPartOf: res:eu-ldt-toolbox

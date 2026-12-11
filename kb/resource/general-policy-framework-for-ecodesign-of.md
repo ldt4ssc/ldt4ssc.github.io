@@ -6,8 +6,7 @@ dcterms:description: >-
   78 criteria and methodology to integrate environmental considerations across the digital service lifecycle.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:arcep]
-dcat:landingPage: >-
-  https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf
+dcat:landingPage: https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:responsible-digital-practices]
 ---

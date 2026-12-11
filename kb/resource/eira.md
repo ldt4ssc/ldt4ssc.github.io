@@ -7,8 +7,7 @@ dcterms:description: >-
   interoperable European public services to businesses and citizens.
 dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:european-commission]
-dcat:landingPage: >-
-  https://interoperable-europe.ec.europa.eu/collection/european-interoperability-reference-architecture-eira
+dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/european-interoperability-reference-architecture-eira
 dcterms:audience: [aud:technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
 dcterms:conformsTo: [res:archimate]

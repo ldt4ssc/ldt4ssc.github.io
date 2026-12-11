@@ -6,6 +6,12 @@ Run:
 Optional env vars:
     GITHUB_TOKEN  — Bearer token for GitHub API / raw content requests (avoids rate-limits)
     GITLAB_TOKEN  — Bearer token for GitLab API requests (only needed for private repos)
+
+Besides the pilot pages' data and the feeds, it harvests each pilot into Knowledge Base
+records under kb/harvested/ (pilot, use cases, assets, manual test results, new partner
+organisations), from the first of: the pilot.yaml in its registered repository, read at the
+head commit of the default branch; its profile in kb/pilot-profiles/; the registry's columns.
+It writes kb/harvested/REPORT.md, which `kb.py build` completes with the SHACL findings.
 """
 
 import csv
@@ -24,6 +30,9 @@ from pathlib import Path
 import yaml
 from feedgen.feed import FeedGenerator
 from jsonschema import Draft202012Validator
+
+sys.path.insert(0, str(Path(__file__).parent / "kb"))
+import harvest  # noqa: E402  (scripts/kb/harvest.py)
 
 
 class _DateEncoder(json.JSONEncoder):
@@ -278,27 +287,68 @@ def _github_get_raw(host: str, owner: str, repo: str, file_path: str, token: str
     return _get(download_url, token=token, timeout=15)
 
 
-def fetch_yaml_overlay(pilot: dict, github_token: str, gitlab_token: str) -> dict:
+def pin_head_commit(provider: str, host: str, project_path: str, token: str) -> str:
+    """The head commit of the repository's default branch."""
+    if provider == "github":
+        owner, repo = project_path.split("/", 1)
+        req = urllib.request.Request(f"{_github_api_base(host)}/repos/{owner}/{repo}/commits/HEAD")
+        req.add_header("Accept", "application/vnd.github.sha")
+        req.add_header("User-Agent", "ldt4ssc-aggregator/1.0")
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.read().decode().strip()
+    proj = urllib.parse.quote(project_path, safe="")
+    project = json.loads(_get(f"https://{host}/api/v4/projects/{proj}", token=token))
+    branch = urllib.parse.quote(project["default_branch"], safe="")
+    info = json.loads(_get(f"https://{host}/api/v4/projects/{proj}/repository/branches/{branch}", token=token))
+    return info["commit"]["id"]
+
+
+def file_address(provider: str, host: str, project_path: str, sha: str, file_path: str) -> str:
+    if provider == "github":
+        return f"https://{host}/{project_path}/blob/{sha}/{file_path}"
+    return f"https://{host}/{project_path}/-/blob/{sha}/{file_path}"
+
+
+def choose_source(pilot: dict, github_token: str, gitlab_token: str) -> harvest.Source:
+    """Where this pilot's description comes from: its repository's pilot.yaml (pinned to the head
+    commit of the default branch), else its profile while it has no repository, else the registry.
+    An invalid or unreachable file is not used; the problem goes to the harvest report."""
+    problems: list[str] = []
     repo_url = pilot.get("repository_url", "")
-    if not repo_url:
-        return pilot
-    parsed = parse_repo_url(repo_url, pilot.get("provider", ""))
-    if not parsed:
-        return pilot
-    provider, host, project_path = parsed
-    try:
-        if provider == "github":
-            owner, repo = project_path.split("/", 1)
-            content = _github_get_raw(host, owner, repo, "pilot.yaml", github_token)
+    if repo_url:
+        parsed = parse_repo_url(repo_url, pilot.get("provider", ""))
+        if not parsed:
+            problems.append(f"repository address not recognised: {repo_url}")
         else:
-            content = _gitlab_get_raw(host, project_path, "pilot.yaml", gitlab_token)
-        yaml_data = yaml.safe_load(content)
-        if not isinstance(yaml_data, dict):
-            raise ValueError("pilot.yaml did not parse as a mapping")
-        return apply_yaml_overlay(pilot, yaml_data)
-    except Exception as exc:
-        print(f"WARN: could not fetch/parse pilot.yaml for {pilot['short_name']}: {exc}", file=sys.stderr)
-        return pilot
+            provider, host, project_path = parsed
+            token = github_token if provider == "github" else gitlab_token
+            try:
+                sha = pin_head_commit(provider, host, project_path, token)
+                if provider == "github":
+                    owner, repo = project_path.split("/", 1)
+                    content = _github_get_raw(host, owner, repo, "pilot.yaml", token, ref=sha)
+                else:
+                    content = _gitlab_get_raw(host, project_path, "pilot.yaml", token, ref=sha)
+                source = harvest.Source("repository", file_address(provider, host, project_path, sha, "pilot.yaml"),
+                                        commit=sha)
+                data, errors = harvest.parse_and_validate(content.decode("utf-8"))
+                if not errors:
+                    source.data = data
+                    return source
+                problems += [f"pilot.yaml at {sha[:7]}: {e}" for e in errors]
+            except Exception as exc:
+                problems.append(f"could not read pilot.yaml from {repo_url}: {exc}")
+        print(f"WARN: {pilot['short_name']}: pilot.yaml not used: {'; '.join(problems)[:300]}", file=sys.stderr)
+    else:
+        profile = harvest.PROFILES / f"{pilot['short_name']}.yaml"
+        if profile.exists():
+            data, errors = harvest.parse_and_validate(profile.read_text(encoding="utf-8"))
+            if not errors:
+                return harvest.Source("profile", harvest.profile_address(profile), data=data)
+            problems += [f"{profile.relative_to(REPO_ROOT).as_posix()}: {e}" for e in errors]
+    return harvest.Source("registry", PILOTS_CSV_URL, problems=problems)
 
 
 # ---------------------------------------------------------------------------
@@ -741,16 +791,24 @@ def main() -> None:
     updates_ok = 0
     updates_skipped = 0
 
+    kb_index = harvest.Index()
+    harvested: list = []
+
     for row in kept_rows:
         pilot = map_csv_row(row)
         if pilot is None:
             continue
 
-        original_name = pilot["name"]
-        pilot = fetch_yaml_overlay(pilot, github_token, gitlab_token)
-        if pilot["name"] != original_name:
-            pilots_skipped_yaml += 0  # yaml succeeded — don't count as skipped
-        # (we track yaml-skip inside fetch_yaml_overlay via stderr warning only)
+        registry = dict(pilot)
+        source = choose_source(pilot, github_token, gitlab_token)
+        if source.data:
+            pilot = apply_yaml_overlay(pilot, source.data)
+        else:
+            pilots_skipped_yaml += bool(source.problems)
+        try:
+            harvested.append(harvest.map_pilot(registry, source, kb_index))
+        except Exception as exc:
+            print(f"WARN: could not harvest {pilot['short_name']} into the Knowledge Base: {exc}", file=sys.stderr)
 
         dest = PILOTS_DIR / pilot["round"] / pilot["short_name"]
         dest.mkdir(parents=True, exist_ok=True)
@@ -806,8 +864,13 @@ def main() -> None:
 
     generate_rss(all_pilots, all_updates)
 
+    harvest.write_all(harvested, kb_index)
+    records = sum(len(r) for r, _ in harvested)
+    print(f"Knowledge Base: {records} records harvested from {len(harvested)} pilots "
+          f"({len(kb_index.harvested_agents)} new partner organisations); see kb/harvested/REPORT.md")
+
     print(
-        f"{pilots_ok} pilots ok, {pilots_skipped_yaml} skipped (yaml), "
+        f"{pilots_ok} pilots ok, {pilots_skipped_yaml} with a pilot.yaml or profile not used, "
         f"{updates_ok} updates ok, {updates_skipped} updates skipped"
     )
 

@@ -102,13 +102,15 @@ class _Dumper(yaml.SafeDumper):
 def _repr_str(dumper, data):
     if "\n" in data:
         return dumper.represent_scalar("tag:yaml.org,2002:str", data, style="|")
-    if len(data) > 100:
+    if len(data) > 100 and " " in data:
         return dumper.represent_scalar("tag:yaml.org,2002:str", data, style=">")
     return dumper.represent_scalar("tag:yaml.org,2002:str", data)
 
 
 def _repr_list(dumper, data):
-    flow = all(isinstance(v, str) and len(v) < 80 and "\n" not in v for v in data)
+    """Short lists of short values inline ([ws:ws1, bb:analysis]), longer ones one value per line."""
+    flow = (all(isinstance(v, str) and "\n" not in v for v in data)
+            and sum(len(v) + 2 for v in data) <= 90)
     return dumper.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=flow)
 
 

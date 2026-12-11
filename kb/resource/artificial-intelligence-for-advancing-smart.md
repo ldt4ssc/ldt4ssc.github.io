@@ -8,8 +8,7 @@ dcterms:description: >-
   in smart communities, especially in chapter 3.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:oecd]
-dcat:landingPage: >-
-  https://www.oecd.org/content/dam/oecd/en/about/programmes/cfe/the-oecd-programme-on-smart-cities-and-inclusive-growth/Issues-Note-AI-for-advancing-smart-cities.pdf
+dcat:landingPage: https://www.oecd.org/content/dam/oecd/en/about/programmes/cfe/the-oecd-programme-on-smart-cities-and-inclusive-growth/Issues-Note-AI-for-advancing-smart-cities.pdf
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws3, bb:use-case-development]
 ---

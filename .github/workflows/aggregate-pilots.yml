@@ -8,12 +8,15 @@ on:
 permissions:
   contents: write
   discussions: write
+  issues: write
 
 jobs:
   aggregate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the catalogue dates each resource by the last commit of its file
 
       - uses: actions/setup-python@v5
         with:
@@ -28,6 +31,11 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: python scripts/aggregate_pilots.py
 
+      # Validates the harvested records (violations go to the harvest report, never fail the job),
+      # completes kb/harvested/REPORT.md and kb/INDEX.md, and writes the graph and the catalogue.
+      - name: Build the Knowledge Base
+        run: python scripts/kb/kb.py build
+
       - name: Commit updated pilot data
         run: |
           git config user.name "github-actions[bot]"
@@ -36,7 +44,9 @@ jobs:
             docs/journey/pilots/ \
             docs/journey/all_pilots.json \
             docs/journey/all_updates_index.json \
-            docs/feeds/
+            docs/feeds/ \
+            kb/harvested/ \
+            kb/INDEX.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
@@ -47,6 +57,19 @@ jobs:
               sleep 10
               git pull --rebase
             done
+          fi
+
+      - name: Update the harvest report issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          head -c 65000 kb/harvested/REPORT.md > "$RUNNER_TEMP/report.md"
+          number=$(gh issue list --state open --search '"Harvest report" in:title' --json number,title \
+                   --jq '[.[] | select(.title == "Harvest report")][0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh issue create --title "Harvest report" --body-file "$RUNNER_TEMP/report.md"
           fi
 
       - name: Deploy to GitHub Pages

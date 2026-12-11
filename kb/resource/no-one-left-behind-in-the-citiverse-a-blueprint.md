@@ -12,8 +12,7 @@ dcterms:description: >-
   VR and XR for accommodating diverse users.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:itu]
-dcat:landingPage: >-
-  https://www.itu.int/epublications/en/publication/no-one-left-behind-in-the-citiverse-a-blueprint-for-accessible-ai-powered-virtual-worlds
+dcat:landingPage: https://www.itu.int/epublications/en/publication/no-one-left-behind-in-the-citiverse-a-blueprint-for-accessible-ai-powered-virtual-worlds
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws3, bb:responsible-digital-practices]
 ---

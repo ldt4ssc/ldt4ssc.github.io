@@ -5,8 +5,7 @@ dcterms:title: Ladder of participation
 dcterms:description: A conceptual framework with eight levels of citizen participation.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:arnstein]
-dcat:landingPage: >-
-  https://www.historyofsocialwork.org/1969_ENG_Ladderofparticipation/1969,%20Arnstein,%20ladder%20of%20participation,%20original%20text%20OCR%20C.pdf
+dcat:landingPage: https://www.historyofsocialwork.org/1969_ENG_Ladderofparticipation/1969,%20Arnstein,%20ladder%20of%20participation,%20original%20text%20OCR%20C.pdf
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:organisational-form-and-governance-authority]
 ---

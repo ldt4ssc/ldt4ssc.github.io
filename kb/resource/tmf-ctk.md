@@ -7,8 +7,7 @@ dcterms:description: >-
   or ordering APIs that marketplaces use.
 dcterms:type: eira:ConformanceTestingApplicationComponent
 dcterms:publisher: [agent:tm-forum]
-dcat:landingPage: >-
-  https://tmforum.org/how-can-i-get-my-api-implementation-to-be-conformant-to-tm-forum-open-api-specifications
+dcat:landingPage: https://tmforum.org/how-can-i-get-my-api-implementation-to-be-conformant-to-tm-forum-open-api-specifications
 dcterms:audience: [aud:technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:publication-and-discovery]
 dcterms:subject: [res:tm-forum-open-apis]

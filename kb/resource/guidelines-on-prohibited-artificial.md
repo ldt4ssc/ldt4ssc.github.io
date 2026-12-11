@@ -7,8 +7,7 @@ dcterms:description: >-
   are deemed unacceptable due to potential risks to European values and fundamental rights.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:european-commission]
-dcat:landingPage: >-
-  https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act
+dcat:landingPage: https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws3, bb:regulatory-compliance]
 ---

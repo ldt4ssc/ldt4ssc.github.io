@@ -8,11 +8,16 @@ dcterms:description: >-
   or federated in data spaces.
 dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:semic]
-dcat:landingPage: >-
-  https://interoperable-europe.ec.europa.eu/collection/semic-support-centre/solution/dcat-application-profile-data-portals-europe/release/300
+dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/semic-support-centre/solution/dcat-application-profile-data-portals-europe/release/300
 dcterms:audience: [aud:technical]
-dcat:theme: ['ws:ws1', 'ws:ws2', 'ws:ws3', 'bb:data-services-and-offerings-descriptions', 'mim:mim0', 'mim:mim1',
-  'mim:mim3']
+dcat:theme:
+- ws:ws1
+- ws:ws2
+- ws:ws3
+- bb:data-services-and-offerings-descriptions
+- mim:mim0
+- mim:mim1
+- mim:mim3
 dcterms:conformsTo: [res:dcat]
 ---
 

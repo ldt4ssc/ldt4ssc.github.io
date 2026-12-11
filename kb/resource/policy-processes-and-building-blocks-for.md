@@ -7,8 +7,7 @@ dcterms:description: >-
   twins.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:geonovum]
-dcat:landingPage: >-
-  https://www.geonovum.nl/uploads/documents/Eindrapport%20Advies%20Beleid%20en%20Digital%20Twins%20-%20provincie%20Utrecht%20v1.3d_EN.pdf
+dcat:landingPage: https://www.geonovum.nl/uploads/documents/Eindrapport%20Advies%20Beleid%20en%20Digital%20Twins%20-%20provincie%20Utrecht%20v1.3d_EN.pdf
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws1, ws:ws2, ws:ws3]
 ---

@@ -11,7 +11,12 @@ dcterms:type: eira:AuthorisationApplicationService
 dcterms:publisher: [agent:cncf]
 dcat:landingPage: https://www.openpolicyagent.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:access-and-usage-policies-enforcement, bb:identity-and-attestation-management]
+dcat:theme:
+- ws:ws1
+- ws:ws2
+- ws:ws3
+- bb:access-and-usage-policies-enforcement
+- bb:identity-and-attestation-management
 doap:repository: https://github.com/open-policy-agent/opa
 ---
 

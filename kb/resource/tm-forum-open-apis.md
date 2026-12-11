@@ -10,8 +10,15 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:tm-forum]
 dcat:landingPage: https://www.tmforum.org/oda/open-apis/directory
 dcterms:audience: [aud:technical]
-dcat:theme: ['ws:ws1', 'bb:data-exchange', 'bb:data-services-and-offerings-descriptions', 'bb:publication-and-discovery',
-  'mim:mim0', 'mim:mim1', 'mim:mim2', 'mim:mim3']
+dcat:theme:
+- ws:ws1
+- bb:data-exchange
+- bb:data-services-and-offerings-descriptions
+- bb:publication-and-discovery
+- mim:mim0
+- mim:mim1
+- mim:mim2
+- mim:mim3
 ---
 
 - Specification (TMF633 Service Catalog): <https://www.tmforum.org/oda/open-apis/directory/service-catalog-management-api-TMF633/v4.0>

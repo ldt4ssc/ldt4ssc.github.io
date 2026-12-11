@@ -8,8 +8,7 @@ dcterms:description: >-
   is not specific to LDTs but moreover to the development and deployment of AI systems in the public sector.
 dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:estonia]
-dcat:landingPage: >-
-  https://www.volinik.ee/volinik-live-web-prd/s3fs-public/2025-12/algorithmic_bias_risk_management_gudieline.pdf
+dcat:landingPage: https://www.volinik.ee/volinik-live-web-prd/s3fs-public/2025-12/algorithmic_bias_risk_management_gudieline.pdf
 dcterms:audience: [aud:non-technical]
 dcat:theme: [ws:ws3, bb:technical]
 ---
