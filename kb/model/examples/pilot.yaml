@@ -1,0 +1,52 @@
+# Example pilot.yaml, version 2, at the root of a pilot's repository. Fictional values.
+# Validate with docs/assets/pilot-v2.schema.json (the template's lint check does it on every push).
+schema_version: 2
+short_name: example-pilot          # as registered by LDT4SSC; the aggregator keeps its own
+name: Example Pilot
+description: >
+  A Local Digital Twin that forecasts flood risk for two coastal towns from satellite and weather data.
+locations:
+  - city: Pangaio
+    country: Greece
+    country_code: GR
+use_cases:                          # replaces version 1's focus_areas
+  - title: Predictive flood risk forecasting
+    description: Forecast where and when flooding is likely, so that the town can warn residents in advance.
+    data_themes: [ENVI, JUST]
+consortium:
+  - name: Example Municipality
+    role: Pilot lead
+    country_code: GR
+    website: https://example.org
+contact:
+  name: Jane Doe
+  organisation: Example Municipality
+start_date: 2026-08-31
+uses:                               # what the pilot uses: Knowledge Base ids, or a name and link
+  - resource: res:copernicus
+    for: Sentinel-1 and Sentinel-2 data
+  - resource: res:ogc-web-services
+    for: Flood risk layers served as WMS
+  - name: Flood risk index method
+    url: https://example.org/method
+    for: Combines soil saturation and rain forecasts       # not in the Knowledge Base yet: editors triage it
+assets:                             # what the pilot produces for reuse
+  - title: Flood risk WMS layers
+    description: Daily flood risk layers for the two towns, served as WMS.
+    url: https://example.org/wms
+    kind: service
+    implements: [res:ogc-web-services]
+conformance:                        # what the Hub may test daily (public URLs, read only)
+  - standard: res:dcat-ap
+    test: res:itb-dcat-ap-validator
+    target: https://example.org/catalogue.ttl
+  - standard: res:smart-data-models
+    test: res:itb-json-validator
+    target: https://example.org/ngsi-ld/v1/entities?type=WaterObserved&limit=1&options=keyValues
+    schema: https://raw.githubusercontent.com/smart-data-models/dataModel.Environment/master/WaterObserved/schema.json
+test_results:                       # results of tests the Hub cannot run itself
+  - standard: res:ogc-web-services
+    test: res:ogc-team-engine
+    outcome: passed
+    date: 2026-11-30
+    report: https://example.org/teamengine-report.html

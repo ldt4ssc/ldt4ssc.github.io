@@ -1,0 +1,12 @@
+# Proposed additions to PERFORM's pilot.yaml (pilot.yaml version 2).
+# Prepared by LDT4SSC from the pilot's PD1 deliverable and its focus areas. The pilot decides:
+# merge it into pilot.yaml (and set schema_version: 2), change it, or leave it out.
+# Ids such as res:postgis are Knowledge Base resources: https://knowledgehub.ldt4ssc.eu/resources_content/tech_resources/
+schema_version: 2
+use_cases:
+- title: Building energy monitoring and optimisation
+  data_themes:
+  - ENER
+- title: Renewable energy and storage investment planning
+  data_themes:
+  - ENER

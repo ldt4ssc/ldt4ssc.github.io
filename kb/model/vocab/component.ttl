@@ -1,0 +1,261 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix bb: <https://knowledgehub.ldt4ssc.eu/id/building-block/> .
+@prefix comp: <https://knowledgehub.ldt4ssc.eu/id/component/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix eira: <http://data.europa.eu/dr8/> .
+@prefix res: <https://knowledgehub.ldt4ssc.eu/id/resource/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+comp:ai-model-catalogue a skos:Concept ;
+    skos:broader bb:publication-and-discovery ;
+    skos:closeMatch eira:ArtificialIntelligenceApplicationComponent ;
+    skos:definition "Tracks trained AI models and their metadata: datasets used, training versions, dependencies and performance metrics."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "AI Model Catalogue"@en ;
+    skos:scopeNote "Blueprint high-level component: Analysis" .
+
+comp:ai-model-manager a skos:Concept ;
+    skos:broader bb:analysis ;
+    skos:closeMatch eira:ArtificialIntelligenceApplicationComponent ;
+    skos:definition "Manages each phase of an AI model's lifecycle, including training, deployment and updates."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "AI Model Manager"@en ;
+    skos:scopeNote "Blueprint high-level component: Analysis" .
+
+comp:ai-model-provider a skos:Concept ;
+    skos:broader bb:analysis ;
+    skos:closeMatch eira:ArtificialIntelligenceApplicationComponent ;
+    skos:definition "Deploys AI models as inference interfaces and manages the models' state, deletion and publication."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "AI Model Provider"@en ;
+    skos:scopeNote "Blueprint high-level component: Analysis" .
+
+comp:ai-model-runner a skos:Concept ;
+    skos:broader bb:analysis ;
+    skos:closeMatch eira:ArtificialIntelligenceApplicationComponent ;
+    skos:definition "Runs the AI models, as instructed by the AI Model Provider."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "AI Model Runner"@en ;
+    skos:scopeNote "Blueprint high-level component: Analysis" .
+
+comp:application-composition a skos:Concept ;
+    dcterms:conformsTo res:dcat,
+        res:dcat-ap ;
+    skos:broader bb:decision-making ;
+    skos:closeMatch eira:OrchestrationApplicationComponent ;
+    skos:definition "Composes applications from the LDT's services."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Application Composition"@en ;
+    skos:scopeNote "Blueprint high-level component: Decision-Making" .
+
+comp:catalogue a skos:Concept ;
+    dcterms:conformsTo res:dcat,
+        res:dcat-ap,
+        res:dsp ;
+    skos:broader bb:publication-and-discovery ;
+    skos:closeMatch eira:DataCatalogueManagementApplicationService,
+        eira:MetadataManagementApplicationComponent ;
+    skos:definition "Makes the data, service and offerings descriptions available for querying."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Catalogue"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Management" .
+
+comp:data-exchange-component a skos:Concept ;
+    dcterms:conformsTo res:dsp,
+        res:ngsi-ld-information-model,
+        res:odrl,
+        res:rdf ;
+    skos:broader bb:access-and-usage-policies-enforcement,
+        bb:data-exchange ;
+    skos:closeMatch eira:DataExchangeApplicationComponent,
+        eira:DataExchangeApplicationService,
+        eira:DataPolicyEngineApplicationService ;
+    skos:definition "Enables the actual sharing of data between a data provider and a data user."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Data Exchange Component"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Management" .
+
+comp:data-model-mediator a skos:Concept ;
+    dcterms:conformsTo res:json-schema-2020-12,
+        res:owl-2,
+        res:rdf-schema,
+        res:rml-io,
+        res:shacl,
+        res:smart-data-models,
+        res:sparql ;
+    skos:broader bb:data-models ;
+    skos:closeMatch eira:DataIntegrationApplicationService ;
+    skos:definition "Maps data from one data model to another data model."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Data Model Mediator"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Management" .
+
+comp:data-model-publication a skos:Concept ;
+    dcterms:conformsTo res:http-https,
+        res:json-schema-2020-12,
+        res:owl-2,
+        res:rdf-schema,
+        res:shacl,
+        res:smart-data-models ;
+    skos:broader bb:data-models,
+        bb:publication-and-discovery ;
+    skos:closeMatch eira:VocabularyHubApplicationService ;
+    skos:definition "Makes the data models, including (new) vocabularies, available for querying."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Data Model Publication"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Management" .
+
+comp:data-space-connector a skos:Concept ;
+    dcterms:conformsTo res:dsp ;
+    skos:broader bb:data-acquisition,
+        bb:data-exchange ;
+    skos:closeMatch eira:DataSpaceConnectorApplicationService ;
+    skos:definition "Enables an LDT to provide and consume data within a data space under governed, secure and interoperable conditions."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Data Space Connector"@en ;
+    skos:scopeNote "Blueprint high-level component: Connectivity" .
+
+comp:data-spaces a skos:Concept ;
+    skos:broader bb:data-acquisition ;
+    skos:closeMatch eira:DataSpaceApplicationService ;
+    skos:definition "A federated environment where data is shared among trusted participants."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Data Spaces"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Sources" .
+
+comp:data-storage a skos:Concept ;
+    dcterms:conformsTo res:ngsi-ld-information-model,
+        res:rdf ;
+    skos:broader bb:data-acquisition ;
+    skos:closeMatch eira:DataPersistenceApplicationComponent,
+        eira:KnowledgeTriplestoreDataObject,
+        eira:NoSQLDatabaseManagerTechnologyService,
+        eira:RelationalDatabaseManagerTechnologyService ;
+    skos:definition "Where the ETL stores existing data and where new data generated by the SLCs is stored."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Data Storage"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Acquisition" .
+
+comp:decision-support-channels a skos:Concept ;
+    dcterms:conformsTo res:dcat,
+        res:dcat-ap ;
+    skos:broader bb:decision-making ;
+    skos:definition "Engages end-users (citizens or decision-makers) and supports participatory planning processes."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Decision Support Channels"@en ;
+    skos:scopeNote "Blueprint high-level component: Decision-Making" .
+
+comp:discovery-service a skos:Concept ;
+    skos:broader bb:publication-and-discovery ;
+    skos:closeMatch eira:ServiceDiscoveryAndRegistryApplicationService ;
+    skos:definition "Allows discovering which SLCs work with which LDTs."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Discovery Service"@en ;
+    skos:scopeNote "Blueprint high-level component: Connectivity" .
+
+comp:etl a skos:Concept ;
+    dcterms:conformsTo res:json-schema-2020-12,
+        res:ngsi-ld-information-model,
+        res:owl-2,
+        res:rdf,
+        res:rdf-schema,
+        res:shacl,
+        res:smart-data-models ;
+    skos:broader bb:data-acquisition ;
+    skos:closeMatch eira:DataExtractionTransformationAndLoadingApplicationComponent,
+        eira:EventManagerTechnologyService ;
+    skos:definition "A data process that combines, cleans and organises data from multiple sources."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Extract, Transform, Load (ETL)"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Acquisition" .
+
+comp:notifications a skos:Concept ;
+    dcterms:conformsTo res:dcat,
+        res:dcat-ap ;
+    skos:broader bb:decision-making ;
+    skos:definition "Pushes notifications to end-users."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Notifications"@en ;
+    skos:scopeNote "Blueprint high-level component: Decision-Making" .
+
+comp:observability-service a skos:Concept ;
+    dcterms:conformsTo res:http-https,
+        res:prov-o ;
+    skos:broader bb:provenance-traceability-and-observability ;
+    skos:closeMatch eira:ObservabilityApplicationService,
+        eira:TelemetryTechnologyService ;
+    skos:definition "Collects and stores provenance and traceability data."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Observability Service"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Management" .
+
+comp:raw-data-sources a skos:Concept ;
+    skos:broader bb:data-acquisition ;
+    skos:closeMatch eira:DatasetDataObject,
+        eira:OpenDataRepresentation ;
+    skos:definition "Any data source, excluding data spaces."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Raw Data Sources"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Sources" .
+
+comp:rulebook-publication a skos:Concept ;
+    dcterms:conformsTo res:http-https ;
+    skos:broader bb:publication-and-discovery,
+        bb:trust-framework ;
+    skos:definition "Makes the rulebook available for querying."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Rulebook Publication"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Management" .
+
+comp:simulation a skos:Concept ;
+    skos:broader bb:analysis ;
+    skos:closeMatch eira:DataAnalyticsApplicationComponent ;
+    skos:definition "Explores dynamic behaviours and scenarios, to test policies, systems or interventions under different assumptions."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Simulation"@en ;
+    skos:scopeNote "Blueprint high-level component: Analysis" .
+
+comp:trust-anchors-and-trust-service-providers-publication a skos:Concept ;
+    skos:broader bb:publication-and-discovery,
+        bb:trust-framework ;
+    skos:definition "Makes the list of trust anchors and trust service providers available for querying."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Trust Anchors and Trust Service Providers Publication"@en ;
+    skos:scopeNote "Blueprint high-level component: Data Management" .
+
+comp:trust-services a skos:Concept ;
+    dcterms:conformsTo res:dcp,
+        res:dids,
+        res:oid4vci,
+        res:oid4vp,
+        res:vc-data-model ;
+    skos:broader bb:identity-and-attestation-management,
+        bb:trust-framework ;
+    skos:closeMatch eira:AuthorisationApplicationService,
+        eira:CredentialVerifierApplicationComponent,
+        eira:IdentityManagementApplicationService,
+        eira:IdentityProviderTechnologyService,
+        eira:TrustServiceProvisioningApplicationComponent ;
+    skos:definition "Validate attestations and declarations against the conformity assessment criteria defined in the Rulebook, combining organisational checks and automated verification."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Trust Services"@en ;
+    skos:scopeNote "Blueprint high-level component: Connectivity" .
+
+comp:visualisation a skos:Concept ;
+    dcterms:conformsTo res:dcat,
+        res:dcat-ap,
+        res:dsp ;
+    skos:broader bb:visualisation ;
+    skos:closeMatch eira:ApplicationPresentationEnablersGrouping,
+        eira:ReportingAndDashboardingTechnologyService ;
+    skos:definition "Dashboards, spatial and temporal views and interactive interfaces to explore, interpret and interact with the outputs of services and analyses."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/component> ;
+    skos:prefLabel "Visualisation"@en ;
+    skos:scopeNote "Blueprint high-level component: Visualisations" .
+
+<https://knowledgehub.ldt4ssc.eu/id/component> a skos:ConceptScheme ;
+    dcterms:description "The components of the LDT4SSC Interoperability Blueprint's technical architecture. skos:broader gives the building blocks each realises; skos:closeMatch the closest EIRA 7.0.0 building blocks (the first is the closest); dcterms:conformsTo the standards the Blueprint recommends for it, directly or through the artefacts it reads or writes."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "LDT4SSC Interoperability Blueprint v1, technical architecture (Tables 1-2, Figure 14, Standards and protocols)" ;
+    dcterms:title "Blueprint component"@en .
+

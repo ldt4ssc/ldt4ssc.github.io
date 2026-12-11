@@ -1,0 +1,64 @@
+pilot,resource (dcterms:requires),"what for (goes in the pilot's text, not a field)"
+pilot:alex,res:postgis,"Stores the city’s GIS data, harmonised in ETL pipelines, alongside the 3D city models"
+pilot:alex,res:3dcitydb,Stores Helsinki’s CityGML building and tree models
+pilot:alex,res:cityjson,Processing format for the 3D city models
+pilot:alex,res:ogc-web-services,WFS access to Helsinki’s building data
+pilot:alex,res:ogc-api-coverages,Raster access to harmonised European data through Location Europe
+pilot:alex,res:stac,Catalogue of the data products ALEX creates
+pilot:alex,res:geopackage,Exchange of PALM input data
+pilot:alex,res:geotiff,Outputs of the PALM microclimate simulations
+pilot:alex,res:netcdf,Outputs of the PALM microclimate simulations
+pilot:alex,res:geoparquet,Exchange format for vector data
+pilot:alex,res:inspire,Themes used to document datasets in the project catalogue
+pilot:alex,res:prometheus-x-dataspace-connector,Connects Location Europe endpoints to data spaces
+pilot:alex,res:palm,Microclimate simulations for Prague pilot areas
+pilot:alex,res:city-energy-analyst,Neighbourhood energy simulations for Prague
+pilot:aquaguard-twin,res:copernicus,Sentinel-1 and Sentinel-2 data from the Data Space Ecosystem; Emergency Management Service activations to validate flood risk outputs
+pilot:aquaguard-twin,res:openeo,Scheduled search and processing of Sentinel data in the Copernicus Data Space Ecosystem
+pilot:aquaguard-twin,res:stac,Scheduled search and processing of Sentinel data in the Copernicus Data Space Ecosystem
+pilot:aquaguard-twin,res:open-meteo,"ECMWF IFS weather forecasts, retrieved every six hours"
+pilot:aquaguard-twin,res:geotiff,Format of the satellite rasters
+pilot:aquaguard-twin,res:ogc-web-services,WMS and WFS for the flood map layers
+pilot:aquaguard-twin,res:lightgbm,Combines soil saturation and rain forecasts into a flood risk level
+pilot:cityres,res:postgis,"Stores parcels, buildings, land use and planning geometries"
+pilot:cityres,res:ogc-web-services,"WFS, WMS and WMTS from the cadastre and the municipal GIS"
+pilot:cityres,res:geopackage,Vector exchange and hazard maps
+pilot:cityres,res:geotiff,Vector exchange and hazard maps
+pilot:cityres,res:apache-parquet,Preservation of larger time series
+pilot:cityres,res:zenodo,"Public preservation of approved datasets, models and documentation with persistent identifiers"
+pilot:cityres,res:gvsig-online,Onda’s municipal geoportal for planning and infrastructure records
+pilot:civictwinlab,res:ogc-web-services,WMS layers for flood risk and satellite data
+pilot:civictwinlab,res:geotiff,Satellite data for Zagreb
+pilot:eu-twinlink,res:eu-login,End-user authentication for the marketplace
+pilot:eu-twinlink,res:fiware-bae,"Order handling, inventory completion and request brokering"
+pilot:eu-twinlink,res:dome-search,Full-text discovery over the marketplace catalogue
+pilot:eu-twinlink,res:elasticsearch,Search engine behind the DOME search service
+pilot:eu-twinlink,res:nginx,Ingress that exposes the internal integration instance on Kubernetes
+pilot:eu-twinlink,res:docker-compose,Reproduces the whole hub-and-spoke set-up locally for development and end-to-end tests
+pilot:eu-twinlink,res:fiware-iot-agent-ul,Ingestion of legacy IoT sensors in Cartagena
+pilot:eu-twinlink,res:cityjson,Exchange of Cartagena’s building data
+pilot:eu-twinlink,res:ogc-api-records,Federated geospatial catalogue
+pilot:eu-twinlink,res:ogc-web-services,WMS and WFS for geospatial layers
+pilot:eu-twinlink,res:inspire,Geospatial data harmonisation
+pilot:eu-twinlink,res:diip,Wallet and credential interoperability for the Aruba use case
+pilot:eu-twinlink,res:esdl,Energy system models and simulations for the Aadorp positive energy district
+pilot:eu-twinlink,res:essim,Energy system models and simulations for the Aadorp positive energy district
+pilot:eu-twinlink,res:demkit,Energy system models and simulations for the Aadorp positive energy district
+pilot:geotwin-elbg,res:copernicus,"CAMS forecasts through the Atmosphere Data Store, Sentinel-5P observations and the Copernicus elevation model"
+pilot:geotwin-elbg,res:openeo,Retrieval and indexing of Sentinel data
+pilot:geotwin-elbg,res:stac,Retrieval and indexing of Sentinel data
+pilot:geotwin-elbg,res:openstreetmap,"Road density for downscaling, and facility data when municipal layers are late"
+pilot:geotwin-elbg,res:eea-air-quality-data,Reference measurements to validate the air quality forecasts
+pilot:geotwin-elbg,res:postgis,Map layers and time series
+pilot:geotwin-elbg,res:timescaledb,Map layers and time series
+pilot:geotwin-elbg,res:geoserver,WMS and WFS map services
+pilot:geotwin-elbg,res:netcdf,"CAMS products, rasters and station data"
+pilot:geotwin-elbg,res:geotiff,"CAMS products, rasters and station data"
+pilot:geotwin-elbg,res:apache-parquet,"CAMS products, rasters and station data"
+pilot:geotwin-elbg,res:uncefact-rec20,Unit codes for entity properties
+pilot:geotwin-elbg,res:inspire,Facility data used when municipal layers are delayed
+pilot:geotwin-elbg,res:ckan,"Data catalogue planned in the application, to be replaced by the platform’s own"
+pilot:municipal,res:orion-context-broker,Context management in Murcia’s MiMurcia platform
+pilot:municipal,res:ogc-web-services,WMS and WFS for geospatial data
+pilot:newg,res:h3,"Aggregates sensor and logistics data into hexagons, so that exact locations are not shared"
+pilot:urbanintelligence,res:apache-parquet,Exchange of traffic and sensor data

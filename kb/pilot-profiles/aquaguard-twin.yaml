@@ -1,0 +1,59 @@
+# Pilot profile for AquaGuard-Twin, kept by LDT4SSC's Knowledge Base editors while the pilot has no repository.
+# Same format as a pilot repository's pilot.yaml (version 2), agreed with the pilot.
+# The aggregator stops reading this file the day the pilot registers a repository: copy it there as pilot.yaml.
+# To complete with the pilot before it validates: each partner's country_code, and the contact's organisation.
+schema_version: 2
+short_name: aquaguard-twin
+name: AquaGuard-Twin
+description: >-
+  A satellite-only, hardware-free cross-border Local Digital Twin using Copernicus and open meteorological data
+  to deliver predictive flood risk forecasting and resilience planning for small coastal municipalities.
+locations:
+- city: Pangaio
+  country: Greece
+  country_code: GR
+- city: Limanu
+  country: Romania
+  country_code: RO
+use_cases:
+- title: Predictive flood risk forecasting
+  data_themes:
+  - ENVI
+  - JUST
+- title: Drainage maintenance prioritisation and resilience planning
+  data_themes:
+  - ENVI
+  - REGI
+consortium:
+- name: Multiversal IKE
+  role: Pilot lead
+- name: Lioncode
+  role: Partner
+- name: Union Code X Monoproso pi IKE
+  role: Partner
+- name: Progresso
+  role: Partner
+- name: International Hellenic University (IHU) -- Department of Science and Technology
+  role: Partner
+- name: Fundatia Magdalena Deijs
+  role: Partner
+uses:
+- resource: res:copernicus
+  for: >-
+    Sentinel-1 and Sentinel-2 data from the Data Space Ecosystem; Emergency Management Service activations to validate
+    flood risk outputs
+- resource: res:openeo
+  for: Scheduled search and processing of Sentinel data in the Copernicus Data Space Ecosystem
+- resource: res:stac
+  for: Scheduled search and processing of Sentinel data in the Copernicus Data Space Ecosystem
+- resource: res:open-meteo
+  for: ECMWF IFS weather forecasts, retrieved every six hours
+- resource: res:geotiff
+  for: Format of the satellite rasters
+- resource: res:ogc-web-services
+  for: WMS and WFS for the flood map layers
+- resource: res:lightgbm
+  for: Combines soil saturation and rain forecasts into a flood risk level
+contact:
+  name: Multiversal IKE
+start_date: '2026-09-15'

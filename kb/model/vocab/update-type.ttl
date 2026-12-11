@@ -1,0 +1,46 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix utype: <https://knowledgehub.ldt4ssc.eu/id/update-type/> .
+
+utype:asset a skos:Concept ;
+    skos:definition "Something the pilot has produced: data, code, a document."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/update-type> ;
+    skos:prefLabel "Asset"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/update-type> .
+
+utype:event a skos:Concept ;
+    skos:definition "Something the pilot has held or attended."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/update-type> ;
+    skos:prefLabel "Event"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/update-type> .
+
+utype:general a skos:Concept ;
+    skos:definition "News that is none of the types below."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/update-type> ;
+    skos:prefLabel "General"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/update-type> .
+
+utype:lesson a skos:Concept ;
+    skos:definition "Something the pilot has learned, including what did not work."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/update-type> ;
+    skos:prefLabel "Lesson"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/update-type> .
+
+utype:milestone a skos:Concept ;
+    skos:definition "A step the pilot has reached."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/update-type> ;
+    skos:prefLabel "Milestone"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/update-type> .
+
+<https://knowledgehub.ldt4ssc.eu/id/update-type> a skos:ConceptScheme ;
+    dcterms:description "The kinds of pilot update (update format v1)."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "LDT4SSC pilot update format v1" ;
+    dcterms:title "Update type"@en ;
+    skos:hasTopConcept utype:asset,
+        utype:event,
+        utype:general,
+        utype:lesson,
+        utype:milestone .
+

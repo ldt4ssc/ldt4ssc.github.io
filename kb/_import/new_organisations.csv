@@ -1,0 +1,23 @@
+id,foaf:name,foaf:homepage
+agent:osmf,OpenStreetMap Foundation,https://osmfoundation.org/
+agent:eea,European Environment Agency (EEA),https://www.eea.europa.eu/
+agent:open-meteo,Open-Meteo,https://open-meteo.com/
+agent:openeo,openEO consortium,https://openeo.org/
+agent:osgeo,Open Source Geospatial Foundation (OSGeo),https://www.osgeo.org/
+agent:3dcitydb,3D City Database project (TU Munich and partners),https://www.3dcitydb.org/
+agent:unidata,UCAR Unidata,https://www.unidata.ucar.edu/
+agent:uber,Uber Technologies (H3 project),https://h3geo.org/
+agent:unece,UNECE (UN/CEFACT),https://unece.org/trade/uncefact
+agent:tno,TNO,https://www.tno.nl/en/
+agent:prometheus-x,Prometheus-X association,https://prometheus-x.org/
+agent:fides,FIDES Community,https://fidescommunity.github.io/
+agent:radiant-earth,Radiant Earth (STAC community),https://radiant.earth/
+agent:okfn,Open Knowledge Foundation (CKAN project),https://okfn.org/
+agent:cern,CERN,https://home.cern/
+agent:gvsig,gvSIG Association,http://www.gvsig.com/
+agent:microsoft,Microsoft,https://www.microsoft.com/
+agent:leibniz-university-hannover,Leibniz University Hannover,https://www.uni-hannover.de/en/
+agent:eth-zurich,ETH Zurich,https://ethz.ch/en.html
+agent:university-of-twente,University of Twente,https://www.utwente.nl/en/
+agent:elastic,Elastic N.V.,https://www.elastic.co/
+agent:f5,"F5, Inc. (NGINX)",https://nginx.org/

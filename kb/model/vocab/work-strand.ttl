@@ -1,0 +1,32 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ws: <https://knowledgehub.ldt4ssc.eu/id/work-strand/> .
+
+ws:ws1 a skos:Concept ;
+    skos:definition "Technical interconnection of existing LDTs."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/work-strand> ;
+    skos:prefLabel "WS1 Interconnection of LDTs"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/work-strand> .
+
+ws:ws2 a skos:Concept ;
+    skos:definition "Creating new LDTs based on common needs."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/work-strand> ;
+    skos:prefLabel "WS2 Creation of LDTs"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/work-strand> .
+
+ws:ws3 a skos:Concept ;
+    skos:definition "Adding advanced AI-based capabilities to the LDT Toolbox."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/work-strand> ;
+    skos:prefLabel "WS3 AI-based capabilities"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/work-strand> .
+
+<https://knowledgehub.ldt4ssc.eu/id/work-strand> a skos:ConceptScheme ;
+    dcterms:description "The work strands of the LDT4SSC open calls."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "LDT4SSC open calls" ;
+    dcterms:title "Work strand"@en ;
+    skos:hasTopConcept ws:ws1,
+        ws:ws2,
+        ws:ws3 .
+

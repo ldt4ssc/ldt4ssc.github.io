@@ -1,0 +1,46 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+earl:cantTell a skos:Concept ;
+    skos:definition "It is unclear whether the subject passed or failed the test."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-outcome> ;
+    skos:prefLabel "Cannot tell"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-outcome> .
+
+earl:failed a skos:Concept ;
+    skos:definition "The subject failed the test."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-outcome> ;
+    skos:prefLabel "Failed"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-outcome> .
+
+earl:inapplicable a skos:Concept ;
+    skos:definition "The test does not apply to the subject."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-outcome> ;
+    skos:prefLabel "Inapplicable"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-outcome> .
+
+earl:passed a skos:Concept ;
+    skos:definition "The subject passed the test."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-outcome> ;
+    skos:prefLabel "Passed"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-outcome> .
+
+earl:untested a skos:Concept ;
+    skos:definition "The test has not been carried out."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-outcome> ;
+    skos:prefLabel "Untested"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-outcome> .
+
+<https://knowledgehub.ldt4ssc.eu/id/test-outcome> a skos:ConceptScheme ;
+    dcterms:description "The outcomes of W3C EARL, copied so values can be checked offline."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "W3C EARL 1.0 Schema" ;
+    dcterms:title "Test outcome (W3C EARL)"@en ;
+    skos:hasTopConcept earl:cantTell,
+        earl:failed,
+        earl:inapplicable,
+        earl:passed,
+        earl:untested .
+

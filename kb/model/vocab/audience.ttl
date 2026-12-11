@@ -1,0 +1,59 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix aud: <https://knowledgehub.ldt4ssc.eu/id/audience/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+aud:municipal-digital-transformation-manager a skos:Concept ;
+    skos:broader aud:non-technical ;
+    skos:definition "Whoever leads digital transformation in a municipality, in a pilot or not, and decides whether and how to build, buy or join a Local Digital Twin."@en ;
+    skos:editorialNote "status: proposed"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/audience> ;
+    skos:prefLabel "Municipal digital transformation manager"@en .
+
+aud:pilot-decision-maker a skos:Concept ;
+    skos:broader aud:non-technical ;
+    skos:definition "The person who steers a pilot for its city or consortium and is accountable for its results: pilot lead, project manager or city official."@en ;
+    skos:editorialNote "status: proposed"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/audience> ;
+    skos:prefLabel "Pilot decision-maker"@en .
+
+aud:pilot-technical-lead a skos:Concept ;
+    skos:broader aud:technical ;
+    skos:definition "The person in a pilot who designs, builds and integrates its Local Digital Twin: architect, developer or integrator."@en ;
+    skos:editorialNote "status: proposed"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/audience> ;
+    skos:prefLabel "Pilot technical lead"@en .
+
+aud:sme-service-provider a skos:Concept ;
+    skos:broader aud:non-technical,
+        aud:technical ;
+    skos:definition "A small or medium-sized company outside the pilots that wants to offer its Local Digital Twin products or services in the ecosystem."@en ;
+    skos:editorialNote "status: proposed"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/audience> ;
+    skos:prefLabel "SME service provider"@en .
+
+aud:technical a skos:Concept ;
+    skos:definition "Developers, architects and integrators who use specifications, software and services."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/audience> ;
+    skos:narrower aud:pilot-technical-lead,
+        aud:sme-service-provider ;
+    skos:prefLabel "Technical"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/audience> .
+
+aud:non-technical a skos:Concept ;
+    skos:definition "Policy, legal, governance, business and participation staff who use guidance, frameworks and assessments."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/audience> ;
+    skos:narrower aud:municipal-digital-transformation-manager,
+        aud:pilot-decision-maker,
+        aud:sme-service-provider ;
+    skos:prefLabel "Non-technical"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/audience> .
+
+<https://knowledgehub.ldt4ssc.eu/id/audience> a skos:ConceptScheme ;
+    dcterms:description "Who a resource or page is for: technical or non-technical users, and below them the four priority user archetypes."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "LDT4SSC: the Hub's two resource libraries; archetypes agreed by the project on 2026-12-01" ;
+    dcterms:title "Audience"@en ;
+    skos:hasTopConcept aud:non-technical,
+        aud:technical .
+

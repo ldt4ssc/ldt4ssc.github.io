@@ -1,0 +1,52 @@
+# Pilot profile for CITYRES, kept by LDT4SSC's Knowledge Base editors while the pilot has no repository.
+# Same format as a pilot repository's pilot.yaml (version 2), agreed with the pilot.
+# The aggregator stops reading this file the day the pilot registers a repository: copy it there as pilot.yaml.
+# To complete with the pilot before it validates: each partner's country_code, and the contact's organisation.
+schema_version: 2
+short_name: cityres
+name: CITYRES
+description: >-
+  A federated Local Digital Twin pilot demonstrating that smaller municipalities can deploy effective, data-driven
+  climate resilience services using commonly available data sources and replicable architectures.
+locations:
+- city: Kočevje
+  country: Slovenia
+  country_code: SI
+- city: Onda
+  country: Spain
+  country_code: ES
+use_cases:
+- title: Multi-hazard early warning
+  data_themes:
+  - JUST
+  - ENVI
+- title: Resilience impact assessment for spatial planning
+  data_themes:
+  - REGI
+  - ENVI
+consortium:
+- name: Municipality of Kočevje
+  role: Pilot lead
+- name: VTC
+  role: Partner
+- name: Riko
+  role: Partner
+uses:
+- resource: res:postgis
+  for: Stores parcels, buildings, land use and planning geometries
+- resource: res:ogc-web-services
+  for: WFS, WMS and WMTS from the cadastre and the municipal GIS
+- resource: res:geopackage
+  for: Vector exchange and hazard maps
+- resource: res:geotiff
+  for: Vector exchange and hazard maps
+- resource: res:apache-parquet
+  for: Preservation of larger time series
+- resource: res:zenodo
+  for: >-
+    Public preservation of approved datasets, models and documentation with persistent identifiers
+- resource: res:gvsig-online
+  for: Onda’s municipal geoportal for planning and infrastructure records
+contact:
+  name: Municipality of Kočevje
+start_date: '2026-09-15'

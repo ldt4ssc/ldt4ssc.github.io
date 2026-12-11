@@ -1,0 +1,42 @@
+# Example queries over the merged Knowledge Base graph (records + update files + page front matter + vocab/).
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX adms:    <http://www.w3.org/ns/adms#>
+PREFIX ldt4ssc: <https://knowledgehub.ldt4ssc.eu/ns#>
+
+# 1. Used by: the pilots, demonstrators, use cases and resources that use each resource (the reverse of Uses).
+SELECT ?resource ?user ?userClass WHERE {
+  ?user dcterms:requires ?resource ; a ?userClass .
+  ?resource a adms:Asset .
+}
+
+# 2. Resources a pilot uses, and pilots that use a resource (filter either side).
+# SELECT ?pilot ?resource WHERE { ?pilot a ldt4ssc:Pilot ; dcterms:requires ?resource . }
+
+# 3. Resources under a pillar (any building block below it).
+# SELECT ?resource WHERE { ?resource a adms:Asset ; dcat:theme ?bb . ?bb skos:broader* <https://knowledgehub.ldt4ssc.eu/id/building-block/data-interoperability> . }
+
+# 4. Interoperability level, computed from the resource type's EIRA view (no field needed).
+# SELECT ?resource ?view WHERE { ?resource a adms:Asset ; dcterms:type ?t . ?t dcterms:isPartOf ?view . }
+
+# 5. Pilots in a country (through their places).
+# SELECT ?pilot WHERE { ?pilot a ldt4ssc:Pilot ; dcterms:spatial ?place . ?place skos:broader <http://publications.europa.eu/resource/authority/country/ESP> . }
+
+# 6. Updates that mention a resource.
+# SELECT ?update WHERE { ?update a ldt4ssc:PilotUpdate ; dcterms:references <https://knowledgehub.ldt4ssc.eu/id/resource/postgis> . }
+
+# 7. The explorer: resources of a component, with their role.
+# SELECT ?resource ?role WHERE {
+#   VALUES ?c { <https://knowledgehub.ldt4ssc.eu/id/component/catalogue> }
+#   ?resource a adms:Asset ; dcterms:type ?t .
+#   { ?resource dcat:theme ?c } UNION { ?c skos:closeMatch ?t } UNION { ?c dcterms:conformsTo ?resource }
+#   ?role skos:member ?t .
+# }
+
+# 8. Tests available for the standards a component recommends.
+# SELECT ?standard ?test WHERE { <https://knowledgehub.ldt4ssc.eu/id/component/catalogue> dcterms:conformsTo ?standard . ?test dcterms:subject ?standard . }
+
+# 9. A pilot's latest passed results (W3C EARL).
+# PREFIX earl: <http://www.w3.org/ns/earl#>
+# SELECT ?standard ?date WHERE { ?a earl:subject <https://knowledgehub.ldt4ssc.eu/id/pilot/alex> ; earl:test ?standard ; earl:result [ earl:outcome earl:passed ; dcterms:date ?date ] . }

@@ -1,0 +1,41 @@
+# Pilot profile for UrbanIntelligence, kept by LDT4SSC's Knowledge Base editors while the pilot has no repository.
+# Same format as a pilot repository's pilot.yaml (version 2), agreed with the pilot.
+# The aggregator stops reading this file the day the pilot registers a repository: copy it there as pilot.yaml.
+# To complete with the pilot before it validates: each partner's country_code, and the contact's organisation.
+schema_version: 2
+short_name: urbanintelligence
+name: UrbanIntelligence
+description: >-
+  A federated urban data space interconnecting two municipal Local Digital Twins to enable cross-city data sharing,
+  predictive traffic planning, and environmental scenario analysis.
+locations:
+- city: Kranj
+  country: Slovenia
+  country_code: SI
+- city: Pula
+  country: Croatia
+  country_code: HR
+use_cases:
+- title: Traffic and environmental data sharing
+  data_themes:
+  - TRAN
+  - ENVI
+- title: Predictive traffic and event planning
+  data_themes:
+  - TRAN
+- title: Environmental measure scenario analysis
+  data_themes:
+  - ENVI
+consortium:
+- name: City of Kranj
+  role: Pilot lead
+- name: Riko
+  role: Partner
+- name: 3fs
+  role: Partner
+uses:
+- resource: res:apache-parquet
+  for: Exchange of traffic and sensor data
+contact:
+  name: City of Kranj
+start_date: '2026-09-15'

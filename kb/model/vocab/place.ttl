@@ -1,0 +1,112 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix country: <http://publications.europa.eu/resource/authority/country/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix place: <https://knowledgehub.ldt4ssc.eu/id/place/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+place:almelo a skos:Concept ;
+    skos:broader country:NLD ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Almelo"@en .
+
+place:cartagena a skos:Concept ;
+    skos:broader country:ESP ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Cartagena"@en .
+
+place:codogno a skos:Concept ;
+    skos:broader country:ITA ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Codogno"@en .
+
+place:helsinki a skos:Concept ;
+    skos:broader country:FIN ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Helsinki"@en .
+
+place:ingolstadt a skos:Concept ;
+    skos:broader country:DEU ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Ingolstadt"@en .
+
+place:kocevje a skos:Concept ;
+    skos:broader country:SVN ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Kočevje"@en .
+
+place:kranj a skos:Concept ;
+    skos:broader country:SVN ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Kranj"@en .
+
+place:limanu a skos:Concept ;
+    skos:broader country:ROU ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Limanu"@en .
+
+place:madrid a skos:Concept ;
+    skos:broader country:ESP ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Madrid"@en .
+
+place:murcia a skos:Concept ;
+    skos:broader country:ESP ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Murcia"@en .
+
+place:naoussa a skos:Concept ;
+    skos:broader country:GRC ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Naoussa"@en .
+
+place:nestos a skos:Concept ;
+    skos:broader country:GRC ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Nestos"@en .
+
+place:nicosia a skos:Concept ;
+    skos:broader country:CYP ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Nicosia"@en .
+
+place:onda a skos:Concept ;
+    skos:broader country:ESP ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Onda"@en .
+
+place:pangaio a skos:Concept ;
+    skos:broader country:GRC ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Pangaio"@en .
+
+place:prague a skos:Concept ;
+    skos:broader country:CZE ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Prague"@en .
+
+place:pula a skos:Concept ;
+    skos:broader country:HRV ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Pula"@en .
+
+place:sandanski a skos:Concept ;
+    skos:broader country:BGR ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Sandanski"@en .
+
+place:vila-franca-de-xira a skos:Concept ;
+    skos:broader country:PRT ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Vila Franca de Xira"@en .
+
+place:zagreb a skos:Concept ;
+    skos:broader country:HRV ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/place> ;
+    skos:prefLabel "Zagreb"@en .
+
+<https://knowledgehub.ldt4ssc.eu/id/place> a skos:ConceptScheme ;
+    dcterms:description "The cities and municipalities where pilots run. Each links to its country in the EU country list (skos:broader)."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "LDT4SSC pilots" ;
+    dcterms:title "Place"@en .
+

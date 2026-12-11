@@ -1,0 +1,8 @@
+v1 LDT layer,building block,note
+Data sources,bb:data-acquisition,
+Data acquisition,bb:data-acquisition,
+Connectivity,bb:data-exchange,
+Data management,bb:data-acquisition,approximate: the Blueprint puts data storage under Data Acquisition; list for review
+Analytics,bb:analysis,
+Decision-making,bb:decision-making,
+Visualisation,bb:visualisation,

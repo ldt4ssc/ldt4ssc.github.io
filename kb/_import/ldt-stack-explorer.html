@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDT Stack Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+html { color-scheme: light } body { margin: 0 } img { max-width: 100% } [hidden] { display: none !important }
+/* Layout: a Knowledge Hub page. Pilot view = the blueprint's architecture as a clickable board + a detail rail;
+   explorer = building-block list + a four-step chain (component → specification → implementation → test). */
+:root {
+  --bg: #f5f6f7; --surface: #ffffff; --ink: #1b2228; --muted: #5a666f; --line: #dde2e6; --line-strong: #c3cbd1;
+  --accent: #00695c; --accent-ink: #ffffff; --accent-soft: #e2f1ee;
+  --ok: #2e7d32; --warn: #b26200; --bad: #c62828; --neutral: #6b7f8a; --note-bg: #fff6e0; --note-line: #f0d48a;
+  /* high-level components, colours from the blueprint's Figure 14 */
+  --r-data-sources: #dcebed; --r-data-acquisition: #e3f0dd; --r-data-management: #e7e2f4;
+  --r-analysis: #fff4cf; --r-visualisations: #dcebf8; --r-decision-making: #f8dede; --r-connectivity: #fde9d6;
+  --k-data-sources: #a2c4c9; --k-data-acquisition: #b6d7a8; --k-data-management: #b4a7d6;
+  --k-analysis: #f1cf5a; --k-visualisations: #9fc5e8; --k-decision-making: #ea9999; --k-connectivity: #f3b37a;
+  --font: "Roboto", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161a; --surface: #1a2126; --ink: #e5e9ec; --muted: #9ba7af; --line: #2a3339; --line-strong: #3b464d;
+  --accent: #4db6ac; --accent-ink: #0b1513; --accent-soft: #163330;
+  --ok: #7cc47f; --warn: #f2a65a; --bad: #ef8a8a; --neutral: #8fa3ad; --note-bg: #2b2414; --note-line: #5b4a1f;
+  --r-data-sources: #1f3134; --r-data-acquisition: #213222; --r-data-management: #2a2640;
+  --r-analysis: #352f17; --r-visualisations: #1c2e3e; --r-decision-making: #3a2224; --r-connectivity: #3a2a1c;
+  --k-data-sources: #5f8b91; --k-data-acquisition: #6f9a61; --k-data-management: #8577b5;
+  --k-analysis: #b89a30; --k-visualisations: #5f8fbd; --k-decision-making: #b86868; --k-connectivity: #c08350;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161a; --surface: #1a2126; --ink: #e5e9ec; --muted: #9ba7af; --line: #2a3339; --line-strong: #3b464d;
+  --accent: #4db6ac; --accent-ink: #0b1513; --accent-soft: #163330;
+  --ok: #7cc47f; --warn: #f2a65a; --bad: #ef8a8a; --neutral: #8fa3ad; --note-bg: #2b2414; --note-line: #5b4a1f;
+  --r-data-sources: #1f3134; --r-data-acquisition: #213222; --r-data-management: #2a2640;
+  --r-analysis: #352f17; --r-visualisations: #1c2e3e; --r-decision-making: #3a2224; --r-connectivity: #3a2a1c;
+  --k-data-sources: #5f8b91; --k-data-acquisition: #6f9a61; --k-data-management: #8577b5;
+  --k-analysis: #b89a30; --k-visualisations: #5f8fbd; --k-decision-making: #b86868; --k-connectivity: #c08350;
+  color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.5 }
+a { color: var(--accent) }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0 }
+p { margin: 0 }
+.wrap { max-width: 1260px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+/* top bar */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line) }
+.topbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-block: 10px }
+.brand { font-weight: 700; font-size: 15px; letter-spacing: .01em }
+.brand span { color: var(--muted); font-weight: 400 }
+.tabs { display: flex; gap: 4px; margin-left: auto }
+.tabs a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-weight: 500 }
+.tabs a[aria-current="page"] { background: var(--accent-soft); color: var(--accent) }
+.example { background: var(--note-bg); border-bottom: 1px solid var(--note-line); font-size: 13px }
+.example .wrap { padding-block: 7px }
+
+main { padding-block: 24px 48px }
+.view[hidden] { display: none }
+.eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.lede { color: var(--muted); max-width: 70ch; margin-top: 6px }
+
+/* pilot header */
+.pilot-head { display: grid; gap: 8px; margin-bottom: 22px }
+.pilot-head h1 { font-size: 28px; font-weight: 500 }
+.badges { display: flex; flex-wrap: wrap; gap: 6px }
+.badge { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent) }
+.badge.phase { background: var(--neutral); color: var(--surface) }
+.meta { color: var(--muted); font-size: 13px }
+
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px }
+.section-head h2 { font-size: 20px; font-weight: 500 }
+
+/* summary + legend */
+.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px }
+.summary .big { font-size: 15px }
+.summary .big strong { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted) }
+.legend li { display: inline-flex; align-items: center; gap: 6px }
+.legend b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums }
+
+.pilot-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 1080px) { .pilot-grid { grid-template-columns: minmax(0, 1fr) 360px; align-items: start }
+  .rail { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto } }
+
+/* architecture board */
+.board { display: grid; gap: 10px }
+.board-caption { font-size: 12px; color: var(--muted); margin-bottom: 8px }
+.row { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 720px) {
+  .row.flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 2.2fr) }
+  .row.services { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) }
+}
+.region { border-radius: var(--radius); padding: 10px; display: grid; align-content: start; gap: 8px; min-width: 0 }
+.region-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.region-head h3 { font-size: 14px; font-weight: 500 }
+.region-head span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap }
+.tiles { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@media (min-width: 720px) { .tiles.c1 { grid-template-columns: minmax(0, 1fr) } .tiles.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.tile { font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+  padding: 8px 10px; min-height: 58px; border-radius: 5px; border: 1px solid var(--line-strong); background: var(--surface); min-width: 0 }
+.tile:hover { border-color: var(--accent) }
+.tile .top { display: flex; justify-content: space-between; align-items: start; gap: 6px }
+.tile .name { font-size: 13px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere }
+.tile .what { font-size: 12px; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere }
+.tile.s-missing { background: transparent; border-style: dashed; color: var(--muted) }
+.tile.s-missing .name { font-weight: 400 }
+.tile[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent) }
+.ico { flex: none; width: 16px; height: 16px; display: block }
+
+/* detail rail */
+.rail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 16px; min-width: 0 }
+.rail h3 { font-size: 18px; font-weight: 500 }
+.rail h4 { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0 }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 4px 10px 4px 7px; border-radius: 999px; border: 1px solid var(--line) }
+.desc { color: var(--muted); font-size: 13px }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
+.res { border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; display: grid; gap: 2px }
+.res .t { font-weight: 500 }
+.res .s { font-size: 12px; color: var(--muted) }
+.mono { font-family: var(--mono); font-size: 12px }
+.check { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start }
+.check .g { font-weight: 500 }
+.check .src { font-size: 12px; color: var(--muted) }
+.speclinks a { overflow-wrap: anywhere }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { font: inherit; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer }
+.chip:hover { border-color: var(--accent) }
+.chip small { color: var(--muted); font-size: 11px; margin-left: 4px }
+.chip.via { border-style: dashed }
+.note { font-size: 13px; background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 5px; padding: 8px 10px }
+.btn { font: inherit; font-weight: 500; font-size: 13px; padding: 7px 12px; border-radius: 5px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; justify-self: start }
+.btn:hover { background: var(--accent-soft) }
+.empty { font-size: 13px; color: var(--muted) }
+
+/* coverage */
+.coverage { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px }
+.coverage h3 { font-size: 16px; font-weight: 500 }
+.levels { display: grid; gap: 16px; margin-top: 12px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 720px) { .levels { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr) minmax(0, 1.6fr) } }
+.level h4 { font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 6px }
+.level h4 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums }
+.bbrow { font: inherit; color: inherit; width: 100%; text-align: left; background: none; border: 0; padding: 5px 4px; border-radius: 4px; cursor: pointer;
+  display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: start }
+.bbrow:hover { background: var(--accent-soft) }
+.bbrow .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap }
+
+details.file { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) }
+details.file summary { cursor: pointer; padding: 12px 16px; font-weight: 500 }
+details.file .inner { padding: 0 16px 16px; display: grid; gap: 8px }
+pre.code { margin: 0; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 12px; font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--ink) }
+pre.code .c { color: var(--muted) }
+
+/* explorer */
+.explorer { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 960px) { .explorer { grid-template-columns: 260px minmax(0, 1fr); align-items: start } }
+.bblist { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 12px }
+.bblist h3 { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 6px }
+.bbbtn { font: inherit; color: inherit; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; padding: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; align-items: baseline }
+.bbbtn:hover { background: var(--bg) }
+.bbbtn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 500 }
+.lvl { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap }
+.chain-head { display: grid; gap: 6px; margin-bottom: 14px }
+.chain-head h2 { font-size: 22px; font-weight: 500 }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted) }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden }
+.seg button { font: inherit; font-size: 12px; border: 0; background: transparent; color: var(--ink); padding: 4px 12px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.chain { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 700px) { .chain { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (min-width: 1240px) { .chain { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.step { display: grid; gap: 8px; align-content: start; min-width: 0 }
+.step-head { display: flex; align-items: baseline; gap: 8px; border-bottom: 2px solid var(--line-strong); padding-bottom: 6px }
+.step-head h3 { font-size: 13px; font-weight: 500 }
+.step-head .k { font-family: var(--mono); font-size: 11px; color: var(--muted) }
+.step-head .n { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums }
+.card { border: 1px solid var(--line); background: var(--surface); border-radius: 5px; padding: 9px 10px; display: grid; gap: 4px; min-width: 0 }
+.card .t { font-weight: 500; line-height: 1.3 }
+.card .s { font-size: 12px; color: var(--muted); line-height: 1.4 }
+.card.pick { cursor: pointer; font: inherit; color: inherit; text-align: left }
+.card.pick:hover { border-color: var(--accent) }
+.card.pick[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.card.dim { opacity: .45 }
+.tag { display: inline-block; font-size: 11px; font-family: var(--mono); padding: 0 6px; border-radius: 3px; border: 1px solid var(--line-strong); color: var(--muted); margin-right: 4px }
+.tag.warn { border-color: var(--warn); color: var(--warn) }
+.used { font-size: 12px; display: flex; align-items: center; gap: 6px }
+.linkbtn { font: inherit; font-size: 12px; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px }
+.more { font-size: 12px; color: var(--muted) }
+.findings { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 12px }
+.findings h3 { font-size: 16px; font-weight: 500 }
+.findings h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px }
+.findings ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; display: grid; gap: 3px }
+@media (prefers-reduced-motion: no-preference) { .tile, .card.pick, .bbbtn { transition: border-color .12s, background-color .12s } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">LDT4SSC Knowledge Hub <span>· prototype</span></div>
+    <nav class="tabs" aria-label="Views">
+      <a href="#pilot" id="tab-pilot">Pilot page</a>
+      <a href="#blueprint" id="tab-blueprint">Blueprint explorer</a>
+    </nav>
+  </div>
+</header>
+<div class="example"><div class="wrap">Example data. The Demo Pilot's stack is invented to show the page. The blueprint content comes from the blueprint repository (main, 493f569) and the tools from the Knowledge Base.</div></div>
+
+<main class="wrap">
+  <section id="view-pilot" class="view" aria-labelledby="pilot-title">
+    <div class="pilot-head">
+      <p class="eyebrow">Pilots · Round 1</p>
+      <h1 id="pilot-title">Demo Pilot</h1>
+      <div class="badges"><span class="badge">Round 1</span><span class="badge">WS1</span><span class="badge phase">EXPLORE</span></div>
+      <p class="meta">Gotham and Narnia, Luxembourg · mobility, safety · NGSI-LD system</p>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Technical stack</h2>
+        <p class="lede">What the pilot runs for each component of the blueprint's technical architecture, and whether it uses the specifications the blueprint recommends. Select a component for details.</p>
+      </div>
+    </div>
+    <div class="summary" id="summary"></div>
+
+    <div class="pilot-grid">
+      <div>
+        <p class="board-caption">Data comes in from the sources, is acquired and managed, then feeds analysis, visualisations and decision-making. Connectivity components link this LDT to others.</p>
+        <div class="board" id="board"></div>
+        <section class="coverage" aria-labelledby="cov-title">
+          <h3 id="cov-title">Building blocks covered</h3>
+          <p class="lede">A technical building block counts as covered when at least one of its components is deployed. Select one to see its chain in the blueprint explorer.</p>
+          <div class="levels" id="levels"></div>
+        </section>
+        <details class="file">
+          <summary>The file behind this page</summary>
+          <div class="inner">
+            <p class="desc">The pilot keeps this file in its repository. The Hub's aggregator joins it with the blueprint and the Knowledge Base to draw the board above; nothing else is written by hand.</p>
+            <pre class="code" id="yaml"></pre>
+          </div>
+        </details>
+      </div>
+      <aside class="rail" id="rail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="view-blueprint" class="view" aria-labelledby="bp-title" hidden>
+    <div class="section-head">
+      <div>
+        <h1 id="bp-title" style="font-size:28px;font-weight:500">Blueprint explorer</h1>
+        <p class="lede">Follow a technical building block to the components that provide it, the specifications the blueprint recommends for them, the Knowledge Base resources that implement those specifications, and the tools that test them.</p>
+      </div>
+    </div>
+    <div class="explorer">
+      <nav class="bblist" id="bblist" aria-label="Technical building blocks"></nav>
+      <div>
+        <div class="chain-head" id="chainhead"></div>
+        <div class="chain" id="chain"></div>
+        <details class="file">
+          <summary>This building block as linked data</summary>
+          <div class="inner">
+            <p class="desc">How the blueprint would publish this chain. Building blocks and components are SKOS concepts; each component is a W3C Profiles Vocabulary profile listing the specifications it should use. Knowledge Base records point back with <span class="mono">dcat:theme</span> and <span class="mono">dcterms:conformsTo</span>. The w3id addresses are placeholders until the namespace is agreed.</p>
+            <pre class="code" id="ttl"></pre>
+          </div>
+        </details>
+        <section class="findings" id="findings"></section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="application/json" id="data">{"blueprint":{"version":"main@493f569","pillars":[{"id":"data-interoperability","label":"Data Interoperability"},{"id":"data-sovereignty-and-trust","label":"Data Sovereignty and Trust"},{"id":"data-value-creation-enablers","label":"Data Value Creation Enablers"},{"id":"service-creation-enablers","label":"Service Creation Enablers"}],"buildingBlocks":[{"id":"data-models","label":"Data Models","pillar":"data-interoperability","levels":["Core","Surface"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=data-models"},{"id":"data-exchange","label":"Data Exchange","pillar":"data-interoperability","levels":["Core","Surface"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=data-exchange"},{"id":"provenance-traceability-and-observability","label":"Provenance, Traceability & Observability","pillar":"data-interoperability","levels":["Core","Surface"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=provenance-traceability-observability"},{"id":"data-acquisition","label":"Data Acquisition","pillar":"data-interoperability","levels":["Base","Core"],"dssc":null},{"id":"identity-and-attestation-management","label":"Identity and Attestation Management","pillar":"data-sovereignty-and-trust","levels":["Core","Surface"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=identity-attestation-management"},{"id":"trust-framework","label":"Trust Framework","pillar":"data-sovereignty-and-trust","levels":["Core","Surface"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=trust-framework"},{"id":"access-and-usage-policies-enforcement","label":"Access and Usage Policies Enforcement","pillar":"data-sovereignty-and-trust","levels":["Core"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=access-usage-policies-enforcement"},{"id":"data-services-and-offering-descriptions","label":"Data, Services and Offering Descriptions","pillar":"data-value-creation-enablers","levels":["Core","Surface"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=data-services-and-offerings-descriptions"},{"id":"publication-and-discovery","label":"Publication and Discovery","pillar":"data-value-creation-enablers","levels":["Core","Surface"],"dssc":"https://blueprint.dssc.eu/?pane=technical&technical=publication-and-discovery"},{"id":"visualisation","label":"Visualisation","pillar":"service-creation-enablers","levels":["Surface"],"dssc":null},{"id":"analysis","label":"Analysis","pillar":"service-creation-enablers","levels":["Surface"],"dssc":null},{"id":"decision-making","label":"Decision-Making","pillar":"service-creation-enablers","levels":["Surface"],"dssc":null}],"highLevelComponents":[{"id":"data-sources","label":"Data Sources","colour":"#a2c4c9"},{"id":"data-acquisition","label":"Data Acquisition","colour":"#b6d7a8"},{"id":"data-management","label":"Data Management","colour":"#b4a7d6"},{"id":"analysis","label":"Analysis","colour":"#ffe599"},{"id":"visualisations","label":"Visualisations","colour":"#9fc5e8"},{"id":"decision-making","label":"Decision-Making","colour":"#ea9999"},{"id":"connectivity","label":"Connectivity","colour":"#f9cb9c"}],"artefacts":[{"id":"rich-data-model","label":"Rich Data Model","hlc":["data-acquisition"],"description":"This is a data model that represents all the data from a data source.","bbs":["data-models"],"usedBy":["etl"]},{"id":"common-data-model","label":"Common Data Model","hlc":["data-management"],"description":"This is a data model used by the LDT Core and the SLCs. The word “common” refers to the fact that this model will only contain what is common between what the LDT Core offers and what an SLC needs.","bbs":["data-models"],"usedBy":["data-model-mediator","data-model-publication"]},{"id":"data-model-mappings","label":"Data Model Mappings","hlc":["data-management"],"description":"These are rules to convert data using one data model to data using another data model.","bbs":["data-models"],"usedBy":["data-model-mediator"]},{"id":"data-service-and-offerings-descriptions","label":"Data, Service, and Offerings Descriptions","hlc":["data-management","visualisations","decision-making"],"description":"These are the details of the data, services, and offerings","bbs":["data-services-and-offering-descriptions"],"usedBy":["catalogue"]},{"id":"access-and-usage-policies","label":"Access and Usage Policies","hlc":["data-management"],"description":"These are the details about permitted and prohibited access and usage actions over certain data, services, and offerings, as well as the obligations required to be met by the acting parties.","bbs":["access-and-usage-policies-enforcement"],"usedBy":["data-exchange-component"]},{"id":"rulebook","label":"Rulebook","hlc":["data-management"],"description":"This defines governance requirements and supports automated conformity assessment.","bbs":["trust-framework"],"usedBy":["rulebook-publication","trust-services"]},{"id":"accredited-trust-anchors-and-trust-service-providers","label":"Accredited Trust Anchors and Trust Service Providers","hlc":["data-management"],"description":"This is a listing of trust anchors and trust service providers (including revoked ones).","bbs":["trust-framework"],"usedBy":["trust-anchors-and-trust-service-providers-publication"]},{"id":"ai-model-descriptions","label":"AI Model Descriptions","hlc":["analysis"],"description":"These are the details of the datasets utilised, training versions, dependencies, and performance metrics such as accuracy and loss of AI models.","bbs":["data-services-and-offering-descriptions"],"usedBy":["ai-model-catalogue"]}],"components":[{"id":"raw-data-sources","label":"Raw Data Sources","fullLabel":"Raw Data Sources","hlc":"data-sources","description":"This is any data source, excluding data spaces.","bbs":["data-acquisition"]},{"id":"data-spaces","label":"Data Spaces","fullLabel":"Data Spaces","hlc":"data-sources","description":"This is a federated environment where data is shared among trusted participants.","bbs":["data-acquisition"]},{"id":"data-space-connector","label":"Data Space Connector","fullLabel":"Data Space Connector","hlc":"connectivity","description":"This enables an LDT to provide and consume data within a data space under governed, secure, and interoperable conditions.","bbs":["data-acquisition"]},{"id":"etl","label":"ETL","fullLabel":"Extract, Transform, Load (ETL)","hlc":"data-acquisition","description":"This is a data process that combines, cleans and organises data from multiple sources.","bbs":["data-acquisition"],"bbsViaArtefact":["data-models"]},{"id":"data-storage","label":"Data Storage","fullLabel":"Data Storage","hlc":"data-acquisition","description":"This is where the ETL stores existing data and where new data is stored that is generated by the SLCs.","bbs":[]},{"id":"data-model-publication","label":"Data Model Publication","fullLabel":"Data Model Publication","hlc":"data-management","description":"This makes the data models available for querying. This includes (new) vocabularies.","bbs":["data-models","publication-and-discovery"],"bbsViaArtefact":[]},{"id":"catalogue","label":"Catalogue","fullLabel":"Catalogue","hlc":"data-management","description":"This makes the data, service, and offerings descriptions available for querying.","bbs":["publication-and-discovery"],"bbsViaArtefact":["data-services-and-offering-descriptions"]},{"id":"data-model-mediator","label":"Data Model Mediator","fullLabel":"Data Model Mediator","hlc":"data-management","description":"This maps data from one data model to another data model.","bbs":["data-models"],"bbsViaArtefact":[]},{"id":"data-exchange-component","label":"Data Exchange Component","fullLabel":"Data Exchange Component","hlc":"data-management","description":"This enables the actual sharing of data between a data provider and a data user.","bbs":["data-exchange","access-and-usage-policies-enforcement"],"bbsViaArtefact":[]},{"id":"observability-service","label":"Observability Service","fullLabel":"Observability Service","hlc":"data-management","description":"This collects and stores provenance and traceability data.","bbs":["provenance-traceability-and-observability"]},{"id":"discovery-service","label":"Discovery Service","fullLabel":"Discovery Service","hlc":"connectivity","description":"This allows discovering which SLCs work with which LDTs.","bbs":["publication-and-discovery"]},{"id":"rulebook-publication","label":"Rulebook Publication","fullLabel":"Rulebook Publication","hlc":"data-management","description":"This makes the rulebook available for querying.","bbs":["trust-framework","publication-and-discovery"],"bbsViaArtefact":[]},{"id":"trust-services","label":"Trust Services","fullLabel":"Trust Services","hlc":"connectivity","description":"They validate attestations and declarations against the conformity assessment criteria defined in the Rulebook. They can also perform conformity assessments by validating declarations and certifications against the conformity schema. These services combine organisational checks and automated verification processes, issuing results under the authority of the Governance Authority.","bbs":["trust-framework","identity-and-attestation-management"],"bbsViaArtefact":[]},{"id":"trust-anchors-and-trust-service-providers-publication","label":"Trust Anchors and Trust Service Providers Publication","fullLabel":"Trust Anchors and Trust Service Providers Publication","hlc":"data-management","description":"This makes the list of trust anchors and trust service providers available for querying.","bbs":["trust-framework","publication-and-discovery"],"bbsViaArtefact":[]},{"id":"visualisation","label":"Visualisation","fullLabel":"Visualisation","hlc":"visualisations","description":"This provides dashboards, spatial and temporal views, and interactive interfaces that enable end-users to explore, interpret, and interact with the outputs of services and analyses within an LDT.","bbs":["visualisation"]},{"id":"simulation","label":"Simulation","fullLabel":"Simulation","hlc":"analysis","description":"This enables the exploration of dynamic behaviours and scenarios within LDTs. This supports testing of policies, systems, or interventions under different assumptions.","bbs":["analysis"]},{"id":"ai-model-catalogue","label":"AI Model Catalogue","fullLabel":"AI Model Catalogue","hlc":"analysis","description":"This tracks trained AI models and their associated metadata, including the datasets utilised, training versions, dependencies, and performance metrics such as accuracy and loss.","bbs":["publication-and-discovery"],"bbsViaArtefact":["data-services-and-offering-descriptions"]},{"id":"ai-model-manager","label":"AI Model Manager","fullLabel":"AI Model Manager","hlc":"analysis","description":"This manages each phase of an AI model's lifecycle, including training, deployment, and updates.","bbs":["analysis"]},{"id":"ai-model-provider","label":"AI Model Provider","fullLabel":"AI Model Provider","hlc":"analysis","description":"This deploys AI models as inference interfaces and manages the models' state, deletion, and publication.","bbs":["analysis"]},{"id":"ai-model-runner","label":"AI Model Runner","fullLabel":"AI Model Runner","hlc":"analysis","description":"This runs the AI models, as instructed by the AI Model Provider.","bbs":["analysis"]},{"id":"decision-support-channels","label":"Decision Support Channels","fullLabel":"Decision Support Channels","hlc":"decision-making","description":"This enables the engagement of end-users (citizens or decision-makers) and supports participatory planning processes.","bbs":["decision-making"]},{"id":"notifications","label":"Notifications","fullLabel":"Notifications","hlc":"decision-making","description":"This pushes notifications to end-users.","bbs":["decision-making"]},{"id":"application-composition","label":"Application Composition","fullLabel":"Application Composition","hlc":"decision-making","description":"This allows end-users to wire together components from other high-level components (for example, dashboards, scenario builders, and analysis flows) to contribute to use cases.","bbs":["decision-making"]}],"recommendations":[{"comp":"catalogue","group":"Catalog Protocol","spec":"res:dsp","source":"Discovery interactions (arrows 10b, 11a–11c)","system":"any","kind":"recommended","note":"Catalog Protocol"},{"comp":"data-exchange-component","group":"Contract negotiation","spec":"res:dsp","source":"Negotiation interactions (arrow 7)","system":"any","kind":"recommended","note":"Contract Negotiation Protocol"},{"comp":"data-space-connector","group":"Dataspace Protocol","spec":"res:dsp","source":"Data exchange interactions","system":"any","kind":"recommended","note":null},{"comp":"data-model-publication","group":"HTTP API","spec":"res:http-https","source":"Publication and management interactions","system":"any","kind":"recommended","note":null},{"comp":"rulebook-publication","group":"HTTP API","spec":"res:http-https","source":"Publication and management interactions","system":"any","kind":"recommended","note":null},{"comp":"observability-service","group":"HTTP API","spec":"res:http-https","source":"Publication and management interactions","system":"any","kind":"recommended","note":null},{"comp":"trust-services","group":"Credentials","spec":"res:vc-data-model","source":"Trust and identity interactions","system":"any","kind":"recommended","note":null},{"comp":"trust-services","group":"Identifiers","spec":"res:dids","source":"Trust and identity interactions","system":"any","kind":"recommended","note":null},{"comp":"trust-services","group":"Credential exchange","spec":"res:oid4vci","source":"Trust and identity interactions","system":"any","kind":"recommended","note":null},{"comp":"trust-services","group":"Credential exchange","spec":"res:oid4vp","source":"Trust and identity interactions","system":"any","kind":"recommended","note":null},{"comp":"trust-services","group":"Credential exchange","spec":"res:dcp","source":"Trust and identity interactions","system":"any","kind":"recommended","note":null},{"comp":"notifications","group":"Delivery","spec":"ext:ldn","source":"Notification interactions","system":"any","kind":"recommended","note":null},{"comp":"notifications","group":"Alert format","spec":"ext:cap","source":"Notification interactions","system":"any","kind":"recommended","note":null},{"comp":"trust-anchors-and-trust-service-providers-publication","group":"Registry","spec":"ext:gaia-x-registry","source":"Not standardised; efforts to build on","system":"any","kind":"build-on","note":null},{"comp":"trust-anchors-and-trust-service-providers-publication","group":"Registry","spec":"res:ebsi-trusted-issuers-registry","source":"Not standardised; efforts to build on","system":"any","kind":"build-on","note":null},{"comp":"ai-model-provider","group":"Inference","spec":"res:oip","source":"Not standardised; efforts to build on","system":"any","kind":"build-on","note":null},{"comp":"ai-model-runner","group":"Inference","spec":"res:oip","source":"Not standardised; efforts to build on","system":"any","kind":"build-on","note":null},{"comp":"etl","group":"Data","spec":"res:rdf","source":"Artefact: Rich Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"etl","group":"Data","spec":"res:ngsi-ld-information-model","source":"Artefact: Rich Data Model","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"etl","group":"Vocabularies","spec":"res:rdf-schema","source":"Artefact: Rich Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"etl","group":"Vocabularies","spec":"res:owl-2","source":"Artefact: Rich Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"etl","group":"Data models","spec":"res:shacl","source":"Artefact: Rich Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"etl","group":"Vocabularies and data models","spec":"res:smart-data-models","source":"Artefact: Rich Data Model","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"etl","group":"Vocabularies and data models","spec":"res:json-schema-2020-12","source":"Artefact: Rich Data Model","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Vocabularies","spec":"res:rdf-schema","source":"Artefact: Common Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Vocabularies","spec":"res:owl-2","source":"Artefact: Common Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Data models","spec":"res:shacl","source":"Artefact: Common Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Vocabularies and data models","spec":"res:smart-data-models","source":"Artefact: Common Data Model","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Vocabularies and data models","spec":"res:json-schema-2020-12","source":"Artefact: Common Data Model","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"data-model-publication","group":"Vocabularies","spec":"res:rdf-schema","source":"Artefact: Common Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"data-model-publication","group":"Vocabularies","spec":"res:owl-2","source":"Artefact: Common Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"data-model-publication","group":"Data models","spec":"res:shacl","source":"Artefact: Common Data Model","system":"rdf","kind":"recommended","note":null},{"comp":"data-model-publication","group":"Vocabularies and data models","spec":"res:smart-data-models","source":"Artefact: Common Data Model","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"data-model-publication","group":"Vocabularies and data models","spec":"res:json-schema-2020-12","source":"Artefact: Common Data Model","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Mappings","spec":"ext:n3","source":"Artefact: Data Model Mappings","system":"any","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Mappings","spec":"res:sparql","source":"Artefact: Data Model Mappings","system":"any","kind":"recommended","note":null},{"comp":"data-model-mediator","group":"Mappings","spec":"res:rml-io","source":"Artefact: Data Model Mappings","system":"any","kind":"recommended","note":null},{"comp":"catalogue","group":"Descriptions","spec":"res:dcat","source":"Artefact: Data, Service, and Offerings Descriptions","system":"any","kind":"recommended","note":null},{"comp":"catalogue","group":"Descriptions","spec":"res:dcat-ap","source":"Artefact: Data, Service, and Offerings Descriptions","system":"any","kind":"recommended","note":null},{"comp":"data-exchange-component","group":"Policies","spec":"res:odrl","source":"Artefact: Access and Usage Policies","system":"any","kind":"recommended","note":null},{"comp":"data-exchange-component","group":"Data","spec":"res:rdf","source":"Data shared through the APIs","system":"rdf","kind":"recommended","note":null},{"comp":"data-exchange-component","group":"Data","spec":"res:ngsi-ld-information-model","source":"Data shared through the APIs","system":"ngsi-ld","kind":"recommended","note":null},{"comp":"observability-service","group":"Provenance","spec":"res:prov-o","source":"Artefact: Provenance and Traceability Data","system":"any","kind":"recommended","note":null}],"noStandard":{"rulebook-publication":"The blueprint knows no standard yet for describing a rulebook.","trust-services":"The rulebook these services check against has no standard description yet.","ai-model-catalogue":"The blueprint knows no standard yet for describing AI models.","trust-anchors-and-trust-service-providers-publication":"Publishing trust anchors and trust service providers is not standardised.","raw-data-sources":"How sources feed the ETL is use-case dependent, so the blueprint recommends nothing here."},"findings":[{"kind":"spelling","where":"Artefact “Data, Service, and Offerings Descriptions”","text":"Artefact “Data, Service, and Offerings Descriptions” writes “Data, service, and offerings descriptions”; the building block is called “Data, Services and Offering Descriptions”."},{"kind":"spelling","where":"Artefact “Access and Usage Policies”","text":"Artefact “Access and Usage Policies” writes “Access and usage policy enforcement”; the building block is called “Access and Usage Policies Enforcement”."},{"kind":"spelling","where":"Artefact “AI Model Descriptions”","text":"Artefact “AI Model Descriptions” writes “Data, service, and offerings descriptions”; the building block is called “Data, Services and Offering Descriptions”."},{"kind":"not-a-building-block","where":"Component “Data Space Connector”","text":"Component “Data Space Connector” lists “Data Management” as a building block. That is the name of a high-level component, not a building block."},{"kind":"not-a-building-block","where":"Component “Data Storage”","text":"Component “Data Storage” lists “Data Management” as a building block. That is the name of a high-level component, not a building block."},{"kind":"spelling","where":"Component “Data Exchange Component”","text":"Component “Data Exchange Component” writes “Access and Usage Policy Enforcement”; the building block is called “Access and Usage Policies Enforcement”."},{"kind":"spelling","where":"Component “Observability Service”","text":"Component “Observability Service” writes “Provenance, Traceability, and Observability”; the building block is called “Provenance, Traceability & Observability”."},{"kind":"placement","where":"Component “Data Storage”","text":"Table 2 puts Data Storage under Data Acquisition; Figure 14 draws it inside Data Management."},{"kind":"no-component","where":"Building block “Data, Services and Offering Descriptions”","text":"No component lists “Data, Services and Offering Descriptions” in Table 2; it is reached only through artefacts."},{"kind":"kb-gap","where":"Linked Data Notifications (LDN)","text":"The blueprint recommends Linked Data Notifications (LDN), but the Knowledge Base has no record for it."},{"kind":"kb-gap","where":"Common Alerting Protocol (CAP)","text":"The blueprint recommends Common Alerting Protocol (CAP), but the Knowledge Base has no record for it."},{"kind":"kb-gap","where":"Notation3 (N3)","text":"The blueprint recommends Notation3 (N3), but the Knowledge Base has no record for it."}]},"specs":{"res:dsp":{"id":"res:dsp","label":"Eclipse Dataspace Protocol","url":"https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err1/","inKb":true,"implementedBy":["res:edc-community-edition-by-sovity","res:edc-connector"],"testedBy":[]},"res:http-https":{"id":"res:http-https","label":"HTTP / HTTPS","url":"https://httpwg.org/specs/rfc9110.html","inKb":true,"implementedBy":[],"testedBy":[]},"res:vc-data-model":{"id":"res:vc-data-model","label":"Verifiable Credentials Data Model 2.0","url":"https://www.w3.org/TR/vc-data-model-2.0/","inKb":true,"implementedBy":["res:ebsi-trusted-issuers-registry","res:fiware-data-space-connector","res:gaia-x"],"testedBy":[]},"res:dids":{"id":"res:dids","label":"Decentralized Identifiers (DIDs) 1.0","url":"https://www.w3.org/TR/did-core/","inKb":true,"implementedBy":["res:ebsi-trusted-issuers-registry","res:gaia-x"],"testedBy":[]},"res:oid4vci":{"id":"res:oid4vci","label":"OpenID for Verifiable Credential Issuance (OID4VCI)","url":"https://openid.net/sg/openid4vc/","inKb":true,"implementedBy":["res:eudi-wallet"],"testedBy":[]},"res:oid4vp":{"id":"res:oid4vp","label":"OpenID for Verifiable Presentations (OID4VP)","url":"https://openid.net/sg/openid4vc/","inKb":true,"implementedBy":["res:eudi-wallet","res:fiware-data-space-connector"],"testedBy":[]},"res:dcp":{"id":"res:dcp","label":"DCP","url":"https://projects.eclipse.org/projects/technology.dataspace-dcp/governance","inKb":true,"implementedBy":[],"testedBy":[]},"ext:ldn":{"id":"ext:ldn","label":"Linked Data Notifications (LDN)","url":"https://www.w3.org/TR/ldn/","inKb":false,"implementedBy":[],"testedBy":[]},"ext:cap":{"id":"ext:cap","label":"Common Alerting Protocol (CAP)","url":"https://www.oasis-open.org/standard/cap/","inKb":false,"implementedBy":[],"testedBy":[]},"ext:gaia-x-registry":{"id":"ext:gaia-x-registry","label":"Gaia-X Registry","url":"https://gitlab.com/gaia-x/lab/compliance/gx-registry/-/blob/development/README-api.md","inKb":false,"implementedBy":[],"testedBy":[]},"res:ebsi-trusted-issuers-registry":{"id":"res:ebsi-trusted-issuers-registry","label":"EBSI Trusted Issuers Registry","url":"https://hub.ebsi.eu/apis/pilot/trusted-issuers-registry/v5","inKb":true,"implementedBy":[],"testedBy":[]},"res:oip":{"id":"res:oip","label":"Open Inference Protocol (OIP)","url":"https://kserve.github.io/website/docs/concepts/architecture/data-plane/v2-protocol","inKb":true,"implementedBy":["res:kserve"],"testedBy":[]},"res:rdf":{"id":"res:rdf","label":"Resource Description Framework (RDF)","url":"https://www.w3.org/TR/rdf11-concepts/","inKb":true,"implementedBy":["res:fuseki"],"testedBy":[]},"res:ngsi-ld-information-model":{"id":"res:ngsi-ld-information-model","label":"NGSI-LD Information Model (ETSI GS CIM 006)","url":"https://www.etsi.org/deliver/etsi_gs/CIM/001_099/006/01.03.01_60/gs_cim006v010301p.pdf","inKb":true,"implementedBy":["res:smart-data-models"],"testedBy":[]},"res:rdf-schema":{"id":"res:rdf-schema","label":"RDF Schema (RDFS)","url":"https://www.w3.org/TR/rdf11-schema/","inKb":true,"implementedBy":[],"testedBy":[]},"res:owl-2":{"id":"res:owl-2","label":"OWL 2 Web Ontology Language","url":"https://www.w3.org/OWL/","inKb":true,"implementedBy":["res:prov-o","res:stardog"],"testedBy":[]},"res:shacl":{"id":"res:shacl","label":"Shapes Constraint Language (SHACL)","url":"https://www.w3.org/TR/shacl/","inKb":true,"implementedBy":[],"testedBy":["res:interoperability-test-bed"]},"res:smart-data-models":{"id":"res:smart-data-models","label":"Smart Data Models","url":"https://github.com/smart-data-models","inKb":true,"implementedBy":[],"testedBy":[]},"res:json-schema-2020-12":{"id":"res:json-schema-2020-12","label":"JSON Schema","url":"https://json-schema.org/","inKb":true,"implementedBy":["res:smart-data-models"],"testedBy":[]},"ext:n3":{"id":"ext:n3","label":"Notation3 (N3)","url":"https://notation3.org/","inKb":false,"implementedBy":[],"testedBy":[]},"res:sparql":{"id":"res:sparql","label":"SPARQL 1.1","url":"https://www.w3.org/TR/sparql11-query/","inKb":true,"implementedBy":["res:comunica","res:fuseki","res:linkedpipes-etl","res:stardog","res:virtuoso"],"testedBy":[]},"res:rml-io":{"id":"res:rml-io","label":"RML.io","url":"https://rml.io/specs/rml/","inKb":true,"implementedBy":[],"testedBy":[]},"res:dcat":{"id":"res:dcat","label":"DCAT","url":"https://www.w3.org/TR/vocab-dcat-3/","inKb":true,"implementedBy":["res:dcat-ap"],"testedBy":[]},"res:dcat-ap":{"id":"res:dcat-ap","label":"DCAT-AP 3.0","url":"https://semiceu.github.io/DCAT-AP/releases/3.0.0/","inKb":true,"implementedBy":["res:data-europa-eu"],"testedBy":["res:interoperability-test-bed"]},"res:odrl":{"id":"res:odrl","label":"Open Digital Rights Language (ODRL)","url":"https://www.w3.org/TR/odrl-model/","inKb":true,"implementedBy":["res:fiware-data-space-connector"],"testedBy":[]},"res:prov-o":{"id":"res:prov-o","label":"PROV-O","url":"https://www.w3.org/TR/prov-o/","inKb":true,"implementedBy":[],"testedBy":[]}},"kb":{"res:3d-tiles":{"id":"res:3d-tiles","title":"3D Tiles","type":"Data Format","publisher":"Open Geospatial Consortium (OGC)","landing":"https://www.ogc.org/standards/3dtiles/","implements":[],"roles":[],"validates":[]},"res:apache-apisix":{"id":"res:apache-apisix","title":"Apache APISIX","type":"API Gateway","publisher":"Apache Software Foundation","landing":"https://apisix.apache.org/","implements":["res:openid-connect-core-1-0"],"roles":["data-exchange-component"],"validates":[]},"res:apache-echarts":{"id":"res:apache-echarts","title":"Apache ECharts","type":"Application Presentation Enablers","publisher":"Apache Software Foundation","landing":"https://echarts.apache.org/","implements":[],"roles":["visualisation"],"validates":[]},"res:apache-kafka":{"id":"res:apache-kafka","title":"Apache Kafka","type":"Event Manager","publisher":"Apache Software Foundation","landing":"https://kafka.apache.org/","implements":[],"roles":["etl"],"validates":[]},"res:apache-nifi":{"id":"res:apache-nifi","title":"Apache NiFi","type":"Data Extraction, Transformation and Loading","publisher":"Apache Software Foundation","landing":"https://nifi.apache.org/","implements":[],"roles":["etl"],"validates":[]},"res:apache-pulsar":{"id":"res:apache-pulsar","title":"Apache Pulsar","type":"Event Manager","publisher":"Apache Software Foundation","landing":"https://pulsar.apache.org/","implements":[],"roles":["etl"],"validates":[]},"res:arcore":{"id":"res:arcore","title":"ARCore","type":"Application Presentation Enablers","publisher":"Google LLC","landing":"https://developers.google.com/ar","implements":[],"roles":["visualisation"],"validates":[]},"res:arkit":{"id":"res:arkit","title":"ARKit","type":"Application Presentation Enablers","publisher":"Apple Inc.","landing":"https://developer.apple.com/augmented-reality/arkit/","implements":[],"roles":["visualisation"],"validates":[]},"res:authelia":{"id":"res:authelia","title":"Authelia","type":"Identity Provider","publisher":"Authelia project","landing":"https://www.authelia.com/","implements":["res:openid-connect-core-1-0"],"roles":["trust-services"],"validates":[]},"res:babylon-js":{"id":"res:babylon-js","title":"Babylon.js","type":"Application Presentation Enablers","publisher":"Babylon.js","landing":"https://www.babylonjs.com/","implements":["res:webxr","res:gltf"],"roles":["visualisation"],"validates":[]},"res:blender":{"id":"res:blender","title":"Blender","type":"Desktop App","publisher":"Blender Foundation","landing":"https://www.blender.org/","implements":["res:gltf"],"roles":["visualisation"],"validates":[]},"res:carla":{"id":"res:carla","title":"CARLA","type":"Data Analytics","publisher":"Computer Vision Center (UAB)","landing":"https://carla.org/","implements":[],"roles":["simulation"],"validates":[]},"res:cesium":{"id":"res:cesium","title":"Cesium","type":"Application Presentation Enablers","publisher":"Cesium GS Inc.","landing":"https://cesium.com/","implements":["res:3d-tiles","res:gltf"],"roles":["visualisation"],"validates":[]},"res:cesium-for-unreal":{"id":"res:cesium-for-unreal","title":"Cesium for Unreal","type":"Application Presentation Enablers","publisher":"Cesium GS Inc.","landing":"https://cesium.com/platform/cesium-for-unreal/","implements":["res:3d-tiles"],"roles":["visualisation"],"validates":[]},"res:community-solid-server":{"id":"res:community-solid-server","title":"Community Solid Server","type":"Data Persistence","publisher":"Solid project","landing":"https://www.npmjs.com/package/@solid/community-server","implements":[],"roles":["data-storage"],"validates":[]},"res:comunica":{"id":"res:comunica","title":"Comunica","type":"Knowledge Discovery","publisher":"IDLab (Ghent University – imec)","landing":"https://comunica.dev/","implements":["res:sparql","res:ldf"],"roles":["data-model-mediator"],"validates":[]},"res:copernicus":{"id":"res:copernicus","title":"Copernicus","type":"Open Data","publisher":"European Commission","landing":"https://www.copernicus.eu/","implements":[],"roles":["raw-data-sources"],"validates":[]},"res:d3-js":{"id":"res:d3-js","title":"D3.js","type":"Application Presentation Enablers","publisher":"Observable","landing":"https://d3js.org/","implements":[],"roles":["visualisation"],"validates":[]},"res:data-europa-eu":{"id":"res:data-europa-eu","title":"data.europa.eu","type":"Dataset Catalogue","publisher":"Publications Office of the European Union","landing":"https://data.europa.eu/","implements":["res:dcat-ap"],"roles":[],"validates":[]},"res:dcat":{"id":"res:dcat","title":"DCAT","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/TR/vocab-dcat-3/","implements":[],"roles":[],"validates":[]},"res:dcat-ap":{"id":"res:dcat-ap","title":"DCAT-AP 3.0","type":"Interoperability Specification","publisher":"Interoperable Europe (SEMIC)","landing":"https://interoperable-europe.ec.europa.eu/collection/semic-support-centre/solution/dcat-application-profile-data-portals-europe/release/300","implements":["res:dcat"],"roles":[],"validates":[]},"res:dcp":{"id":"res:dcp","title":"DCP","type":"Interoperability Specification","publisher":"Eclipse Foundation","landing":"https://eclipse-dataspace-dcp.github.io/decentralized-claims-protocol/v1.0.1/","implements":[],"roles":[],"validates":[]},"res:debezium":{"id":"res:debezium","title":"Debezium","type":"Data Extraction, Transformation and Loading","publisher":"Debezium","landing":"https://debezium.io/","implements":[],"roles":["etl"],"validates":[]},"res:decidim":{"id":"res:decidim","title":"Decidim","type":"Shared Platform","publisher":"Associació de Software Lliure Decidim","landing":"https://decidim.org/","implements":[],"roles":["decision-support-channels"],"validates":[]},"res:deck-gl":{"id":"res:deck-gl","title":"deck.gl","type":"Application Presentation Enablers","publisher":"vis.gl","landing":"https://deck.gl/","implements":[],"roles":["visualisation"],"validates":[]},"res:dids":{"id":"res:dids","title":"Decentralized Identifiers (DIDs) 1.0","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/TR/did-1.0/","implements":[],"roles":[],"validates":[]},"res:dome-marketplace":{"id":"res:dome-marketplace","title":"DOME Marketplace","type":"Software Components Catalogue","publisher":"DOME project","landing":"https://dome-marketplace.eu/","implements":["res:tm-forum-open-apis"],"roles":["catalogue"],"validates":[]},"res:dsp":{"id":"res:dsp","title":"Eclipse Dataspace Protocol","type":"Interoperability Specification","publisher":"Eclipse Foundation","landing":"https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1/","implements":[],"roles":[],"validates":[]},"res:duckdb":{"id":"res:duckdb","title":"DuckDB","type":"Relational Database Manager","publisher":"DuckDB Foundation","landing":"https://duckdb.org/","implements":[],"roles":["data-storage"],"validates":[]},"res:ebsi-trusted-issuers-registry":{"id":"res:ebsi-trusted-issuers-registry","title":"EBSI Trusted Issuers Registry","type":"Trust Service Provisioning","publisher":"European Commission","landing":"https://hub.ebsi.eu/","implements":["res:vc-data-model","res:dids"],"roles":["trust-anchors-and-trust-service-providers-publication"],"validates":[]},"res:edc":{"id":"res:edc","title":"EDC","type":"Data Space Connector","publisher":"Eclipse Foundation","landing":"https://eclipse-edc.github.io/documentation/","implements":[],"roles":["data-space-connector"],"validates":[]},"res:edc-community-edition-by-sovity":{"id":"res:edc-community-edition-by-sovity","title":"EDC Community Edition by sovity","type":"Data Space Connector","publisher":"sovity","landing":"https://sovity.de/en/connect-to-data-space-en/","implements":["res:dsp"],"roles":["data-space-connector"],"validates":[]},"res:edc-connector":{"id":"res:edc-connector","title":"Eclipse Dataspace Components (EDC) Connector","type":"Data Space Connector","publisher":"Eclipse Foundation","landing":"https://eclipse-edc.github.io/","implements":["res:dsp"],"roles":["data-space-connector","catalogue"],"validates":[]},"res:eu-ldt-building-database":{"id":"res:eu-ldt-building-database","title":"EU LDT Building Database","type":"Dataset","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-building-database","implements":[],"roles":["raw-data-sources"],"validates":[]},"res:eu-ldt-city-innovation-planner":{"id":"res:eu-ldt-city-innovation-planner","title":"EU LDT City Innovation Planner","type":"Shared Platform","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-city-innovation-planner","implements":[],"roles":["decision-support-channels"],"validates":[]},"res:eu-ldt-data-platform":{"id":"res:eu-ldt-data-platform","title":"EU LDT Data Platform","type":"Shared Platform","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-space-ready","implements":[],"roles":["decision-support-channels"],"validates":[]},"res:eu-ldt-data-space-ready":{"id":"res:eu-ldt-data-space-ready","title":"EU LDT Data Space Ready","type":"Data Space Connector","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-space-ready","implements":[],"roles":["data-space-connector"],"validates":[]},"res:eu-ldt-identity-management":{"id":"res:eu-ldt-identity-management","title":"EU LDT Identity Management","type":"Identity Management","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-identity-management","implements":[],"roles":["trust-services"],"validates":[]},"res:eu-ldt-integrated-environment":{"id":"res:eu-ldt-integrated-environment","title":"EU LDT Integrated Environment","type":"Shared Platform","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-integrated-environment-0","implements":[],"roles":["decision-support-channels"],"validates":[]},"res:eu-ldt-marketplace":{"id":"res:eu-ldt-marketplace","title":"EU LDT Marketplace","type":"Software Components Catalogue","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-marketplace","implements":[],"roles":["catalogue"],"validates":[]},"res:eu-ldt-participate":{"id":"res:eu-ldt-participate","title":"EU LDT Participate","type":"Shared Platform","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-participate","implements":[],"roles":["decision-support-channels"],"validates":[]},"res:eu-ldt-play-and-visualise":{"id":"res:eu-ldt-play-and-visualise","title":"EU LDT Play & Visualise","type":"Application Presentation Enablers","publisher":"EU LDT Toolbox","landing":"https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-play-visualise-1","implements":[],"roles":["visualisation"],"validates":[]},"res:eudi-wallet":{"id":"res:eudi-wallet","title":"European Digital Identity Wallet","type":"Identity Management","publisher":"European Commission","landing":"https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/","implements":["res:eidas-2","res:oid4vci","res:oid4vp"],"roles":["trust-services"],"validates":[]},"res:fiware-data-space-connector":{"id":"res:fiware-data-space-connector","title":"FIWARE Data Space Connector","type":"Data Space Connector","publisher":"FIWARE Foundation","landing":"https://github.com/FIWARE/data-space-connector","implements":["res:ngsi-ld","res:oid4vp","res:vc-data-model","res:odrl","res:tm-forum-open-apis"],"roles":["data-space-connector","catalogue"],"validates":[]},"res:fiware-draco":{"id":"res:fiware-draco","title":"FIWARE Draco","type":"Data Extraction, Transformation and Loading","publisher":"FIWARE Foundation","landing":"https://fiware-draco.readthedocs.io/en/latest/","implements":["res:ngsi-ld"],"roles":["etl"],"validates":[]},"res:fiware-idas":{"id":"res:fiware-idas","title":"FIWARE IDAS","type":"Data Exchange","publisher":"FIWARE Foundation","landing":"https://fiwaretourguide.readthedocs.io/en/latest/iot-agents/introduction/","implements":["res:ngsi-ld","res:mqtt"],"roles":["data-exchange-component"],"validates":[]},"res:fuseki":{"id":"res:fuseki","title":"Fuseki","type":"Knowledge Triplestore","publisher":"Apache Software Foundation","landing":"https://jena.apache.org/documentation/fuseki2/","implements":["res:sparql","res:rdf"],"roles":["data-storage"],"validates":[]},"res:gaia-x":{"id":"res:gaia-x","title":"Gaia-X","type":"Interoperability Framework","publisher":"Gaia-X Association for Data and Cloud AISBL","landing":"https://gaia-x.eu/","implements":["res:vc-data-model","res:dids"],"roles":[],"validates":[]},"res:godot-engine":{"id":"res:godot-engine","title":"Godot Engine","type":"Application Presentation Enablers","publisher":"Godot Foundation","landing":"https://godotengine.org/","implements":["res:openxr","res:gltf"],"roles":["visualisation"],"validates":[]},"res:grafana":{"id":"res:grafana","title":"Grafana","type":"Business Intelligence","publisher":"Grafana Labs","landing":"https://grafana.com/","implements":[],"roles":["visualisation"],"validates":[]},"res:http-https":{"id":"res:http-https","title":"HTTP / HTTPS","type":"Interoperability Specification","publisher":"IETF","landing":"https://httpwg.org/specs/","implements":[],"roles":[],"validates":[]},"res:interoperability-test-bed":{"id":"res:interoperability-test-bed","title":"Interoperability Test Bed","type":"Conformance Testing","publisher":"European Commission","landing":"https://www.itb.ec.europa.eu/docs/itb-ou/latest/","implements":[],"roles":[],"validates":["res:dcat-ap","res:shacl"]},"res:jolttransform":{"id":"res:jolttransform","title":"JoltTransform Demo","type":"Data Extraction, Transformation and Loading","publisher":"Jolt community","landing":"https://jolt-demo.appspot.com/","implements":[],"roles":["etl"],"validates":[]},"res:json-schema-2020-12":{"id":"res:json-schema-2020-12","title":"JSON Schema","type":"Interoperability Specification","publisher":"JSON Schema Org","landing":"https://json-schema.org/","implements":[],"roles":[],"validates":[]},"res:kafka-connect":{"id":"res:kafka-connect","title":"Kafka Connect","type":"Data Extraction, Transformation and Loading","publisher":"Apache Software Foundation","landing":"https://kafka.apache.org/documentation/#connect","implements":[],"roles":["etl"],"validates":[]},"res:kepler-gl":{"id":"res:kepler-gl","title":"kepler.gl","type":"Application Presentation Enablers","publisher":"OpenJS Foundation","landing":"https://kepler.gl/","implements":[],"roles":["visualisation"],"validates":[]},"res:keycloak":{"id":"res:keycloak","title":"Keycloak","type":"Identity Provider","publisher":"Cloud Native Computing Foundation (CNCF)","landing":"https://www.keycloak.org/","implements":["res:oauth-2-0","res:openid-connect-core-1-0"],"roles":["trust-services"],"validates":[]},"res:keyrock":{"id":"res:keyrock","title":"Keyrock","type":"Identity Provider","publisher":"FIWARE Foundation","landing":"https://keyrock-fiware.github.io","implements":["res:oauth-2-0","res:openid-connect-core-1-0"],"roles":["trust-services"],"validates":[]},"res:kserve":{"id":"res:kserve","title":"KServe","type":"Machine Learning","publisher":"KServe","landing":"https://kserve.github.io/website/","implements":["res:oip"],"roles":["ai-model-provider","ai-model-runner"],"validates":[]},"res:leaflet":{"id":"res:leaflet","title":"Leaflet","type":"Application Presentation Enablers","publisher":"Leaflet community","landing":"https://leafletjs.com/","implements":["res:geojson"],"roles":["visualisation"],"validates":[]},"res:linkedpipes-etl":{"id":"res:linkedpipes-etl","title":"LinkedPipes ETL","type":"Data Extraction, Transformation and Loading","publisher":"LinkedPipes team (Charles University)","landing":"https://etl.linkedpipes.com/","implements":["res:sparql"],"roles":["etl"],"validates":[]},"res:lov":{"id":"res:lov","title":"Linked Open Vocabularies (LOV)","type":"Ontologies Catalogue","publisher":"Ontology Engineering Group (UPM)","landing":"https://lov.linkeddata.es/","implements":[],"roles":["data-model-publication"],"validates":[]},"res:mapbox":{"id":"res:mapbox","title":"Mapbox","type":"Application Presentation Enablers","publisher":null,"landing":null,"implements":[],"roles":["visualisation"],"validates":[]},"res:maplibre":{"id":"res:maplibre","title":"MapLibre","type":"Application Presentation Enablers","publisher":"MapLibre","landing":"https://maplibre.org/","implements":["res:geojson"],"roles":["visualisation"],"validates":[]},"res:mesa":{"id":"res:mesa","title":"Mesa","type":"Data Analytics","publisher":"Mesa team","landing":"https://mesa.readthedocs.io/latest/","implements":[],"roles":["simulation"],"validates":[]},"res:mlflow":{"id":"res:mlflow","title":"MLflow","type":"Machine Learning","publisher":"The Linux Foundation","landing":"https://mlflow.org/","implements":[],"roles":["ai-model-manager","ai-model-catalogue"],"validates":[]},"res:mongodb":{"id":"res:mongodb","title":"MongoDB","type":"NoSQL Database Manager","publisher":"MongoDB Inc.","landing":"https://www.mongodb.com/","implements":[],"roles":["data-storage"],"validates":[]},"res:netlogo":{"id":"res:netlogo","title":"NetLogo","type":"Data Analytics","publisher":"Northwestern University","landing":"https://ccl.northwestern.edu/netlogo/","implements":[],"roles":["simulation"],"validates":[]},"res:ngsi-ld":{"id":"res:ngsi-ld","title":"NGSI-LD API (ETSI GS CIM 009)","type":"Interoperability Specification","publisher":"ETSI","landing":"https://cim.etsi.org/NGSI-LD/official/front-page.html","implements":[],"roles":[],"validates":[]},"res:ngsi-ld-information-model":{"id":"res:ngsi-ld-information-model","title":"NGSI-LD Information Model (ETSI GS CIM 006)","type":"Data Model","publisher":"ETSI","landing":"https://cim.etsi.org/NGSI-LD/official/front-page.html","implements":[],"roles":[],"validates":[]},"res:ngsi-ld-test-suite":{"id":"res:ngsi-ld-test-suite","title":"NGSI-LD Test Suite","type":"Conformance Test Scenario","publisher":"ETSI","landing":"https://forge.etsi.org/rep/cim/ngsi-ld-test-suite","implements":[],"roles":[],"validates":["res:ngsi-ld"]},"res:ngsi-ld-to-postgresql":{"id":"res:ngsi-ld-to-postgresql","title":"NGSI-LD to PostgreSQL","type":"Data Extraction, Transformation and Loading","publisher":null,"landing":null,"implements":["res:ngsi-ld"],"roles":["etl"],"validates":[]},"res:node-red":{"id":"res:node-red","title":"Node-RED","type":"Data Extraction, Transformation and Loading","publisher":"OpenJS Foundation","landing":"https://nodered.org/","implements":["res:mqtt"],"roles":["etl","application-composition"],"validates":[]},"res:oauth-2-0":{"id":"res:oauth-2-0","title":"OAuth 2.0","type":"Interoperability Specification","publisher":"IETF","landing":"https://oauth.net/2/","implements":[],"roles":[],"validates":[]},"res:odrl":{"id":"res:odrl","title":"Open Digital Rights Language (ODRL)","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/TR/odrl-model/","implements":[],"roles":[],"validates":[]},"res:oid4vci":{"id":"res:oid4vci","title":"OpenID for Verifiable Credential Issuance (OID4VCI)","type":"Interoperability Specification","publisher":"OpenID Foundation","landing":"https://openid.net/sg/openid4vc/","implements":[],"roles":[],"validates":[]},"res:oid4vp":{"id":"res:oid4vp","title":"OpenID for Verifiable Presentations (OID4VP)","type":"Interoperability Specification","publisher":"OpenID Foundation","landing":"https://openid.net/sg/openid4vc/","implements":[],"roles":[],"validates":[]},"res:oip":{"id":"res:oip","title":"Open Inference Protocol (OIP)","type":"Interoperability Specification","publisher":"KServe","landing":"https://kserve.github.io/website/docs/concepts/architecture/data-plane/v2-protocol","implements":[],"roles":[],"validates":[]},"res:open-policy-agent":{"id":"res:open-policy-agent","title":"Open Policy Agent (OPA)","type":"Authorisation","publisher":"Cloud Native Computing Foundation (CNCF)","landing":"https://www.openpolicyagent.org/","implements":[],"roles":["data-exchange-component"],"validates":[]},"res:openid-connect-core-1-0":{"id":"res:openid-connect-core-1-0","title":"OpenID Connect","type":"Interoperability Specification","publisher":"OpenID Foundation","landing":"https://openid.net/developers/how-connect-works/","implements":[],"roles":[],"validates":[]},"res:openmole":{"id":"res:openmole","title":"OpenMOLE","type":"Data Analytics","publisher":"CNRS Institut des Systèmes Complexes","landing":"https://openmole.org/","implements":[],"roles":["simulation"],"validates":[]},"res:orion-ld":{"id":"res:orion-ld","title":"Orion-LD","type":"Data Exchange","publisher":"FIWARE Foundation","landing":"https://github.com/FIWARE/context.Orion-LD","implements":["res:ngsi-ld"],"roles":["data-exchange-component"],"validates":[]},"res:osrm":{"id":"res:osrm","title":"OSRM","type":"Data Analytics","publisher":"OSRM project","landing":"https://project-osrm.org/","implements":[],"roles":["simulation"],"validates":[]},"res:ottr":{"id":"res:ottr","title":"Reasonable Ontology Templates (OTTR)","type":"Data Mapping","publisher":"University of Oslo","landing":"https://ottr.xyz/","implements":[],"roles":["data-model-mediator"],"validates":[]},"res:owl-2":{"id":"res:owl-2","title":"OWL 2 Web Ontology Language","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/OWL/","implements":[],"roles":[],"validates":[]},"res:plotly-js":{"id":"res:plotly-js","title":"Plotly","type":"Application Presentation Enablers","publisher":"Plotly Inc.","landing":"https://plotly.com/javascript/","implements":[],"roles":["visualisation"],"validates":[]},"res:pocket-id":{"id":"res:pocket-id","title":"Pocket ID","type":"Identity Provider","publisher":"Pocket ID project","landing":"https://pocket-id.org/","implements":["res:openid-connect-core-1-0"],"roles":["trust-services"],"validates":[]},"res:postgresql":{"id":"res:postgresql","title":"PostgreSQL","type":"Relational Database Manager","publisher":"PostgreSQL Global Development Group","landing":"https://www.postgresql.org/","implements":[],"roles":["data-storage"],"validates":[]},"res:power-bi":{"id":"res:power-bi","title":"Power BI","type":"Business Intelligence","publisher":null,"landing":null,"implements":[],"roles":["visualisation"],"validates":[]},"res:prov-o":{"id":"res:prov-o","title":"PROV-O","type":"Ontology","publisher":"W3C","landing":"https://www.w3.org/TR/prov-o/","implements":["res:owl-2"],"roles":[],"validates":[]},"res:pytorch":{"id":"res:pytorch","title":"PyTorch","type":"Machine Learning","publisher":"PyTorch Foundation","landing":"https://pytorch.org/","implements":[],"roles":["ai-model-manager"],"validates":[]},"res:pytorch-geometric":{"id":"res:pytorch-geometric","title":"PyTorch Geometric","type":"Machine Learning","publisher":"PyG team","landing":"https://pyg.org/","implements":[],"roles":["ai-model-manager"],"validates":[]},"res:r5py":{"id":"res:r5py","title":"r5py","type":"Data Analytics","publisher":"r5py developers","landing":"https://r5py.readthedocs.io/stable/","implements":[],"roles":["simulation"],"validates":[]},"res:rdf":{"id":"res:rdf","title":"Resource Description Framework (RDF)","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/RDF/","implements":[],"roles":[],"validates":[]},"res:rdf-schema":{"id":"res:rdf-schema","title":"RDF Schema (RDFS)","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/TR/rdf-schema/","implements":[],"roles":[],"validates":[]},"res:redpanda":{"id":"res:redpanda","title":"Redpanda","type":"Event Manager","publisher":"Redpanda Data","landing":"https://www.redpanda.com/","implements":["res:apache-kafka"],"roles":["etl"],"validates":[]},"res:rml-io":{"id":"res:rml-io","title":"RML.io","type":"Data Mapping","publisher":"IDLab (Ghent University – imec)","landing":"https://rml.io/","implements":[],"roles":["data-model-mediator"],"validates":[]},"res:scikit-learn":{"id":"res:scikit-learn","title":"scikit-learn","type":"Machine Learning","publisher":"scikit-learn community","landing":"https://scikit-learn.org/","implements":[],"roles":["ai-model-manager"],"validates":[]},"res:scorpio":{"id":"res:scorpio","title":"Scorpio","type":"Data Exchange","publisher":"NEC Laboratories Europe","landing":"https://scorpio.readthedocs.io/en/latest/","implements":["res:ngsi-ld"],"roles":["data-exchange-component"],"validates":[]},"res:shacl":{"id":"res:shacl","title":"Shapes Constraint Language (SHACL)","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/TR/shacl/","implements":[],"roles":[],"validates":[]},"res:simpl-open":{"id":"res:simpl-open","title":"SIMPL-Open","type":"Data Space Connector","publisher":"European Commission","landing":"https://code.europa.eu/simpl/simpl-open","implements":[],"roles":["data-space-connector"],"validates":[]},"res:smart-data-models":{"id":"res:smart-data-models","title":"Smart Data Models","type":"Data Model","publisher":"FIWARE Foundation, India Urban Data Exchange (IUDX), TM Forum, Open & Agile Smart Cities (OASC)","landing":"https://smartdatamodels.org/","implements":["res:ngsi-ld-information-model","res:json-ld","res:json-schema-2020-12"],"roles":["data-model-publication"],"validates":[]},"res:sparql":{"id":"res:sparql","title":"SPARQL 1.1","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/TR/sparql11-overview/","implements":[],"roles":[],"validates":[]},"res:sqlite":{"id":"res:sqlite","title":"SQLite","type":"Relational Database Manager","publisher":"SQLite project","landing":"https://sqlite.org/","implements":[],"roles":["data-storage"],"validates":[]},"res:stardog":{"id":"res:stardog","title":"Stardog","type":"Knowledge Triplestore","publisher":null,"landing":"https://www.stardog.com/","implements":["res:sparql","res:owl-2"],"roles":["data-storage"],"validates":[]},"res:stellio":{"id":"res:stellio","title":"Stellio","type":"Data Exchange","publisher":"EGM","landing":"https://stellio.readthedocs.io/en/latest/","implements":["res:ngsi-ld"],"roles":["data-exchange-component"],"validates":[]},"res:superset":{"id":"res:superset","title":"Apache Superset","type":"Business Intelligence","publisher":"Apache Software Foundation","landing":"https://superset.apache.org/","implements":[],"roles":["visualisation"],"validates":[]},"res:tensorflow":{"id":"res:tensorflow","title":"TensorFlow","type":"Machine Learning","publisher":"Google LLC","landing":"https://www.tensorflow.org/","implements":[],"roles":["ai-model-manager"],"validates":[]},"res:three-js":{"id":"res:three-js","title":"three.js","type":"Application Presentation Enablers","publisher":null,"landing":"https://threejs.org/docs/","implements":["res:webxr","res:gltf"],"roles":["visualisation"],"validates":[]},"res:timescaledb":{"id":"res:timescaledb","title":"TimescaleDB","type":"Relational Database Manager","publisher":null,"landing":"https://github.com/timescale/timescaledb","implements":[],"roles":["data-storage"],"validates":[]},"res:tractus-x":{"id":"res:tractus-x","title":"Tractus-X","type":"Shared Platform","publisher":null,"landing":null,"implements":[],"roles":["decision-support-channels"],"validates":[]},"res:true-connector":{"id":"res:true-connector","title":"TRUE Connector","type":"Data Space Connector","publisher":"Engineering Ingegneria Informatica","landing":"https://github.com/Engineering-Research-and-Development/true-connector","implements":["res:idsa-ram"],"roles":["data-space-connector"],"validates":[]},"res:unity":{"id":"res:unity","title":"Unity","type":"Application Presentation Enablers","publisher":"Unity Technologies","landing":"https://unity.com/","implements":["res:openxr"],"roles":["visualisation"],"validates":[]},"res:unreal-engine":{"id":"res:unreal-engine","title":"Unreal Engine","type":"Application Presentation Enablers","publisher":"Epic Games","landing":"https://www.unrealengine.com/","implements":["res:openxr"],"roles":["visualisation"],"validates":[]},"res:vc-data-model":{"id":"res:vc-data-model","title":"Verifiable Credentials Data Model 2.0","type":"Interoperability Specification","publisher":"W3C","landing":"https://www.w3.org/TR/vc-data-model-2.0/","implements":[],"roles":[],"validates":[]},"res:virtuoso":{"id":"res:virtuoso","title":"Virtuoso","type":"Knowledge Triplestore","publisher":null,"landing":"https://virtuoso.openlinksw.com/","implements":["res:sparql"],"roles":["data-storage"],"validates":[]},"res:weights-and-biases":{"id":"res:weights-and-biases","title":"Weights & Biases","type":"Machine Learning","publisher":"CoreWeave Inc.","landing":"https://wandb.ai/","implements":[],"roles":["ai-model-manager"],"validates":[]},"res:wirecloud":{"id":"res:wirecloud","title":"WireCloud","type":"Business Intelligence","publisher":"FIWARE Foundation","landing":"https://wirecloud.readthedocs.io/en/stable/","implements":[],"roles":["visualisation","application-composition"],"validates":[]},"res:xgboost":{"id":"res:xgboost","title":"XGBoost","type":"Machine Learning","publisher":"XGBoost contributors (DMLC)","landing":"https://xgboost.ai/","implements":[],"roles":["ai-model-manager"],"validates":[]}},"pilot":{"id":"demo-pilot","name":"Demo Pilot","round":"Round 1","workStrand":"WS1","status":"EXPLORE","locations":"Gotham and Narnia, Luxembourg","focus":["mobility","safety"],"system":"ngsi-ld","stackYaml":"# stack.yaml: kept in the pilot's repository, next to pilot.json.\n# Keys under \"components\" are blueprint component ids.\n# Example data for the Hub's Demo Pilot, not a real pilot's stack.\npilot: demo-pilot\nblueprint: https://w3id.org/ldt4ssc/blueprint/1.0\nsystem: ngsi-ld\ncomponents:\n  raw-data-sources:\n    - name: Municipal traffic counters\n      note: CSV export every 15 minutes\n    - resource: res:copernicus\n  etl:\n    - resource: res:apache-nifi\n      version: \"2.0.0\"\n      conforms_to: [res:ngsi-ld-information-model, res:smart-data-models]\n  data-storage:\n    - resource: res:postgresql\n      version: \"16\"\n  data-model-publication:\n    - resource: res:smart-data-models\n      conforms_to: [res:http-https, res:json-schema-2020-12]\n  catalogue:\n    - resource: res:edc-connector\n      version: \"0.14.0\"\n      conforms_to: [res:dsp, res:dcat-ap]\n  data-exchange-component:\n    - resource: res:orion-ld\n      conforms_to: [res:ngsi-ld, res:ngsi-ld-information-model]\n  data-space-connector:\n    - resource: res:edc-connector\n      version: \"0.14.0\"\n      conforms_to: [res:dsp]\n  trust-services:\n    - resource: res:keycloak\n      version: \"26\"\n      conforms_to: [res:openid-connect-core-1-0, res:oauth-2-0]\n  visualisation:\n    - resource: res:grafana\n    - resource: res:cesium\n      conforms_to: [res:3d-tiles]\n  simulation:\n    - resource: res:r5py\n  decision-support-channels:\n    - resource: res:decidim\n","components":{"raw-data-sources":{"status":"none","entries":[{"name":"Municipal traffic counters","note":"CSV export every 15 minutes"},{"resource":"res:copernicus"}],"groups":[],"extra":[]},"data-spaces":{"status":"missing","entries":[],"groups":[],"extra":[]},"data-space-connector":{"status":"meets","entries":[{"resource":"res:edc-connector","version":"0.14.0","conforms_to":["res:dsp"]}],"groups":[{"group":"Dataspace Protocol","source":"Data exchange interactions","specs":["res:dsp"],"met":true}],"extra":[]},"etl":{"status":"meets","entries":[{"resource":"res:apache-nifi","version":"2.0.0","conforms_to":["res:ngsi-ld-information-model","res:smart-data-models"]}],"groups":[{"group":"Data","source":"Artefact: Rich Data Model","specs":["res:ngsi-ld-information-model"],"met":true},{"group":"Vocabularies and data models","source":"Artefact: Rich Data Model","specs":["res:smart-data-models","res:json-schema-2020-12"],"met":true}],"extra":[]},"data-storage":{"status":"none","entries":[{"resource":"res:postgresql","version":"16"}],"groups":[],"extra":[]},"data-model-publication":{"status":"meets","entries":[{"resource":"res:smart-data-models","conforms_to":["res:http-https","res:json-schema-2020-12"]}],"groups":[{"group":"HTTP API","source":"Publication and management interactions","specs":["res:http-https"],"met":true},{"group":"Vocabularies and data models","source":"Artefact: Common Data Model","specs":["res:smart-data-models","res:json-schema-2020-12"],"met":true}],"extra":[]},"catalogue":{"status":"meets","entries":[{"resource":"res:edc-connector","version":"0.14.0","conforms_to":["res:dsp","res:dcat-ap"]}],"groups":[{"group":"Catalog Protocol","source":"Discovery interactions (arrows 10b, 11a–11c)","specs":["res:dsp"],"met":true},{"group":"Descriptions","source":"Artefact: Data, Service, and Offerings Descriptions","specs":["res:dcat","res:dcat-ap"],"met":true}],"extra":[]},"data-model-mediator":{"status":"missing","entries":[],"groups":[{"group":"Vocabularies and data models","source":"Artefact: Common Data Model","specs":["res:smart-data-models","res:json-schema-2020-12"],"met":false},{"group":"Mappings","source":"Artefact: Data Model Mappings","specs":["ext:n3","res:sparql","res:rml-io"],"met":false}],"extra":[]},"data-exchange-component":{"status":"partial","entries":[{"resource":"res:orion-ld","conforms_to":["res:ngsi-ld","res:ngsi-ld-information-model"]}],"groups":[{"group":"Contract negotiation","source":"Negotiation interactions (arrow 7)","specs":["res:dsp"],"met":false},{"group":"Policies","source":"Artefact: Access and Usage Policies","specs":["res:odrl"],"met":false},{"group":"Data","source":"Data shared through the APIs","specs":["res:ngsi-ld-information-model"],"met":true}],"extra":["res:ngsi-ld"]},"observability-service":{"status":"missing","entries":[],"groups":[{"group":"HTTP API","source":"Publication and management interactions","specs":["res:http-https"],"met":false},{"group":"Provenance","source":"Artefact: Provenance and Traceability Data","specs":["res:prov-o"],"met":false}],"extra":[]},"discovery-service":{"status":"missing","entries":[],"groups":[],"extra":[]},"rulebook-publication":{"status":"missing","entries":[],"groups":[{"group":"HTTP API","source":"Publication and management interactions","specs":["res:http-https"],"met":false}],"extra":[]},"trust-services":{"status":"diverges","entries":[{"resource":"res:keycloak","version":"26","conforms_to":["res:openid-connect-core-1-0","res:oauth-2-0"]}],"groups":[{"group":"Credentials","source":"Trust and identity interactions","specs":["res:vc-data-model"],"met":false},{"group":"Identifiers","source":"Trust and identity interactions","specs":["res:dids"],"met":false},{"group":"Credential exchange","source":"Trust and identity interactions","specs":["res:oid4vci","res:oid4vp","res:dcp"],"met":false}],"extra":["res:oauth-2-0","res:openid-connect-core-1-0"]},"trust-anchors-and-trust-service-providers-publication":{"status":"missing","entries":[],"groups":[],"extra":[]},"visualisation":{"status":"none","entries":[{"resource":"res:grafana"},{"resource":"res:cesium","conforms_to":["res:3d-tiles"]}],"groups":[],"extra":["res:3d-tiles"]},"simulation":{"status":"none","entries":[{"resource":"res:r5py"}],"groups":[],"extra":[]},"ai-model-catalogue":{"status":"missing","entries":[],"groups":[],"extra":[]},"ai-model-manager":{"status":"missing","entries":[],"groups":[],"extra":[]},"ai-model-provider":{"status":"missing","entries":[],"groups":[],"extra":[]},"ai-model-runner":{"status":"missing","entries":[],"groups":[],"extra":[]},"decision-support-channels":{"status":"none","entries":[{"resource":"res:decidim"}],"groups":[],"extra":[]},"notifications":{"status":"missing","entries":[],"groups":[{"group":"Delivery","source":"Notification interactions","specs":["ext:ldn"],"met":false},{"group":"Alert format","source":"Notification interactions","specs":["ext:cap"],"met":false}],"extra":[]},"application-composition":{"status":"missing","entries":[],"groups":[],"extra":[]}},"coverage":{"data-models":{"state":"good","linked":["etl","data-model-publication","data-model-mediator"],"deployed":["etl","data-model-publication"]},"data-exchange":{"state":"partial","linked":["data-exchange-component"],"deployed":["data-exchange-component"]},"provenance-traceability-and-observability":{"state":"gap","linked":["observability-service"],"deployed":[]},"data-acquisition":{"state":"good","linked":["raw-data-sources","data-spaces","data-space-connector","etl"],"deployed":["raw-data-sources","data-space-connector","etl"]},"identity-and-attestation-management":{"state":"partial","linked":["trust-services"],"deployed":["trust-services"]},"trust-framework":{"state":"partial","linked":["rulebook-publication","trust-services","trust-anchors-and-trust-service-providers-publication"],"deployed":["trust-services"]},"access-and-usage-policies-enforcement":{"state":"partial","linked":["data-exchange-component"],"deployed":["data-exchange-component"]},"data-services-and-offering-descriptions":{"state":"good","linked":["catalogue","ai-model-catalogue"],"deployed":["catalogue"]},"publication-and-discovery":{"state":"good","linked":["data-model-publication","catalogue","discovery-service","rulebook-publication","trust-anchors-and-trust-service-providers-publication","ai-model-catalogue"],"deployed":["data-model-publication","catalogue"]},"visualisation":{"state":"good","linked":["visualisation"],"deployed":["visualisation"]},"analysis":{"state":"good","linked":["simulation","ai-model-manager","ai-model-provider","ai-model-runner"],"deployed":["simulation"]},"decision-making":{"state":"good","linked":["decision-support-channels","notifications","application-composition"],"deployed":["decision-support-channels"]}}}}</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('data').textContent);
+const BP = D.blueprint, KB = D.kb, SPECS = D.specs, P = D.pilot;
+const COMP = Object.fromEntries(BP.components.map(c => [c.id, c]));
+const BB = Object.fromEntries(BP.buildingBlocks.map(b => [b.id, b]));
+const HLC = Object.fromEntries(BP.highLevelComponents.map(h => [h.id, h]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const title = id => KB[id]?.title || SPECS[id]?.label || id;
+const specUrl = id => SPECS[id]?.url || KB[id]?.landing;
+const specLink = id => specUrl(id) ? `<a href="${esc(specUrl(id))}" target="_blank" rel="noopener">${esc(title(id))}</a>` : esc(title(id));
+const SYS = { rdf: 'RDF', 'ngsi-ld': 'NGSI-LD', any: 'any system' };
+
+const STATUS = {
+  meets:    { label: 'Uses the recommended specifications', many: 'use the recommended specifications' },
+  partial:  { label: 'Uses some recommended specifications', many: 'use some of them' },
+  diverges: { label: 'Uses other specifications', many: 'use other specifications' },
+  none:     { label: 'No recommendation in the blueprint yet', many: 'have no recommendation in the blueprint yet' },
+  missing:  { label: 'Not deployed', many: 'not deployed' },
+};
+const ICON = {
+  meets: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--ok)"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  partial: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--warn)" stroke-width="1.6"/><path d="M8 1.8a6.2 6.2 0 0 0 0 12.4z" fill="var(--warn)"/></svg>',
+  diverges: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--bad)"/><path d="M8 4.2v4.6" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1.1" fill="var(--surface)"/></svg>',
+  none: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--neutral)" stroke-width="1.6"/><path d="M5.2 8h5.6" stroke="var(--neutral)" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  missing: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="2.4 2"/></svg>',
+  yes: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--ok)"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="var(--surface)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  no: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--bad)" stroke-width="1.6"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" stroke="var(--bad)" stroke-width="1.6" stroke-linecap="round"/></svg>',
+};
+const COV = {
+  good: { icon: ICON.meets, label: 'Covered' },
+  partial: { icon: ICON.partial, label: 'Covered, not fully on recommended specifications' },
+  gap: { icon: ICON.missing, label: 'Not covered' },
+};
+
+const recsFor = (cid, system) => BP.recommendations.filter(r => r.comp === cid && (!system || system === 'all' || r.system === system || r.system === 'any'));
+const compsOfBb = bbId => BP.components.filter(c => c.bbs.includes(bbId) || (c.bbsViaArtefact || []).includes(bbId));
+const entryName = e => e.resource ? title(e.resource) + (e.version ? ' ' + e.version : '') : e.name;
+
+/* ------------------------------------------------------------------ pilot view */
+let selected = 'data-exchange-component';
+
+function renderSummary() {
+  const counts = {};
+  for (const c of Object.values(P.components)) counts[c.status] = (counts[c.status] || 0) + 1;
+  const deployed = BP.components.length - (counts.missing || 0);
+  document.getElementById('summary').innerHTML =
+    `<p class="big"><strong>${deployed}</strong> of ${BP.components.length} components deployed</p>
+     <ul class="legend">${['meets', 'partial', 'diverges', 'none', 'missing'].map(s =>
+       `<li>${ICON[s]}<span><b>${counts[s] || 0}</b> ${esc(STATUS[s].many)}</span></li>`).join('')}</ul>`;
+}
+
+const LAYOUT = [
+  ['flow', [['data-sources', 'c1'], ['data-acquisition', 'c1'], ['data-management', '']]],
+  ['services', [['analysis', ''], ['visualisations', 'c1'], ['decision-making', 'c1']]],
+  ['conn', [['connectivity', 'c3']]],
+];
+function renderBoard() {
+  document.getElementById('board').innerHTML = LAYOUT.map(([row, regions]) =>
+    `<div class="row ${row}">${regions.map(([h, cols]) => {
+      const comps = BP.components.filter(c => c.hlc === h);
+      const dep = comps.filter(c => P.components[c.id].status !== 'missing').length;
+      return `<div class="region" style="background:var(--r-${h})">
+        <div class="region-head"><h3>${esc(HLC[h].label)}</h3><span>${dep} of ${comps.length}</span></div>
+        <div class="tiles ${cols}">${comps.map(c => {
+          const pc = P.components[c.id];
+          const what = pc.entries.length ? pc.entries.map(entryName).join(', ') : 'Not deployed';
+          return `<button type="button" class="tile s-${pc.status}" data-comp="${c.id}" aria-pressed="${c.id === selected}"
+            aria-label="${esc(c.fullLabel)}: ${esc(STATUS[pc.status].label)}">
+            <span class="top"><span class="name">${esc(c.label)}</span>${ICON[pc.status]}</span>
+            <span class="what">${esc(what)}</span></button>`;
+        }).join('')}</div></div>`;
+    }).join('')}</div>`).join('');
+}
+
+function renderRail() {
+  const c = COMP[selected], pc = P.components[selected];
+  const h = HLC[c.hlc];
+  const deployedIds = new Set(pc.entries.map(e => e.resource).filter(Boolean));
+  const declared = new Set(pc.entries.flatMap(e => e.conforms_to || []));
+  const recSpecs = recsFor(selected, P.system).filter(r => r.kind === 'recommended').map(r => r.spec);
+  const buildOn = recsFor(selected, P.system).filter(r => r.kind === 'build-on');
+
+  const deployed = pc.entries.length ? `<ul class="list">${pc.entries.map(e => {
+      const r = e.resource && KB[e.resource];
+      return `<li class="res"><span class="t">${esc(r ? r.title : e.name)}${e.version ? ` <span class="s">version ${esc(e.version)}</span>` : ''}</span>
+        <span class="s">${r ? esc(r.type || '') + ' · <span class="mono">' + esc(e.resource) + '</span>' : esc(e.note || 'Not in the Knowledge Base')}</span>
+        ${(e.conforms_to || []).length ? `<span class="s">Declares: ${e.conforms_to.map(s => esc(title(s))).join(', ')}</span>` : ''}</li>`;
+    }).join('')}</ul>` : `<p class="empty">Nothing deployed for this component.</p>`;
+
+  const groups = pc.groups.length ? `<ul class="list">${pc.groups.map(g =>
+      `<li class="check">${pc.entries.length ? (g.met ? ICON.yes : ICON.no) : ICON.missing}
+        <div><div class="g">${esc(g.group)}</div>
+        <div class="speclinks">${g.specs.map(specLink).join(' or ')}</div>
+        <div class="src">${esc(g.source)}</div></div></li>`).join('')}</ul>`
+    : `<p class="empty">The blueprint recommends no specification for this component.</p>`;
+
+  const extra = pc.extra.length ? `<div><h4>Also declares</h4><p class="desc">${pc.extra.map(specLink).join(', ')}. The blueprint names no standard for this here, so it is shown for information.</p></div>` : '';
+  const noStd = BP.noStandard[selected] ? `<p class="note">${esc(BP.noStandard[selected])}</p>` : '';
+  const buildOnHtml = buildOn.length ? `<div><h4>Not standardised; efforts to build on</h4><p class="desc">${buildOn.map(r => specLink(r.spec)).join(', ')}</p></div>` : '';
+
+  const bbChips = [...c.bbs.map(b => [b, false]), ...(c.bbsViaArtefact || []).map(b => [b, true])].map(([b, via]) =>
+    `<button type="button" class="chip${via ? ' via' : ''}" data-bb="${b}" title="${via ? 'Through an artefact this component uses' : 'Listed for this component in the blueprint'}">${esc(BB[b].label)}<small>${BB[b].levels.map(l => l[0]).join('·')}</small></button>`).join('');
+
+  const options = Object.values(KB).filter(r => !deployedIds.has(r.id) && !SPECS[r.id] && r.type !== 'Interoperability Framework'
+      && (r.roles.includes(selected) || r.implements.some(s => recSpecs.includes(s))))
+    .map(r => ({ r, hits: r.implements.filter(s => recSpecs.includes(s)) }))
+    .sort((a, b) => b.hits.length - a.hits.length || a.r.title.localeCompare(b.r.title));
+  const optHtml = options.length ? `<ul class="list">${options.slice(0, 5).map(({ r, hits }) =>
+      `<li class="res"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.type || '')}${hits.length ? ' · implements ' + hits.map(h => esc(title(h))).join(', ') : ''}</span></li>`).join('')}</ul>
+      ${options.length > 5 ? `<p class="more">and ${options.length - 5} more in the Knowledge Base</p>` : ''}`
+    : `<p class="empty">No other Knowledge Base resource is tagged with this component yet.</p>`;
+
+  const testSpecs = new Set([...declared, ...recSpecs]);
+  const tests = Object.values(KB).filter(r => r.validates.some(s => testSpecs.has(s)));
+  const testHtml = tests.length ? `<ul class="list">${tests.map(r => `<li class="res"><span class="t">${esc(r.title)}</span><span class="s">tests ${r.validates.filter(s => testSpecs.has(s)).map(s => esc(title(s))).join(', ')}</span></li>`).join('')}</ul>`
+    : `<p class="empty">No test tool in the Knowledge Base for these specifications.</p>`;
+
+  document.getElementById('rail').innerHTML = `
+    <div style="display:grid;gap:6px">
+      <p class="eyebrow"><span class="swatch" style="background:var(--k-${h.id})"></span>${esc(h.label)} · component</p>
+      <h3>${esc(c.fullLabel)}</h3>
+      <p class="desc">${esc(c.description)}</p>
+      <div><span class="status-pill">${ICON[pc.status]}${esc(STATUS[pc.status].label)}</span></div>
+    </div>
+    <div><h4>Deployed</h4>${deployed}</div>
+    <div><h4>Blueprint recommends</h4>${groups}${noStd ? '<div style="margin-top:8px">' + noStd + '</div>' : ''}</div>
+    ${extra}${buildOnHtml}
+    <div><h4>Building blocks</h4><div class="chips">${bbChips || '<span class="empty">None listed in the blueprint.</span>'}</div></div>
+    <div><h4>Other options in the Knowledge Base</h4>${optHtml}</div>
+    <div><h4>Test with</h4>${testHtml}</div>`;
+}
+
+function renderLevels() {
+  document.getElementById('levels').innerHTML = ['Base', 'Core', 'Surface'].map(level => {
+    const bbs = BP.buildingBlocks.filter(b => b.levels.includes(level));
+    const covered = bbs.filter(b => P.coverage[b.id].state !== 'gap').length;
+    return `<div class="level"><h4>${level}<span>${covered} of ${bbs.length} covered</span></h4>
+      ${bbs.map(b => { const cv = P.coverage[b.id];
+        return `<button type="button" class="bbrow" data-bb="${b.id}" title="${esc(COV[cv.state].label)}">${COV[cv.state].icon}
+          <span>${esc(b.label)}</span><span class="n">${cv.deployed.length} of ${cv.linked.length}</span></button>`; }).join('')}</div>`;
+  }).join('');
+}
+
+function yamlHtml(src) {
+  return src.split('\n').map(l => {
+    const i = l.indexOf('#');
+    if (i === -1 || /["']/.test(l.slice(0, i))) return esc(l);
+    return esc(l.slice(0, i)) + `<span class="c">${esc(l.slice(i))}</span>`;
+  }).join('\n');
+}
+
+/* ------------------------------------------------------------------ explorer */
+const ex = { bb: 'publication-and-discovery', system: 'all', spec: null };
+
+function renderBbList() {
+  document.getElementById('bblist').innerHTML = BP.pillars.map(p =>
+    `<div><h3>${esc(p.label)}</h3>${BP.buildingBlocks.filter(b => b.pillar === p.id).map(b =>
+      `<button type="button" class="bbbtn" data-exbb="${b.id}" aria-pressed="${b.id === ex.bb}"><span>${esc(b.label)}</span><span class="lvl">${b.levels.map(l => l[0]).join('·')}</span></button>`).join('')}</div>`).join('');
+}
+
+function exData() {
+  const comps = compsOfBb(ex.bb);
+  const recs = comps.flatMap(c => recsFor(c.id, ex.system));
+  const specMap = new Map();
+  for (const r of recs) {
+    if (!specMap.has(r.spec)) specMap.set(r.spec, []);
+    specMap.get(r.spec).push(r);
+  }
+  return { comps, recs, specMap };
+}
+
+function renderChain() {
+  const b = BB[ex.bb], { comps, specMap } = exData();
+  if (ex.spec && !specMap.has(ex.spec)) ex.spec = null;
+  const pillar = BP.pillars.find(p => p.id === b.pillar);
+  document.getElementById('chainhead').innerHTML = `
+    <p class="eyebrow">${esc(pillar.label)} pillar · ${b.levels.join(', ')}</p>
+    <h2>${esc(b.label)}</h2>
+    <div class="filters">${b.dssc ? `<a href="${esc(b.dssc)}" target="_blank" rel="noopener">DSSC Blueprint entry</a><span aria-hidden="true">·</span>` : '<span>LDT-specific building block</span><span aria-hidden="true">·</span>'}
+      <span>System</span><span class="seg" role="group" aria-label="System">${['all', 'rdf', 'ngsi-ld'].map(s =>
+        `<button type="button" data-sys="${s}" aria-pressed="${ex.system === s}">${s === 'all' ? 'All' : SYS[s]}</button>`).join('')}</span></div>`;
+
+  const compCards = comps.map(c => {
+    const pc = P.components[c.id], via = !c.bbs.includes(ex.bb);
+    return `<div class="card"><span class="t"><span class="swatch" style="background:var(--k-${c.hlc})"></span>${esc(c.fullLabel)}</span>
+      <span class="s">${esc(HLC[c.hlc].label)}${via ? ' · through an artefact it uses' : ''}</span>
+      <span class="s">${esc(c.description)}</span>
+      <span class="used">${ICON[pc.status]}${pc.status === 'missing' ? '<span class="s">Not in the Demo Pilot</span>'
+        : `<span class="s">Demo Pilot: ${esc(pc.entries.map(entryName).join(', '))}</span>`}
+        <button type="button" class="linkbtn" data-goto="${c.id}">view</button></span></div>`;
+  }).join('') || '<p class="empty">No component in the blueprint provides this building block.</p>';
+
+  const specCards = [...specMap.entries()].map(([s, rs]) => {
+    const sp = SPECS[s], buildOn = rs.every(r => r.kind === 'build-on');
+    const systems = [...new Set(rs.map(r => r.system))];
+    const where = [...new Set(rs.map(r => `${COMP[r.comp].label}: ${r.note ? r.note + ', ' : ''}${r.source.replace(/^Artefact: /, 'artefact ')}`))];
+    const dim = ex.spec && ex.spec !== s;
+    return `<button type="button" class="card pick${dim ? ' dim' : ''}" data-spec="${s}" aria-pressed="${ex.spec === s}">
+      <span class="t">${esc(sp.label)}</span>
+      <span>${systems.filter(x => x !== 'any').map(x => `<span class="tag">${esc(SYS[x])}</span>`).join('')}${buildOn ? '<span class="tag warn">not standardised</span>' : ''}${sp.inKb ? '' : '<span class="tag warn">no Knowledge Base record</span>'}</span>
+      <span class="s">${where.map(esc).join('<br>')}</span></button>`;
+  }).join('');
+  const missingStd = comps.filter(c => BP.noStandard[c.id] && c.id !== 'raw-data-sources').map(c => `<p class="note">${esc(c.label)}: ${esc(BP.noStandard[c.id])}</p>`).join('');
+
+  const shownSpecs = ex.spec ? [ex.spec] : [...specMap.keys()];
+  const impl = [...new Set(shownSpecs.flatMap(s => SPECS[s].implementedBy))].filter(id => KB[id] && !SPECS[id]);
+  const compIds = new Set(comps.map(c => c.id));
+  const implCards = impl.map(id => {
+    const r = KB[id];
+    const plays = r.roles.filter(x => compIds.has(x)).map(x => COMP[x].label);
+    return `<div class="card"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.type || '')}</span>
+      <span class="s">Implements ${r.implements.filter(s => shownSpecs.includes(s)).map(s => esc(title(s))).join(', ')}${plays.length ? '<br>Can act as ' + plays.map(esc).join(', ') : ''}</span></div>`;
+  }).join('');
+  const roleOnly = ex.spec ? [] : Object.values(KB).filter(r => !impl.includes(r.id) && r.roles.some(x => compIds.has(x)));
+  const roleHtml = roleOnly.length ? `<div class="card"><span class="t">Also tagged with these components</span>
+      <span class="s">${roleOnly.slice(0, 10).map(r => esc(r.title)).join(', ')}${roleOnly.length > 10 ? ` and ${roleOnly.length - 10} more` : ''}. None declares a recommended specification yet.</span></div>` : '';
+
+  const tests = Object.values(KB).filter(r => r.validates.some(s => shownSpecs.includes(s)));
+  const testCards = tests.map(r => `<div class="card"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.type || '')}</span>
+      <span class="s">Tests ${r.validates.filter(s => shownSpecs.includes(s)).map(s => esc(title(s))).join(', ')}</span></div>`).join('');
+
+  const step = (k, label, n, body) => `<div class="step"><div class="step-head"><span class="k">${k}</span><h3>${label}</h3><span class="n">${n}</span></div>${body}</div>`;
+  document.getElementById('chain').innerHTML =
+    step('1', 'Components', comps.length, compCards) +
+    step('2', 'Recommended specifications', specMap.size, (specCards || '<p class="empty">The blueprint recommends no specification for these components.</p>') + missingStd +
+      (specMap.size ? `<p class="more">${ex.spec ? 'Showing one specification. Select it again to show all.' : 'Select a specification to follow only that one.'}</p>` : '')) +
+    step('3', 'In the Knowledge Base', impl.length, (implCards || '<p class="empty">No Knowledge Base resource declares that it implements these specifications.</p>') + roleHtml) +
+    step('4', 'Test with', tests.length, testCards || '<p class="empty">No test tool in the Knowledge Base for these specifications.</p>');
+
+  document.getElementById('ttl').textContent = ttl(ex.bb);
+}
+
+const lit = s => JSON.stringify(s) + '@en';
+function ttl(bbId) {
+  const b = BB[bbId], comps = compsOfBb(bbId);
+  const L = ['@prefix bp:      <https://w3id.org/ldt4ssc/blueprint/> .',
+    '@prefix bb:      <https://w3id.org/ldt4ssc/blueprint/building-block/> .',
+    '@prefix comp:    <https://w3id.org/ldt4ssc/blueprint/component/> .',
+    '@prefix hlc:     <https://w3id.org/ldt4ssc/blueprint/high-level-component/> .',
+    '@prefix level:   <https://w3id.org/ldt4ssc/blueprint/level/> .',
+    '@prefix res:     <https://knowledgehub.ldt4ssc.eu/id/resource/> .',
+    '@prefix prof:    <http://www.w3.org/ns/dx/prof/> .',
+    '@prefix role:    <http://www.w3.org/ns/dx/prof/role/> .',
+    '@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .',
+    '@prefix dcterms: <http://purl.org/dc/terms/> .',
+    '@prefix dcat:    <http://www.w3.org/ns/dcat#> .',
+    '@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .',
+    '@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .', '',
+    `bb:${b.id} a skos:Concept ;`, `  skos:inScheme bp:building-blocks ;`, `  skos:prefLabel ${lit(b.label)} ;`,
+    `  skos:broader bp:${b.pillar} ;`, `  skos:related ${b.levels.map(l => 'level:' + l.toLowerCase()).join(', ')}` + (b.dssc ? ' ;' : ' .')];
+  if (b.dssc) L.push(`  rdfs:seeAlso <${b.dssc}> .`);
+  for (const c of comps) {
+    const recs = recsFor(c.id, 'all');
+    L.push('', `comp:${c.id} a skos:Concept, prof:Profile ;`, `  skos:inScheme bp:components ;`, `  skos:prefLabel ${lit(c.fullLabel)} ;`,
+      `  skos:definition ${lit(c.description)} ;`, `  skos:broader hlc:${c.hlc} ;`,
+      `  skos:related ${[...c.bbs, ...(c.bbsViaArtefact || [])].map(x => 'bb:' + x).join(', ')}` + (recs.length ? ' ;' : ' .'));
+    recs.forEach((r, i) => {
+      const sp = SPECS[r.spec];
+      L.push(`  prof:hasResource [`, `    a prof:ResourceDescriptor ;`,
+        `    prof:hasRole ${r.kind === 'build-on' ? 'role:guidance' : 'role:specification'} ;`,
+        `    prof:hasArtifact "${sp.url}"^^xsd:anyURI ;`);
+      if (sp.inKb) L.push(`    rdfs:seeAlso ${r.spec} ;`);
+      L.push(`    skos:scopeNote ${lit(r.group + ' · ' + r.source + (r.system !== 'any' ? ' · ' + SYS[r.system] + ' systems' : ''))}`,
+        `  ]` + (i === recs.length - 1 ? ' .' : ' ;'));
+    });
+  }
+  const compIds = new Set(comps.map(c => c.id));
+  const recSpecs = new Set(comps.flatMap(c => recsFor(c.id, 'all').map(r => r.spec)));
+  const tools = Object.values(KB).filter(r => r.roles.some(x => compIds.has(x)) || r.implements.some(s => recSpecs.has(s))).slice(0, 8);
+  if (tools.length) {
+    L.push('', '# Knowledge Base records that point at this chain (first few)');
+    for (const r of tools) {
+      const roles = r.roles.filter(x => compIds.has(x));
+      const imps = r.implements.filter(s => recSpecs.has(s));
+      const parts = [];
+      if (roles.length) parts.push(`dcat:theme ${roles.map(x => 'comp:' + x).join(', ')}`);
+      if (imps.length) parts.push(`dcterms:conformsTo ${imps.join(', ')}`);
+      L.push(`${r.id} ${parts.join(' ;\n    ')} .`);
+    }
+  }
+  return L.join('\n');
+}
+
+function renderFindings() {
+  const KIND = {
+    'not-a-building-block': 'Building block cells that name something else',
+    spelling: 'Building block names spelt differently from the building-block list',
+    placement: 'Table and figure disagree',
+    'no-component': 'Building blocks no component lists',
+    'kb-gap': 'Recommended specifications missing from the Knowledge Base',
+  };
+  const by = {};
+  for (const f of BP.findings) (by[f.kind] = by[f.kind] || []).push(f.text);
+  document.getElementById('findings').innerHTML = `<h3>Found while turning the blueprint into data</h3>
+    <p class="desc">Reading the blueprint's tables as data surfaces these. Each is a small fix in the blueprint or the Knowledge Base.</p>
+    ${Object.entries(KIND).filter(([k]) => by[k]).map(([k, label]) => `<div><h4>${esc(label)}</h4><ul>${by[k].map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}`;
+}
+
+/* ------------------------------------------------------------------ routing and events */
+function show(view) {
+  const v = view === 'blueprint' ? 'blueprint' : 'pilot';
+  document.getElementById('view-pilot').hidden = v !== 'pilot';
+  document.getElementById('view-blueprint').hidden = v !== 'blueprint';
+  document.getElementById('tab-pilot').setAttribute('aria-current', v === 'pilot' ? 'page' : 'false');
+  document.getElementById('tab-blueprint').setAttribute('aria-current', v === 'blueprint' ? 'page' : 'false');
+}
+const route = () => show(location.hash.slice(1));
+const go = view => { if (location.hash !== '#' + view) location.hash = view; else route(); window.scrollTo(0, 0); };
+
+function selectComp(cid, scroll) {
+  selected = cid;
+  document.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.comp === cid)));
+  renderRail();
+  if (scroll && window.matchMedia('(max-width: 1079px)').matches) {
+    document.getElementById('rail').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+function openBb(bbId) { ex.bb = bbId; ex.spec = null; renderBbList(); renderChain(); go('blueprint'); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-comp],[data-bb],[data-exbb],[data-sys],[data-spec],[data-goto]');
+  if (!t) return;
+  if (t.dataset.comp) selectComp(t.dataset.comp, true);
+  else if (t.dataset.bb) openBb(t.dataset.bb);
+  else if (t.dataset.exbb) { ex.bb = t.dataset.exbb; ex.spec = null; renderBbList(); renderChain(); }
+  else if (t.dataset.sys) { ex.system = t.dataset.sys; renderChain(); }
+  else if (t.dataset.spec) { ex.spec = ex.spec === t.dataset.spec ? null : t.dataset.spec; renderChain(); }
+  else if (t.dataset.goto) { go('pilot'); selectComp(t.dataset.goto, false); }
+});
+window.addEventListener('hashchange', route);
+
+renderSummary(); renderBoard(); renderRail(); renderLevels();
+document.getElementById('yaml').innerHTML = yamlHtml(P.stackYaml);
+renderBbList(); renderChain(); renderFindings();
+route();
+})();
+</script>
+
+</body>
+</html>

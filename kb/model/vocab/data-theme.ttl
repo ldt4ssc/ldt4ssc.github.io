@@ -1,0 +1,87 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix theme: <http://publications.europa.eu/resource/authority/data-theme/> .
+
+theme:AGRI a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Agriculture, fisheries, forestry and food"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:ECON a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Economy and finance"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:EDUC a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Education, culture and sport"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:ENER a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Energy"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:ENVI a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Environment"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:GOVE a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Government and public sector"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:HEAL a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Health"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:INTR a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "International issues"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:JUST a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Justice, legal system and public safety"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:REGI a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Regions and cities"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:SOCI a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Population and society"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:TECH a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Science and technology"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+theme:TRAN a skos:Concept ;
+    skos:inScheme <http://publications.europa.eu/resource/authority/data-theme> ;
+    skos:prefLabel "Transport"@en ;
+    skos:topConceptOf <http://publications.europa.eu/resource/authority/data-theme> .
+
+<http://publications.europa.eu/resource/authority/data-theme> a skos:ConceptScheme ;
+    dcterms:title "Data theme (EU Vocabularies)"@en ;
+    rdfs:comment "Copy of the EU Data Theme codes, so values can be checked offline. The EU Publications Office owns them."@en ;
+    skos:hasTopConcept theme:AGRI,
+        theme:ECON,
+        theme:EDUC,
+        theme:ENER,
+        theme:ENVI,
+        theme:GOVE,
+        theme:HEAL,
+        theme:INTR,
+        theme:JUST,
+        theme:REGI,
+        theme:SOCI,
+        theme:TECH,
+        theme:TRAN .
+

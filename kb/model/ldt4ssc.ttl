@@ -1,0 +1,67 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ldt4ssc: <https://knowledgehub.ldt4ssc.eu/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ldt4ssc:Demonstrator a owl:Class ;
+    rdfs:label "Demonstrator"@en ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    rdfs:subClassOf dcat:Resource ;
+    skos:definition "A working Local Digital Twin application that can be tried online."@en .
+
+ldt4ssc:GlossaryTerm a owl:Class ;
+    rdfs:label "Glossary term"@en ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A term or abbreviation used on the LDT4SSC Knowledge Hub, with its definition."@en .
+
+ldt4ssc:HubPage a owl:Class ;
+    rdfs:label "Hub page"@en ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    rdfs:subClassOf dcat:Catalog ;
+    skos:definition "A page of the LDT4SSC Knowledge Hub that presents a selection of records (dcat:resource)."@en .
+
+ldt4ssc:OpenCall a owl:Class ;
+    rdfs:label "Open call"@en ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    skos:definition "An LDT4SSC open call for pilots."@en .
+
+ldt4ssc:PilotUpdate a owl:Class ;
+    rdfs:label "Pilot update"@en ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    rdfs:subClassOf foaf:Document ;
+    skos:definition "A dated post about a pilot's progress, in the LDT4SSC update format."@en .
+
+ldt4ssc:UseCase a owl:Class ;
+    rdfs:label "Use case"@en ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    skos:definition "A problem a Local Digital Twin addresses, such as flood risk forecasting or building energy retrofit."@en .
+
+ldt4ssc:stage a owl:ObjectProperty ;
+    rdfs:label "stage"@en ;
+    rdfs:domain ldt4ssc:Pilot ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    rdfs:range skos:Concept ;
+    skos:definition "The stage of the LDT4SSC methodology a pilot is in now. Values: the Stage list."@en .
+
+ldt4ssc:Pilot a owl:Class ;
+    rdfs:label "Pilot"@en ;
+    rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
+    rdfs:subClassOf foaf:Project ;
+    skos:definition "A pilot project funded through an LDT4SSC open call, run by cities and their partners."@en .
+
+<https://knowledgehub.ldt4ssc.eu/ns> a owl:Ontology ;
+    dcterms:description "The few terms the LDT4SSC Knowledge Base needs that no standard has: seven classes and one property. Everything else is a term from Dublin Core, DCAT, ADMS, FOAF, SKOS, DOAP or W3C EARL, used as is. Which terms each entity uses, and which are required, is in the shapes (shapes.ttl)."@en ;
+    dcterms:issued "2026-12-01"^^xsd:date ;
+    dcterms:license <http://publications.europa.eu/resource/authority/licence/CC_BYSA_4_0> ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:title "LDT4SSC Knowledge Base ontology"@en ;
+    rdfs:seeAlso <https://knowledgehub.ldt4ssc.eu/ns/shapes> ;
+    owl:versionIRI <https://knowledgehub.ldt4ssc.eu/ns/2.0.0> ;
+    owl:versionInfo "2.0.0" .
+

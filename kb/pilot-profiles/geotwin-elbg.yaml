@@ -1,0 +1,66 @@
+# Pilot profile for GeoTwin-ELBG, kept by LDT4SSC's Knowledge Base editors while the pilot has no repository.
+# Same format as a pilot repository's pilot.yaml (version 2), agreed with the pilot.
+# The aggregator stops reading this file the day the pilot registers a repository: copy it there as pilot.yaml.
+# To complete with the pilot before it validates: each partner's country_code, and the contact's organisation.
+schema_version: 2
+short_name: geotwin-elbg
+name: GeoTwin-ELBG
+description: >-
+  A zero-hardware cross-border digital twin leveraging Copernicus satellite data and AI to deliver predictive air
+  quality risk assessment and prescriptive policy analysis for small municipalities unable to afford physical sensor
+  infrastructure.
+locations:
+- city: Nestos
+  country: Greece
+  country_code: GR
+- city: Sandanski
+  country: Bulgaria
+  country_code: BG
+use_cases:
+- title: Predictive air quality risk assessment
+  data_themes:
+  - ENVI
+  - HEAL
+- title: Environmental policy scenario analysis
+  data_themes:
+  - ENVI
+consortium:
+- name: Lioncode EE
+  role: Pilot lead
+- name: Kavala Chamber of Commerce
+  role: Partner
+- name: Laboratory of Geoinformatics - AUTH (LabGeo)
+  role: Partner
+uses:
+- resource: res:copernicus
+  for: >-
+    CAMS forecasts through the Atmosphere Data Store, Sentinel-5P observations and the Copernicus elevation model
+- resource: res:openeo
+  for: Retrieval and indexing of Sentinel data
+- resource: res:stac
+  for: Retrieval and indexing of Sentinel data
+- resource: res:openstreetmap
+  for: Road density for downscaling, and facility data when municipal layers are late
+- resource: res:eea-air-quality-data
+  for: Reference measurements to validate the air quality forecasts
+- resource: res:postgis
+  for: Map layers and time series
+- resource: res:timescaledb
+  for: Map layers and time series
+- resource: res:geoserver
+  for: WMS and WFS map services
+- resource: res:netcdf
+  for: CAMS products, rasters and station data
+- resource: res:geotiff
+  for: CAMS products, rasters and station data
+- resource: res:apache-parquet
+  for: CAMS products, rasters and station data
+- resource: res:uncefact-rec20
+  for: Unit codes for entity properties
+- resource: res:inspire
+  for: Facility data used when municipal layers are delayed
+- resource: res:ckan
+  for: Data catalogue planned in the application, to be replaced by the platform’s own
+contact:
+  name: Lioncode EE
+start_date: '2026-09-15'

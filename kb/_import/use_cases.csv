@@ -1,0 +1,26 @@
+id,dcterms:title,data themes (dcat:theme),pilot (dcterms:subject on the pilot)
+usecase:positive-energy-districts,Positive energy districts,theme:ENER,pilot:eu-twinlink
+usecase:low-emission-zones,Low emission zones,theme:ENVI theme:TRAN,pilot:eu-twinlink
+usecase:sustainable-travel-corridors,Sustainable travel corridors,theme:TRAN,pilot:eu-twinlink
+usecase:mobility,Mobility,theme:TRAN,pilot:municipal
+usecase:air-quality,Air quality,theme:ENVI,pilot:municipal
+usecase:public-lighting,Public lighting,theme:ENER,pilot:municipal
+usecase:traffic-and-environmental-data-sharing,Traffic and environmental data sharing,theme:TRAN theme:ENVI,pilot:urbanintelligence
+usecase:predictive-traffic-and-event-planning,Predictive traffic and event planning,theme:TRAN,pilot:urbanintelligence
+usecase:environmental-measure-scenario-analysis,Environmental measure scenario analysis,theme:ENVI,pilot:urbanintelligence
+usecase:building-energy-retrofit-prioritisation,Building energy retrofit prioritisation,theme:ENER,pilot:alex
+usecase:climate-action-scenario-simulation,Climate action scenario simulation,theme:ENVI,pilot:alex
+usecase:sustainable-urban-planning,Sustainable urban planning,theme:REGI,pilot:alex
+usecase:predictive-air-quality-risk-assessment,Predictive air quality risk assessment,theme:ENVI theme:HEAL,pilot:geotwin-elbg
+usecase:environmental-policy-scenario-analysis,Environmental policy scenario analysis,theme:ENVI,pilot:geotwin-elbg
+usecase:predictive-flood-risk-forecasting,Predictive flood risk forecasting,theme:ENVI theme:JUST,pilot:aquaguard-twin
+usecase:drainage-maintenance-prioritisation-and-resilience-planning,Drainage maintenance prioritisation and resilience planning,theme:ENVI theme:REGI,pilot:aquaguard-twin
+usecase:multi-hazard-early-warning,Multi-hazard early warning,theme:JUST theme:ENVI,pilot:cityres
+usecase:resilience-impact-assessment-for-spatial-planning,Resilience impact assessment for spatial planning,theme:REGI theme:ENVI,pilot:cityres
+usecase:public-climate-and-statistics-dashboard,Public climate and statistics dashboard,theme:ENVI theme:SOCI,pilot:civictwinlab
+usecase:emergency-and-disaster-scenario-planning,Emergency and disaster scenario planning,theme:JUST,pilot:civictwinlab
+usecase:fresh-food-logistics-optimisation,Fresh-food logistics optimisation,theme:AGRI theme:TRAN,pilot:newg
+usecase:governed-data-publishing,Governed data publishing,theme:GOVE,pilot:newg
+usecase:agrifood-corridor-simulation-and-planning,Agrifood corridor simulation and planning,theme:AGRI theme:TRAN,pilot:newg
+usecase:building-energy-monitoring-and-optimisation,Building energy monitoring and optimisation,theme:ENER,pilot:perform
+usecase:renewable-energy-and-storage-investment-planning,Renewable energy and storage investment planning,theme:ENER,pilot:perform

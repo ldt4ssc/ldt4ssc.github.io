@@ -1,0 +1,80 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mim: <https://knowledgehub.ldt4ssc.eu/id/mim/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mim:mim0 a skos:Concept ;
+    skos:broader mim:foundational ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM0 Accessing data"@en .
+
+mim:mim1 a skos:Concept ;
+    skos:broader mim:foundational ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM1 Interlinking data"@en .
+
+mim:mim2 a skos:Concept ;
+    skos:broader mim:foundational ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM2 Representing data"@en .
+
+mim:mim3 a skos:Concept ;
+    skos:broader mim:foundational ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM3 Exchanging data"@en .
+
+mim:mim4 a skos:Concept ;
+    skos:broader mim:application-specific ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM4 Personal data"@en .
+
+mim:mim5 a skos:Concept ;
+    skos:broader mim:application-specific ;
+    skos:editorialNote "status: check"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM5 Fair AI"@en .
+
+mim:mim6 a skos:Concept ;
+    skos:broader mim:application-specific ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM6 Securing data"@en .
+
+mim:mim7 a skos:Concept ;
+    skos:broader mim:application-specific ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM7 Geospatial data"@en .
+
+mim:mim8 a skos:Concept ;
+    skos:broader mim:application-specific ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:prefLabel "MIM8 Local Digital Twins"@en .
+
+mim:foundational a skos:Concept ;
+    skos:definition "Mechanisms covering the typical data journey."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:narrower mim:mim0,
+        mim:mim1,
+        mim:mim2,
+        mim:mim3 ;
+    skos:prefLabel "Foundational MIMs"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/mim> .
+
+mim:application-specific a skos:Concept ;
+    skos:definition "Mechanisms for particular kinds of data or application."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+    skos:narrower mim:mim4,
+        mim:mim5,
+        mim:mim6,
+        mim:mim7,
+        mim:mim8 ;
+    skos:prefLabel "Application-specific MIMs"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/mim> .
+
+<https://knowledgehub.ldt4ssc.eu/id/mim> a skos:ConceptScheme ;
+    dcterms:description "The OASC Minimal Interoperability Mechanisms."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "OASC MIMs Plus 8.0 (June 2025)" ;
+    dcterms:title "MIM"@en ;
+    skos:hasTopConcept mim:application-specific,
+        mim:foundational .
+

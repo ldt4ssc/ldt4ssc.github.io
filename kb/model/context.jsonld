@@ -1,0 +1,117 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "id": "@id",
+    "type": "@type",
+    "hub": null,
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "adms": "http://www.w3.org/ns/adms#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "as": "https://www.w3.org/ns/activitystreams#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "earl": "http://www.w3.org/ns/earl#",
+    "ldt4ssc": "https://knowledgehub.ldt4ssc.eu/ns#",
+    "res": "https://knowledgehub.ldt4ssc.eu/id/resource/",
+    "agent": "https://knowledgehub.ldt4ssc.eu/id/agent/",
+    "pilot": "https://knowledgehub.ldt4ssc.eu/id/pilot/",
+    "update": "https://knowledgehub.ldt4ssc.eu/id/update/",
+    "call": "https://knowledgehub.ldt4ssc.eu/id/open-call/",
+    "page": "https://knowledgehub.ldt4ssc.eu/id/page/",
+    "usecase": "https://knowledgehub.ldt4ssc.eu/id/use-case/",
+    "demo": "https://knowledgehub.ldt4ssc.eu/id/demonstrator/",
+    "term": "https://knowledgehub.ldt4ssc.eu/id/term/",
+    "result": "https://knowledgehub.ldt4ssc.eu/id/test-result/",
+    "aud": "https://knowledgehub.ldt4ssc.eu/id/audience/",
+    "ws": "https://knowledgehub.ldt4ssc.eu/id/work-strand/",
+    "bb": "https://knowledgehub.ldt4ssc.eu/id/building-block/",
+    "mim": "https://knowledgehub.ldt4ssc.eu/id/mim/",
+    "stage": "https://knowledgehub.ldt4ssc.eu/id/stage/",
+    "utype": "https://knowledgehub.ldt4ssc.eu/id/update-type/",
+    "place": "https://knowledgehub.ldt4ssc.eu/id/place/",
+    "comp": "https://knowledgehub.ldt4ssc.eu/id/component/",
+    "role": "https://knowledgehub.ldt4ssc.eu/id/role/",
+    "eira": "http://data.europa.eu/dr8/",
+    "theme": "http://publications.europa.eu/resource/authority/data-theme/",
+    "country": "http://publications.europa.eu/resource/authority/country/",
+    "dcterms:isPartOf": {
+      "@type": "@id"
+    },
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:references": {
+      "@type": "@id"
+    },
+    "dcterms:subject": {
+      "@type": "@id"
+    },
+    "dcterms:requires": {
+      "@type": "@id"
+    },
+    "dcat:theme": {
+      "@type": "@id"
+    },
+    "dcterms:audience": {
+      "@type": "@id"
+    },
+    "dcterms:type": {
+      "@type": "@id"
+    },
+    "dcterms:publisher": {
+      "@type": "@id"
+    },
+    "dcat:landingPage": {
+      "@type": "@id"
+    },
+    "dcterms:conformsTo": {
+      "@type": "@id"
+    },
+    "doap:repository": {
+      "@type": "@id"
+    },
+    "foaf:homepage": {
+      "@type": "@id"
+    },
+    "ldt4ssc:stage": {
+      "@type": "@id"
+    },
+    "dcterms:spatial": {
+      "@type": "@id"
+    },
+    "dcterms:contributor": {
+      "@type": "@id"
+    },
+    "dcterms:issued": {
+      "@type": "xsd:date"
+    },
+    "dcat:resource": {
+      "@type": "@id"
+    },
+    "earl:subject": {
+      "@type": "@id"
+    },
+    "earl:test": {
+      "@type": "@id"
+    },
+    "earl:assertedBy": {
+      "@type": "@id"
+    },
+    "earl:mode": {
+      "@type": "@id"
+    },
+    "earl:outcome": {
+      "@type": "@id"
+    },
+    "dcterms:date": {
+      "@type": "xsd:date"
+    },
+    "rdfs:seeAlso": {
+      "@type": "@id"
+    }
+  }
+}

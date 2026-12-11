@@ -1,0 +1,32 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+earl:automatic a skos:Concept ;
+    skos:definition "Run by the Hub without human intervention."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-mode> ;
+    skos:prefLabel "Automatic"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-mode> .
+
+earl:manual a skos:Concept ;
+    skos:definition "Carried out by a person: a pilot or a curator reporting a test run elsewhere."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-mode> ;
+    skos:prefLabel "Manual"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-mode> .
+
+earl:semiAuto a skos:Concept ;
+    skos:definition "Run by a tool, with a person checking or completing the result."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/test-mode> ;
+    skos:prefLabel "Semi-automatic"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/test-mode> .
+
+<https://knowledgehub.ldt4ssc.eu/id/test-mode> a skos:ConceptScheme ;
+    dcterms:description "How a test result was obtained (W3C EARL modes in use)."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "W3C EARL 1.0 Schema" ;
+    dcterms:title "Test mode (W3C EARL)"@en ;
+    skos:hasTopConcept earl:automatic,
+        earl:manual,
+        earl:semiAuto .
+

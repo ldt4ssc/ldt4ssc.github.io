@@ -1,0 +1,84 @@
+# Pilot profile for EUTwinLink, kept by LDT4SSC's Knowledge Base editors while the pilot has no repository.
+# Same format as a pilot repository's pilot.yaml (version 2), agreed with the pilot.
+# The aggregator stops reading this file the day the pilot registers a repository: copy it there as pilot.yaml.
+# To complete with the pilot before it validates: each partner's country_code, and the contact's organisation.
+schema_version: 2
+short_name: eu-twinlink
+name: EUTwinLink
+description: >-
+  EUTwinLink interconnects Local Digital Twins in Cartagena, Almelo, Hamburg (Port), and Aruba (Airport) with shared
+  data models, scenario simulation, and citizen dashboards to drive evidence-based decisions on air quality, energy,
+  and decarbonisation.
+locations:
+- city: Cartagena
+  country: Spain
+  country_code: ES
+- city: Almelo
+  country: Netherlands
+  country_code: NL
+use_cases:
+- title: Positive energy districts
+  data_themes:
+  - ENER
+- title: Low emission zones
+  data_themes:
+  - ENVI
+  - TRAN
+- title: Sustainable travel corridors
+  data_themes:
+  - TRAN
+consortium:
+- name: Ayuntamiento de Cartagena
+  role: Pilot lead
+- name: Almelo Energie
+  role: Partner
+- name: Ertico
+  role: Partner
+- name: iLabs Technologies
+  role: Partner
+- name: FHC Corp
+  role: Partner
+- name: Nunsys
+  role: Partner
+- name: iSHARE
+  role: Partner
+- name: LogiNex
+  role: Partner
+- name: University of the Aegean
+  role: Partner
+- name: HyEnSys
+  role: Partner
+uses:
+- resource: res:eu-login
+  for: End-user authentication for the marketplace
+- resource: res:fiware-bae
+  for: Order handling, inventory completion and request brokering
+- resource: res:dome-search
+  for: Full-text discovery over the marketplace catalogue
+- resource: res:elasticsearch
+  for: Search engine behind the DOME search service
+- resource: res:nginx
+  for: Ingress that exposes the internal integration instance on Kubernetes
+- resource: res:docker-compose
+  for: Reproduces the whole hub-and-spoke set-up locally for development and end-to-end tests
+- resource: res:fiware-iot-agent-ul
+  for: Ingestion of legacy IoT sensors in Cartagena
+- resource: res:cityjson
+  for: Exchange of Cartagena’s building data
+- resource: res:ogc-api-records
+  for: Federated geospatial catalogue
+- resource: res:ogc-web-services
+  for: WMS and WFS for geospatial layers
+- resource: res:inspire
+  for: Geospatial data harmonisation
+- resource: res:diip
+  for: Wallet and credential interoperability for the Aruba use case
+- resource: res:esdl
+  for: Energy system models and simulations for the Aadorp positive energy district
+- resource: res:essim
+  for: Energy system models and simulations for the Aadorp positive energy district
+- resource: res:demkit
+  for: Energy system models and simulations for the Aadorp positive energy district
+contact:
+  name: Ayuntamiento de Cartagena
+start_date: '2026-05-15'

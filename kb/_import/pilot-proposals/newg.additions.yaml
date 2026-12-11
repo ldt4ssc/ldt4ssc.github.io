@@ -1,0 +1,20 @@
+# Proposed additions to NeWG+'s pilot.yaml (pilot.yaml version 2).
+# Prepared by LDT4SSC from the pilot's PD1 deliverable and its focus areas. The pilot decides:
+# merge it into pilot.yaml (and set schema_version: 2), change it, or leave it out.
+# Ids such as res:postgis are Knowledge Base resources: https://knowledgehub.ldt4ssc.eu/resources_content/tech_resources/
+schema_version: 2
+use_cases:
+- title: Fresh-food logistics optimisation
+  data_themes:
+  - AGRI
+  - TRAN
+- title: Governed data publishing
+  data_themes:
+  - GOVE
+- title: Agrifood corridor simulation and planning
+  data_themes:
+  - AGRI
+  - TRAN
+uses:
+- resource: res:h3
+  for: Aggregates sensor and logistics data into hexagons, so that exact locations are not shared

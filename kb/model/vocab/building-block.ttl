@@ -1,0 +1,247 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix bb: <https://knowledgehub.ldt4ssc.eu/id/building-block/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+bb:access-and-usage-policies-enforcement a skos:Concept ;
+    skos:broader bb:data-sovereignty-and-trust ;
+    skos:definition "Capabilities to specify and enforce access and usage policies."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Access and Usage Policies Enforcement"@en ;
+    skos:scopeNote "Blueprint tiers: Core" .
+
+bb:analysis a skos:Concept ;
+    skos:broader bb:service-creation-enablers ;
+    skos:definition "Capabilities to develop and deploy AI models, and to explore dynamic behaviours and scenarios within LDTs."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Analysis"@en ;
+    skos:scopeNote "Blueprint tiers: Surface" .
+
+bb:business-model a skos:Concept ;
+    skos:broader bb:business ;
+    skos:definition "Establishes value creation and value capture mechanisms, cost structures, revenue streams and funding models for the LDT and its central use cases."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Business Model"@en .
+
+bb:contractual-framework a skos:Concept ;
+    skos:broader bb:legal ;
+    skos:definition "The types of legal agreements essential for data cooperations: institutional, data sharing and service agreements."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Contractual Framework"@en .
+
+bb:data-acquisition a skos:Concept ;
+    skos:broader bb:data-interoperability ;
+    skos:definition "Capabilities to extract, transform and load data from multiple data sources, while assuring data quality."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Data Acquisition"@en ;
+    skos:scopeNote "Blueprint tiers: Base, Core" .
+
+bb:data-exchange a skos:Concept ;
+    skos:broader bb:data-interoperability ;
+    skos:definition "Capabilities relating to the actual exchange and sharing of data."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Data Exchange"@en ;
+    skos:scopeNote "Blueprint tiers: Core, Surface" .
+
+bb:data-models a skos:Concept ;
+    skos:broader bb:data-interoperability ;
+    skos:definition "Capabilities to define and use shared semantics."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Data Models"@en ;
+    skos:scopeNote "Blueprint tiers: Core, Surface" .
+
+bb:data-services-and-offerings-descriptions a skos:Concept ;
+    skos:broader bb:data-value-creation-enablers ;
+    skos:definition "Capabilities to describe data, services and offerings so that any component interacting with(in) LDTs understands them."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Data, Services and Offerings Descriptions"@en ;
+    skos:scopeNote "Blueprint tiers: Core, Surface" .
+
+bb:decision-making a skos:Concept ;
+    skos:broader bb:service-creation-enablers ;
+    skos:definition "Capability to support decision-making, such as planning, participation channels and notifications."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Decision-Making"@en ;
+    skos:scopeNote "Blueprint tiers: Surface" .
+
+bb:identity-and-attestation-management a skos:Concept ;
+    skos:broader bb:data-sovereignty-and-trust ;
+    skos:definition "Capabilities to manage identities and attestations of components."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Identity and Attestation Management"@en ;
+    skos:scopeNote "Blueprint tiers: Core, Surface" .
+
+bb:intermediaries-and-operators a skos:Concept ;
+    skos:broader bb:business ;
+    skos:definition "Intermediaries and operators that foster data exchange among participants and provide functionalities and value-added services."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Intermediaries and Operators"@en .
+
+bb:ldt-services-as-data-space-offerings a skos:Concept ;
+    skos:broader bb:business ;
+    skos:definition "Offering LDT services from a business perspective, with a strategy to develop and maintain them."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "LDT Services as Data Space Offerings"@en .
+
+bb:organisational-form-and-governance-authority a skos:Concept ;
+    skos:broader bb:governance ;
+    skos:definition "The types of entities stakeholders may establish, and the governance authority that sets the rules, defines the governance framework, ensures compliance and resolves conflicts."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Organisational Form and Governance Authority"@en .
+
+bb:participation-management a skos:Concept ;
+    skos:broader bb:governance ;
+    skos:definition "Identifying potential participants and managing their onboarding and offboarding."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Participation Management"@en .
+
+bb:provenance-traceability-and-observability a skos:Concept ;
+    skos:broader bb:data-interoperability ;
+    skos:definition "Capabilities for tracking the data sharing process so it becomes traceable and can be checked for compliance."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Provenance, Traceability and Observability"@en ;
+    skos:scopeNote "Blueprint tiers: Core, Surface" .
+
+bb:publication-and-discovery a skos:Concept ;
+    skos:broader bb:data-value-creation-enablers ;
+    skos:definition "Capabilities to publish descriptions of data, services and offerings so that potential data users can discover them."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Publication and Discovery"@en ;
+    skos:scopeNote "Blueprint tiers: Core, Surface" .
+
+bb:regulatory-compliance a skos:Concept ;
+    skos:broader bb:legal ;
+    skos:definition "Ensuring regulatory compliance of data cooperations, data use and sharing, and LDT services."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Regulatory Compliance"@en .
+
+bb:responsible-digital-practices a skos:Concept ;
+    skos:broader bb:design ;
+    skos:definition "Embedding environmental sustainability, ethics and social responsibility into the LDT and its digital infrastructure."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Responsible Digital Practices"@en .
+
+bb:trust-framework a skos:Concept ;
+    skos:broader bb:data-sovereignty-and-trust ;
+    skos:definition "Capabilities to verify that a component adheres to certain rules."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Trust Framework"@en ;
+    skos:scopeNote "Blueprint tiers: Core, Surface" .
+
+bb:use-case-development a skos:Concept ;
+    skos:broader bb:business ;
+    skos:definition "How to identify, refine, implement and improve a use case."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Use Case Development"@en .
+
+bb:user-experience a skos:Concept ;
+    skos:broader bb:design ;
+    skos:definition "User-centric design and monitoring of LDT interfaces: usability, accessibility and trust."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "User Experience"@en .
+
+bb:visualisation a skos:Concept ;
+    skos:broader bb:service-creation-enablers ;
+    skos:definition "Capability to develop visualisations of the data while ensuring their accessibility and an inclusive UI."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:prefLabel "Visualisation"@en ;
+    skos:scopeNote "Blueprint tiers: Surface" .
+
+bb:data-value-creation-enablers a skos:Concept ;
+    skos:broader bb:technical ;
+    skos:definition "Capabilities for providing metadata on data products and publishing them in catalogues."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:data-services-and-offerings-descriptions,
+        bb:publication-and-discovery ;
+    skos:prefLabel "Data Value Creation Enablers"@en .
+
+bb:design a skos:Concept ;
+    skos:broader bb:business-and-organisational ;
+    skos:definition "Building blocks that influence how LDTs are built, sustained and adopted."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:responsible-digital-practices,
+        bb:user-experience ;
+    skos:prefLabel "Design"@en .
+
+bb:governance a skos:Concept ;
+    skos:broader bb:business-and-organisational ;
+    skos:definition "Ensures that the operating model of a single LDT or its interconnection with other LDTs is aligned with its core purpose."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:organisational-form-and-governance-authority,
+        bb:participation-management ;
+    skos:prefLabel "Governance"@en .
+
+bb:legal a skos:Concept ;
+    skos:broader bb:business-and-organisational ;
+    skos:definition "Ensures regulatory compliance and a strong legal foundation for the LDT's operations."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:contractual-framework,
+        bb:regulatory-compliance ;
+    skos:prefLabel "Legal"@en .
+
+bb:data-sovereignty-and-trust a skos:Concept ;
+    skos:broader bb:technical ;
+    skos:definition "Capabilities for identifying components and assets, establishing trust and enforcing access and usage policies."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:access-and-usage-policies-enforcement,
+        bb:identity-and-attestation-management,
+        bb:trust-framework ;
+    skos:prefLabel "Data Sovereignty and Trust"@en .
+
+bb:service-creation-enablers a skos:Concept ;
+    skos:broader bb:technical ;
+    skos:definition "Capabilities for accessible visualisations, AI models and simulations."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:analysis,
+        bb:decision-making,
+        bb:visualisation ;
+    skos:prefLabel "Service Creation Enablers"@en .
+
+bb:business a skos:Concept ;
+    skos:broader bb:business-and-organisational ;
+    skos:definition "Frames the context for value creation, value capture and feasibility for sustaining the LDT beyond initial testing and piloting."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:business-model,
+        bb:intermediaries-and-operators,
+        bb:ldt-services-as-data-space-offerings,
+        bb:use-case-development ;
+    skos:prefLabel "Business"@en .
+
+bb:business-and-organisational a skos:Concept ;
+    skos:definition "The business, governance, legal and design building blocks of an LDT."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:business,
+        bb:design,
+        bb:governance,
+        bb:legal ;
+    skos:prefLabel "Business and organisational building blocks"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/building-block> .
+
+bb:data-interoperability a skos:Concept ;
+    skos:broader bb:technical ;
+    skos:definition "Capabilities for data acquisition, data exchange, semantic models, data formats, application interfaces, provenance and traceability."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:data-acquisition,
+        bb:data-exchange,
+        bb:data-models,
+        bb:provenance-traceability-and-observability ;
+    skos:prefLabel "Data Interoperability"@en .
+
+bb:technical a skos:Concept ;
+    skos:definition "The technical building blocks of an LDT, in four pillars."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+    skos:narrower bb:data-interoperability,
+        bb:data-sovereignty-and-trust,
+        bb:data-value-creation-enablers,
+        bb:service-creation-enablers ;
+    skos:prefLabel "Technical building blocks"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/building-block> .
+
+<https://knowledgehub.ldt4ssc.eu/id/building-block> a skos:ConceptScheme ;
+    dcterms:description "The building blocks of the LDT4SSC Interoperability Blueprint, grouped by pillar."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "LDT4SSC Interoperability Blueprint v1, Section 2 (https://spec.knows.idlab.ugent.be/ldt-interoperability-blueprint/v1/)" ;
+    dcterms:title "Building block"@en ;
+    skos:hasTopConcept bb:business-and-organisational,
+        bb:technical .
+

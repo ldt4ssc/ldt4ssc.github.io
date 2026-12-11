@@ -1,0 +1,20 @@
+# Proposed additions to MUNICIPAL's pilot.yaml (pilot.yaml version 2).
+# Prepared by LDT4SSC from the pilot's PD1 deliverable and its focus areas. The pilot decides:
+# merge it into pilot.yaml (and set schema_version: 2), change it, or leave it out.
+# Ids such as res:postgis are Knowledge Base resources: https://knowledgehub.ldt4ssc.eu/resources_content/tech_resources/
+schema_version: 2
+use_cases:
+- title: Mobility
+  data_themes:
+  - TRAN
+- title: Air quality
+  data_themes:
+  - ENVI
+- title: Public lighting
+  data_themes:
+  - ENER
+uses:
+- resource: res:orion-context-broker
+  for: Context management in Murcia’s MiMurcia platform
+- resource: res:ogc-web-services
+  for: WMS and WFS for geospatial data

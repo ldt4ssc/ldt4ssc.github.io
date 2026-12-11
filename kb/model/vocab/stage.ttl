@@ -1,0 +1,39 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix stage: <https://knowledgehub.ldt4ssc.eu/id/stage/> .
+
+stage:define a skos:Concept ;
+    skos:definition "Stage 3 of the LDT4SSC development methodology."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/stage> ;
+    skos:prefLabel "Define"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/stage> .
+
+stage:explore a skos:Concept ;
+    skos:definition "Stage 1 of the LDT4SSC development methodology."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/stage> ;
+    skos:prefLabel "Explore"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/stage> .
+
+stage:implement a skos:Concept ;
+    skos:definition "Stage 4 of the LDT4SSC development methodology."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/stage> ;
+    skos:prefLabel "Implement"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/stage> .
+
+stage:validate a skos:Concept ;
+    skos:definition "Stage 2 of the LDT4SSC development methodology."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/stage> ;
+    skos:prefLabel "Validate"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/stage> .
+
+<https://knowledgehub.ldt4ssc.eu/id/stage> a skos:ConceptScheme ;
+    dcterms:description "The stages of the LDT4SSC development methodology."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "LDT4SSC methodology (Call for Pilots manuals, 2.5)" ;
+    dcterms:title "Stage"@en ;
+    skos:hasTopConcept stage:define,
+        stage:explore,
+        stage:implement,
+        stage:validate .
+

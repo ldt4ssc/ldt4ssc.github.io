@@ -1,0 +1,637 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix eira: <http://data.europa.eu/dr8/> .
+@prefix role: <https://knowledgehub.ldt4ssc.eu/id/role/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+role:methodology a skos:Collection ;
+    skos:definition "How to go about it: frameworks, methods, guidance, agreements and law."@en ;
+    skos:member eira:EuropeanLegalActRequirement,
+        eira:InteroperabilityFrameworkBusinessObject,
+        eira:Non-bindingInstrumentRequirement,
+        eira:OrganisationalAgreementContract,
+        eira:SecurityFrameworkBusinessObject ;
+    skos:prefLabel "Methodologies and frameworks"@en .
+
+role:standard a skos:Collection ;
+    skos:definition "What to conform to: specifications, data models, ontologies, formats and mappings."@en ;
+    skos:member eira:DataFormatDataObject,
+        eira:DataMappingDataObject,
+        eira:DataModelDataObject,
+        eira:InteroperabilitySpecificationContract,
+        eira:LinkedDataEventStreamRepresentation,
+        eira:OntologyDataObject ;
+    skos:prefLabel "Standards and specifications"@en .
+
+role:test a skos:Collection ;
+    skos:definition "How to check it: conformance tests, validators and assessments."@en ;
+    skos:member eira:ConformanceTestScenarioBusinessObject,
+        eira:ConformanceTestingApplicationComponent,
+        eira:ConformanceTestingApplicationService ;
+    skos:prefLabel "Tests and assessments"@en .
+
+role:tool a skos:Collection ;
+    skos:definition "What to build it with: software, online services, platforms, catalogues and data sources. Every other resource type."@en ;
+    skos:member eira:APIGatewayTechnologyService,
+        eira:ApplicationPresentationEnablersGrouping,
+        eira:ArtificialIntelligenceApplicationComponent,
+        eira:AuthorisationApplicationService,
+        eira:ContainersManagerTechnologyService,
+        eira:ContainersOrchestratorTechnologyService,
+        eira:CredentialVerifierApplicationComponent,
+        eira:DataAnalyticsApplicationComponent,
+        eira:DataCatalogueManagementApplicationService,
+        eira:DataExchangeApplicationComponent,
+        eira:DataExchangeApplicationService,
+        eira:DataExtractionTransformationAndLoadingApplicationComponent,
+        eira:DataIntegrationApplicationService,
+        eira:DataManagementApplicationComponent,
+        eira:DataPersistenceApplicationComponent,
+        eira:DataPolicyEngineApplicationService,
+        eira:DataQualityApplicationComponent,
+        eira:DataSpaceApplicationService,
+        eira:DataSpaceConnectorApplicationService,
+        eira:DatasetCatalogueDataObject,
+        eira:DatasetDataObject,
+        eira:DesktopAppBusinessInterface,
+        eira:DigitalSolutionApplicationComponent,
+        eira:DigitalSolutionApplicationService,
+        eira:DigitalWorkplaceApplicationComponent,
+        eira:E-ArchivingApplicationService,
+        eira:EventManagerTechnologyService,
+        eira:IdentityManagementApplicationService,
+        eira:IdentityProviderTechnologyService,
+        eira:KnowledgeDiscoveryApplicationComponent,
+        eira:KnowledgeTriplestoreDataObject,
+        eira:MetadataManagementApplicationComponent,
+        eira:NoSQLDatabaseManagerTechnologyService,
+        eira:ObservabilityApplicationService,
+        eira:OntologiesCatalogueDataObject,
+        eira:OpenDataRepresentation,
+        eira:OrchestrationApplicationComponent,
+        eira:PrivacyApplicationComponent,
+        eira:RelationalDatabaseManagerTechnologyService,
+        eira:ReportingAndDashboardingTechnologyService,
+        eira:ServiceDiscoveryAndRegistryApplicationService,
+        eira:SharedPlatformApplicationComponent,
+        eira:SoftwareComponentsCatalogueDataObject,
+        eira:TelemetryTechnologyService,
+        eira:TrustServiceProvisioningApplicationComponent,
+        eira:VocabularyHubApplicationService,
+        eira:WebServerTechnologyService ;
+    skos:prefLabel "Tools, services and data"@en .
+
+eira:APIGatewayTechnologyService a skos:Concept ;
+    dcterms:identifier eira:APIGatewayTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "API Gateway ABB is a Technology Service that implements the behaviour of acting as a single entry point for multiple APIs (Application Programming Interfaces)"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "API Gateway"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ApplicationPresentationEnablersGrouping a skos:Concept ;
+    dcterms:identifier eira:ApplicationPresentationEnablersGrouping ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Application Presentation Enablers ABB is a Grouping that enables the implementation of visually appealing and interactive user interfaces for software applications"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Application Presentation Enablers"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ArtificialIntelligenceApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:ArtificialIntelligenceApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Artificial Intelligence ABB is an Application Component that enables the implementation of algorithms, machine learning, and deep learning techniques to enable machines to perform tasks that typically require human-like intelligence, such as perception, reasoning, learning, and decision-making"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Artificial Intelligence (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:AuthorisationApplicationService a skos:Concept ;
+    dcterms:identifier eira:AuthorisationApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Authorisation ABB is an Application Service that enables processes to formalise the electronic identification of a natural or legal person, or the origin and integrity of data in the electronic form to be confirmed"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Authorisation"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ConformanceTestScenarioBusinessObject a skos:Concept ;
+    dcterms:identifier eira:ConformanceTestScenarioBusinessObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Conformance Test Scenario ABB is a Business Object specifying a sequence of actions for the execution of a test. Also known as a test script or manual test script."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Conformance Test Scenario"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ConformanceTestingApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:ConformanceTestingApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Conformance Testing ABB is an Application Component that enables a structural and modular approach for implementing the validation of the application or service to meet the requirements of a standard or specification"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Conformance Testing (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ConformanceTestingApplicationService a skos:Concept ;
+    dcterms:identifier eira:ConformanceTestingApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Conformance Testing ABB is an Application Service that enables the activities and rules to determine whether a tool, platform or service faithfully meets the requirements of a standard or specification"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Conformance Testing (ApplicationService)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ContainersManagerTechnologyService a skos:Concept ;
+    dcterms:identifier eira:ContainersManagerTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Containers Manager ABB is a Technology Service that implements the process of organizing, adding or replacing large numbers of software containers"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Containers Manager"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ContainersOrchestratorTechnologyService a skos:Concept ;
+    dcterms:identifier eira:ContainersOrchestratorTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Containers Orchestration ABB is a Technology Service that enables the procedures to automate the deployment, management, scaling, and networking of containers"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Containers Orchestrator"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:CredentialVerifierApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:CredentialVerifierApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Credential Verifier ABB is a Application Component that verifies presented Verifiable Credentials and proofs, including signature validation, issuer trust checks, status/revocation checks, and policy evaluation before granting access to a service."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Credential Verifier"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataAnalyticsApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DataAnalyticsApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Analytics ABB is an Application Component that enables the implementation of procedures to analyze data and extract insights that can be used to improve business decision-making, optimize business processes, and drive innovation"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Analytics (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataCatalogueManagementApplicationService a skos:Concept ;
+    dcterms:identifier eira:DataCatalogueManagementApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Catalogue Management is the process of organizing, categorizing, and managing metadata about data assets within an organization. It involves creating a centralized repository or catalog that provides a comprehensive view of available data resources, including their structure, location, quality, and usage. This enables data users to easily discover, understand, and access relevant data assets, promoting data governance, collaboration, and informed decision-making."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Catalogue Management"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataExchangeApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DataExchangeApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Exchange ABB is an Application Component that enables the implementation of the procedure to transfer data between different individuals, organizations or systems."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Exchange (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataExchangeApplicationService a skos:Concept ;
+    dcterms:identifier eira:DataExchangeApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Exchange ABB is an Application Service enabling the secure exchange of messages, records, forms and other kinds of data between different individuals, organizations or systems. This includes data routing, except endpoint discovery."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Exchange (ApplicationService)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataExtractionTransformationAndLoadingApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DataExtractionTransformationAndLoadingApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Extraction, Transformation and Loading ABB is an Application Component that enables the implementation of the process of extracting data from various sources, transforming the data to specific data models and loading the data into a target data store."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Extraction, Transformation, and Loading"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataFormatDataObject a skos:Concept ;
+    dcterms:identifier eira:DataFormatDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Data Format ABB is a Data Object that enables the methods and structures in which data is organized and structured within a file or dataset"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Format"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataIntegrationApplicationService a skos:Concept ;
+    dcterms:identifier eira:DataIntegrationApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Integration is the process of combining data from multiple sources into a unified and consistent view, enabling organizations to have a comprehensive understanding of their data. It involves extracting, transforming, and loading (ETL) data from various systems, databases, or files, and merging it into a single, coherent dataset."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Integration"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataManagementApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DataManagementApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Management ABB is an Application Component that enables the implementation of components to manage their data under the FAIR principles. The FAIR principles are a set of guidelines designed to ensure that scientific data and digital resources are Findable, Accessible, Interoperable, and Reusable."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Management (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataMappingDataObject a skos:Concept ;
+    dcterms:identifier eira:DataMappingDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Data mapping ABB is a Data Object aiming to bring equivalence in a relationship between two data items with ontological value."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Mapping"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataModelDataObject a skos:Concept ;
+    dcterms:identifier eira:DataModelDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Data Model ABB is a Data Object aiming to be a collection of entities, their properties and the relationships among them, which focus at formally representing a domain, a concept or a real-world thing."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Model"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataPersistenceApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DataPersistenceApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Persistence ABB is an Application Component that enables the implementation of components that are responsible for managing the storage and retrieval of data within an application. It provides an interface for storing and retrieving data from a database, file system, or other storage medium."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Persistence (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataPolicyEngineApplicationService a skos:Concept ;
+    dcterms:identifier eira:DataPolicyEngineApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "A Data Policy Engine is an IT concept that refers to a software component or system responsible for enforcing data policies and rules within an organization. It acts as a centralized control point for managing and governing data access, usage, and security based on predefined policies."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Policy Engine"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataQualityApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DataQualityApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Quality Component ABB is an Application Component that enables the implementation of verifying that the value of a data item comes from a given set of acceptable values. Data validation may be followed by corrective actions, such as data editing or data imputation. In statistics, imputation is the process of replacing missing data with substituted values."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Quality (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataSpaceApplicationService a skos:Concept ;
+    dcterms:identifier eira:DataSpaceApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data space ABB is an Application Service as the virtual space that enables the creation of a single market for data by integrating, transforming and making available such data."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Space"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DataSpaceConnectorApplicationService a skos:Concept ;
+    dcterms:identifier eira:DataSpaceConnectorApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Data Space Connector ABB is an Application Service that enables the easy and trustworthy procedure to share data and work collaboratively with other research institutions."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Data Space Connector"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DatasetCatalogueDataObject a skos:Concept ;
+    dcterms:identifier eira:DatasetCatalogueDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Dataset Catalogue ABB is a Data Object aimed at indexing a collection (inventory) of datasets in a systematic manner."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Dataset Catalogue"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DatasetDataObject a skos:Concept ;
+    dcterms:identifier eira:DatasetDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Dataset ABB is a Data Object representing a collection of related data that is organized and presented in a structured format"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Dataset"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DesktopAppBusinessInterface a skos:Concept ;
+    dcterms:identifier eira:DesktopAppBusinessInterface ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/OrganisationalView> ;
+    skos:definition "Desktop APP ABB is a Business Interface that corresponds to a computer program designed to run on a desktop or laptop computer, typically with a graphical user interface (GUI)"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Desktop App"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DigitalSolutionApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DigitalSolutionApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Digital Solution Component ABB is an Application Component that enables the encapsulation of a functionality provided by an Interoperable European Solution."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Digital Solution (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DigitalSolutionApplicationService a skos:Concept ;
+    dcterms:identifier eira:DigitalSolutionApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Digital Solution ABB is an Application Service that enables the implementation of public digital services or exposes an application behaviour."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Digital Solution (ApplicationService)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:DigitalWorkplaceApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:DigitalWorkplaceApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Digital Workplace ABB is an Application Component that enables the implementation of the procedures to freely collaborate independently from the location and boundaries while maintaining high-security standards and increasing productivity and efficiency."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Digital Workplace (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:E-ArchivingApplicationService a skos:Concept ;
+    dcterms:identifier eira:E-ArchivingApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "e-Archiving ABB is an Application Service enabling the permanent or long-term storage of selected (by an authority) electronic documents or information for preservation purposes like their enduring research value and memory aid."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "e-Archiving (ApplicationService)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:EuropeanLegalActRequirement a skos:Concept ;
+    dcterms:identifier eira:EuropeanLegalActRequirement ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/LegalView> ;
+    skos:definition "European Legal Act ABB is a Requirement enabling the adoption of laws by the Institutions of the European Union in order to exercise the powers given to them by the EU Treaties. They come in five forms: regulations, directives, decisions, recommendations and opinions."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "European Legal Act"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:EventManagerTechnologyService a skos:Concept ;
+    dcterms:identifier eira:EventManagerTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Event Manager ABB is a Technology Service that implements the behaviour of collecting, analyzing, and responding to events or alerts generated by various digital platforms, including servers, applications, network devices, and security appliances"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Event Manager"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:IdentityManagementApplicationService a skos:Concept ;
+    dcterms:identifier eira:IdentityManagementApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Identity Management ABB is an Application Service that enables the set of processes, policies and technologies used to manage and secure digital entities of individuals, devices and applications."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Identity management"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:IdentityProviderTechnologyService a skos:Concept ;
+    dcterms:identifier eira:IdentityProviderTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Identity provider ABB is a Technology Service that enables the authentication of users and provides them with a secure means of accessing online resources and applications"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Identity Provider"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:InteroperabilityFrameworkBusinessObject a skos:Concept ;
+    dcterms:identifier eira:InteroperabilityFrameworkBusinessObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/OrganisationalView> ;
+    skos:definition "Interoperability Framework ABB is a Business Object that enables interoperability to organisations that wish to collaborate towards the joint delivery of public services. Within its scope of applicability, it specifies a set of common elements such as vocabulary, concepts, principles, guidelines, and recommendations."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Interoperability Framework"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:InteroperabilitySpecificationContract a skos:Concept ;
+    dcterms:identifier eira:InteroperabilitySpecificationContract ;
+    skos:definition "Interoperability Specification ABB is a Contract with most detail possible level of granularity on an EIRA SBB, formulated as an agreed normative statement in design terms on a legal, organisational, semantic, or technical attribute of an European Public Service. It can refer to existing standards or specifications"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Interoperability Specification"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:KnowledgeDiscoveryApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:KnowledgeDiscoveryApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Knowledge Discovery ABB is an Application Component that enables the implementation of processes where a lot of data manipulation tools with different characteristics have to be used together to reach the goal of previously unknown, potentially useful information extraction."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Knowledge Discovery (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:KnowledgeTriplestoreDataObject a skos:Concept ;
+    dcterms:identifier eira:KnowledgeTriplestoreDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Knowledge Triplestore ABB is a Data Object that enables storage, management and retrieval of data in the form of triples, data entities composed of subject-predicate-object."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Knowledge Triplestore"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:LinkedDataEventStreamRepresentation a skos:Concept ;
+    dcterms:identifier eira:LinkedDataEventStreamRepresentation ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Linked Data Event Stream ABB is a Representation of immutable objects that can be publish, consumed and processing in real-time according to the Linked Data principles."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Linked Data Event Stream"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:MetadataManagementApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:MetadataManagementApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Metadata Management ABB is an Application Component that enables the implementation of components for the i) creation, ii) storage, iii) categorisation and iv) retrieval of metadata."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Metadata Management (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:NoSQLDatabaseManagerTechnologyService a skos:Concept ;
+    dcterms:identifier eira:NoSQLDatabaseManagerTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "NoSQL Database Manager ABB is a Technology Service that enables the behaviour of a system that provides access to non-relational databases."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "NoSQL Database Manager"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:Non-bindingInstrumentRequirement a skos:Concept ;
+    dcterms:identifier eira:Non-bindingInstrumentRequirement ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/LegalView> ;
+    skos:definition "Non-binding Instrument ABB is a Requirement, involving no obligation, which are available to the European institutions to carry out their tasks."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Non-binding Instrument"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ObservabilityApplicationService a skos:Concept ;
+    dcterms:identifier eira:ObservabilityApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "An Observability Application Service provides capabilities to expose, collect, correlate, and analyse telemetry data generated by applications in order to assess their behaviour, performance, health, and reliability at runtime. The service enables consumers (e.g. operations teams, support services, automated management components) to gain actionable insights into application behaviour by using externally observable signals such as metrics, logs, traces, and events, without requiring direct access to internal application state. Within the European Interoperability Reference Architecture (EIRA), the Observability Application Service supports proactive monitoring, troubleshooting, optimisation, and reliability management of Digital Public Services by enabling interoperable access to application-level telemetry and diagnostics information."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Observability (ApplicationService)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:OntologiesCatalogueDataObject a skos:Concept ;
+    dcterms:identifier eira:OntologiesCatalogueDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Ontologies Catalogue ABB is a Data Object aiming at indexing the collection of ontologies with comprehensiveness and trustiness value"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Ontologies Catalogue"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:OntologyDataObject a skos:Concept ;
+    dcterms:identifier eira:OntologyDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Ontology ABB is a Data object that is also referred to as ontology specification, is a a formal specification describing the concepts and relationships that can formally exist for an agent or a community of agents (e.g. domain experts). It encompasses a representation, formal naming, and definition of the categories, properties, and relations between the concepts, data, and entities that substantiate one, many, or all domains of discourse."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Ontology"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:OpenDataRepresentation a skos:Concept ;
+    dcterms:identifier eira:OpenDataRepresentation ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Open Data ABB is a Representation of the information collected, produced or paid for by the public bodies and made freely available for re-use for any purpose"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Open Data"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:OrchestrationApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:OrchestrationApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Orchestration ABB is an Application component that enables the coordination and management of the execution of multiple components or services within an application or system."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Orchestration (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:OrganisationalAgreementContract a skos:Concept ;
+    dcterms:identifier eira:OrganisationalAgreementContract ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/OrganisationalView> ;
+    skos:definition "Organisational Agreement ABB is a Contract enabling any agreement to which the Organisation or any Restricted Subsidiary is a party pursuant."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Organisational Agreement"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:PrivacyApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:PrivacyApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Privacy ABB is an Application Component that enables the implementation of functionalities such as storing, securing, anonymising, pseudonymising, rectifying and erasing personal data."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Privacy (ApplicationComponent)"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:RelationalDatabaseManagerTechnologyService a skos:Concept ;
+    dcterms:identifier eira:RelationalDatabaseManagerTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Relational Database Manager ABB is a Technology Service that implements the behaviour of a software system that provides access to and management of relational databases"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Relational Database Manager"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ReportingAndDashboardingTechnologyService a skos:Concept ;
+    dcterms:identifier eira:ReportingAndDashboardingTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Reporting and Dashboarding ABB is a technology service that presents, visualizes, and distributes  information derived from analytics and data to support monitoring, and decision-making by public administrations, businesses, and citizens."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Reporting and Dashboarding"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:SecurityFrameworkBusinessObject a skos:Concept ;
+    dcterms:identifier eira:SecurityFrameworkBusinessObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/OrganisationalView> ;
+    skos:definition "Security Framework ABB is a Business Object that enables the protection of various aspects of data, information and knowledge assets and the organizational resources handling them."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Security Framework"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:ServiceDiscoveryAndRegistryApplicationService a skos:Concept ;
+    dcterms:identifier eira:ServiceDiscoveryAndRegistryApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Service Discovery and Registry ABB is an Application Service that enables the process of automatically locating network services within distributed digital systems."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Service Discovery and Registry"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:SharedPlatformApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:SharedPlatformApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Shared Platform ABB is an Application Component supporting the reuse and efficiency, enabling organisations to leverage common sets of tools. his approach helps organizations optimize costs, improve resource utilisation, and foster innovation and collaboration. Shared Platforms facilitate better data management and exchange, provide scalability and flexibility, and help maintain consistency and compliance across different applications and services within the enterprise."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Shared Platform"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:SoftwareComponentsCatalogueDataObject a skos:Concept ;
+    dcterms:identifier eira:SoftwareComponentsCatalogueDataObject ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/SemanticView> ;
+    skos:definition "Software Components Catalogue ABB is a Data Object aiming to index information about collaborative spaces that offfers eGoverment solutions and best practices."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Software Components Catalogue"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:TelemetryTechnologyService a skos:Concept ;
+    dcterms:identifier eira:TelemetryTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Telemetry ABB is a Technology Service that enables the procedures to automatically measure and analyse information about public administration services and IT platforms to track performance and identify issues."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Telemetry"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:TrustServiceProvisioningApplicationComponent a skos:Concept ;
+    dcterms:identifier eira:TrustServiceProvisioningApplicationComponent ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "Trust Service Provisioning ABB is an Application Component that enables the creation, verification, or validation of electronic signatures, time stamps, seals, electronically registered delivery services, and certificates."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Trust Service Provisioning"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:VocabularyHubApplicationService a skos:Concept ;
+    dcterms:identifier eira:VocabularyHubApplicationService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Application> ;
+    skos:definition "The Vocabulary Hub is an IT concept that refers to a centralized repository or platform designed to store, manage, and provide access to a wide range of vocabularies or terminologies used in various domains. It serves as a comprehensive and standardized source of terms, definitions, and relationships between concepts, enabling efficient data integration, interoperability, and semantic understanding across different systems and applications."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Vocabulary Hub"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+eira:WebServerTechnologyService a skos:Concept ;
+    dcterms:identifier eira:WebServerTechnologyService ;
+    dcterms:isPartOf <http://data.europa.eu/dr8/view/TechnicalView-Infrastructure> ;
+    skos:definition "Web Server ABB is a Technology Service that implements the behaviour of a type of server software that handles HTTP (Hypertext Transfer Protocol) requests sent by clients, typically web browsers, and delivers web content back to the client in response"@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+    skos:prefLabel "Web Server"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-type> .
+
+<https://knowledgehub.ldt4ssc.eu/id/resource-type> a skos:ConceptScheme ;
+    dcterms:description "The EIRA 7.0.0 architecture building blocks LDT4SSC resources use. Any EIRA building block is valid; add it here when first used. dcterms:isPartOf gives the EIRA view, from which the interoperability level follows."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:source "EIRA 7.0.0, released 7 August 2026 (Interoperable Europe)" ;
+    dcterms:title "Resource type (EIRA 7.0.0, the building blocks in use)"@en ;
+    skos:hasTopConcept eira:APIGatewayTechnologyService,
+        eira:ApplicationPresentationEnablersGrouping,
+        eira:ArtificialIntelligenceApplicationComponent,
+        eira:AuthorisationApplicationService,
+        eira:ConformanceTestScenarioBusinessObject,
+        eira:ConformanceTestingApplicationComponent,
+        eira:ConformanceTestingApplicationService,
+        eira:ContainersManagerTechnologyService,
+        eira:ContainersOrchestratorTechnologyService,
+        eira:CredentialVerifierApplicationComponent,
+        eira:DataAnalyticsApplicationComponent,
+        eira:DataCatalogueManagementApplicationService,
+        eira:DataExchangeApplicationComponent,
+        eira:DataExchangeApplicationService,
+        eira:DataExtractionTransformationAndLoadingApplicationComponent,
+        eira:DataFormatDataObject,
+        eira:DataIntegrationApplicationService,
+        eira:DataManagementApplicationComponent,
+        eira:DataMappingDataObject,
+        eira:DataModelDataObject,
+        eira:DataPersistenceApplicationComponent,
+        eira:DataPolicyEngineApplicationService,
+        eira:DataQualityApplicationComponent,
+        eira:DataSpaceApplicationService,
+        eira:DataSpaceConnectorApplicationService,
+        eira:DatasetCatalogueDataObject,
+        eira:DatasetDataObject,
+        eira:DesktopAppBusinessInterface,
+        eira:DigitalSolutionApplicationComponent,
+        eira:DigitalSolutionApplicationService,
+        eira:DigitalWorkplaceApplicationComponent,
+        eira:E-ArchivingApplicationService,
+        eira:EuropeanLegalActRequirement,
+        eira:EventManagerTechnologyService,
+        eira:IdentityManagementApplicationService,
+        eira:IdentityProviderTechnologyService,
+        eira:InteroperabilityFrameworkBusinessObject,
+        eira:InteroperabilitySpecificationContract,
+        eira:KnowledgeDiscoveryApplicationComponent,
+        eira:KnowledgeTriplestoreDataObject,
+        eira:LinkedDataEventStreamRepresentation,
+        eira:MetadataManagementApplicationComponent,
+        eira:NoSQLDatabaseManagerTechnologyService,
+        eira:Non-bindingInstrumentRequirement,
+        eira:ObservabilityApplicationService,
+        eira:OntologiesCatalogueDataObject,
+        eira:OntologyDataObject,
+        eira:OpenDataRepresentation,
+        eira:OrchestrationApplicationComponent,
+        eira:OrganisationalAgreementContract,
+        eira:PrivacyApplicationComponent,
+        eira:RelationalDatabaseManagerTechnologyService,
+        eira:ReportingAndDashboardingTechnologyService,
+        eira:SecurityFrameworkBusinessObject,
+        eira:ServiceDiscoveryAndRegistryApplicationService,
+        eira:SharedPlatformApplicationComponent,
+        eira:SoftwareComponentsCatalogueDataObject,
+        eira:TelemetryTechnologyService,
+        eira:TrustServiceProvisioningApplicationComponent,
+        eira:VocabularyHubApplicationService,
+        eira:WebServerTechnologyService .
+

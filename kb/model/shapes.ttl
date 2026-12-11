@@ -1,0 +1,616 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ldt4ssc: <https://knowledgehub.ldt4ssc.eu/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://knowledgehub.ldt4ssc.eu/ns/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://knowledgehub.ldt4ssc.eu/ns/shapes> a owl:Ontology ;
+    dcterms:description "Which fields each entity uses, which are required (violation) or recommended (warning), and which values they take. Validate the merged graph of all records together with the lists in vocab/."@en ;
+    dcterms:title "LDT4SSC Knowledge Base shapes"@en ;
+    owl:versionInfo "2.0.0" .
+
+shp:Demonstrator a sh:NodeShape ;
+    rdfs:label "Demonstrator"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/demonstrator/[a-z0-9-]+$" ;
+    sh:property [ sh:class ldt4ssc:Pilot ;
+            sh:description "The larger thing it belongs to."@en ;
+            sh:maxCount 1 ;
+            sh:name "Part of"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:isPartOf ],
+        [ sh:message "dcat:theme: value not in the lists this entity uses (Building block, MIM)"@en ;
+            sh:name "Classification"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( shp:InBuildingBlock shp:InMim ) ;
+            sh:path dcat:theme ],
+        [ sh:description "The page where a reader finds out what it is. Other links go in the text."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Main link"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcat:landingPage ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it is, in our own words."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Description"@en ;
+            sh:path dcterms:description ],
+        [ sh:class adms:Asset ;
+            sh:description "The resources it uses. For a resource: what it needs to work."@en ;
+            sh:minCount 1 ;
+            sh:name "Uses"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:requires ;
+            sh:severity sh:Warning ],
+        [ sh:class ldt4ssc:UseCase ;
+            sh:description "What it is about: a pilot's or demonstrator's use cases; the standards a test or assessment checks."@en ;
+            sh:name "About"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:subject ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:datatype xsd:string ;
+            sh:description "The name it is known by."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Title"@en ;
+            sh:path dcterms:title ] ;
+    sh:targetClass ldt4ssc:Demonstrator .
+
+shp:GlossaryTerm a sh:NodeShape ;
+    rdfs:label "Glossary term"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/term/[a-z0-9-]+$" ;
+    sh:property [ sh:description "Records that explain it further: the resource, pilot or page."@en ;
+            sh:name "See also"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path rdfs:seeAlso ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it means."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Definition"@en ;
+            sh:path skos:definition ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:description "The term, written out in full. Takes the place of Title."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Term"@en ;
+            sh:path skos:prefLabel ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:datatype xsd:string ;
+            sh:description "Its abbreviations or other names."@en ;
+            sh:name "Abbreviation"@en ;
+            sh:path skos:altLabel ] ;
+    sh:targetClass ldt4ssc:GlossaryTerm .
+
+shp:HubPage a sh:NodeShape ;
+    rdfs:label "Hub page"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/page/[a-z0-9-]+$" ;
+    sh:property [ sh:description "Who it is for: technical or non-technical users, or one of the four user archetypes (each narrower than technical or non-technical)."@en ;
+            sh:name "Audience"@en ;
+            sh:node shp:InAudience ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:audience ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it is, in our own words."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Description"@en ;
+            sh:path dcterms:description ;
+            sh:severity sh:Warning ],
+        [ sh:message "dcat:theme: value not in the lists this entity uses (Work strand, Building block, Component)"@en ;
+            sh:name "Classification"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( shp:InWorkStrand shp:InBuildingBlock shp:InBlueprintComponent ) ;
+            sh:path dcat:theme ],
+        [ sh:datatype xsd:string ;
+            sh:description "The name it is known by."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Title"@en ;
+            sh:path dcterms:title ],
+        [ sh:class ldt4ssc:HubPage ;
+            sh:description "The larger thing it belongs to."@en ;
+            sh:maxCount 1 ;
+            sh:name "Part of"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:isPartOf ],
+        [ sh:description "The records the page presents."@en ;
+            sh:name "Presents"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcat:resource ] ;
+    sh:targetClass ldt4ssc:HubPage .
+
+shp:InResourceType a sh:NodeShape ;
+    rdfs:label "a value of the Resource type list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/resource-type> ;
+            sh:message "Not a value of the Resource type list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:OpenCall a sh:NodeShape ;
+    rdfs:label "Open call"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/open\\-call/[a-z0-9-]+$" ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "The name it is known by."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Title"@en ;
+            sh:path dcterms:title ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:message "dcat:theme: value not in the lists this entity uses (Work strand)"@en ;
+            sh:name "Classification"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( shp:InWorkStrand ) ;
+            sh:path dcat:theme ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it is, in our own words."@en ;
+            sh:maxCount 1 ;
+            sh:name "Description"@en ;
+            sh:path dcterms:description ] ;
+    sh:targetClass ldt4ssc:OpenCall .
+
+shp:Organisation a sh:NodeShape ;
+    rdfs:label "Organisation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/agent/[a-z0-9-]+$" ;
+    sh:property [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:datatype xsd:string ;
+            sh:description "The organisation's name. Takes the place of Title."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Name"@en ;
+            sh:path foaf:name ],
+        [ sh:datatype xsd:string ;
+            sh:description "Other names and spellings it appears under, such as in pilots' partner lists or source lists."@en ;
+            sh:name "Other names"@en ;
+            sh:path skos:altLabel ],
+        [ sh:description "Its website."@en ;
+            sh:maxCount 1 ;
+            sh:name "Homepage"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path foaf:homepage ] ;
+    sh:targetClass foaf:Organization .
+
+shp:Pilot a sh:NodeShape ;
+    rdfs:label "Pilot"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/pilot/[a-z0-9-]+$" ;
+    sh:property [ sh:class ldt4ssc:OpenCall ;
+            sh:description "The larger thing it belongs to."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Part of"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:isPartOf ],
+        [ sh:class foaf:Organization ;
+            sh:description "The organisations taking part, the pilot lead included."@en ;
+            sh:minCount 1 ;
+            sh:name "Partners"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:contributor ;
+            sh:severity sh:Warning ],
+        [ sh:description "Its source code repository."@en ;
+            sh:maxCount 1 ;
+            sh:name "Source code"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path doap:repository ],
+        [ sh:description "The cities where it runs."@en ;
+            sh:minCount 1 ;
+            sh:name "Places"@en ;
+            sh:node shp:InPlace ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:spatial ],
+        [ sh:class adms:Asset ;
+            sh:description "The resources it uses. For a resource: what it needs to work."@en ;
+            sh:minCount 1 ;
+            sh:name "Uses"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:requires ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:description "The name it is known by."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Title"@en ;
+            sh:path dcterms:title ],
+        [ sh:class ldt4ssc:UseCase ;
+            sh:description "What it is about: a pilot's or demonstrator's use cases; the standards a test or assessment checks."@en ;
+            sh:minCount 1 ;
+            sh:name "About"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:subject ;
+            sh:severity sh:Warning ],
+        [ sh:message "dcat:theme: value not in the lists this entity uses (Work strand, Building block, MIM)"@en ;
+            sh:name "Classification"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( shp:InWorkStrand shp:InBuildingBlock shp:InMim ) ;
+            sh:path dcat:theme ],
+        [ sh:description "The methodology stage the pilot is in now."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Stage"@en ;
+            sh:node shp:InStage ;
+            sh:nodeKind sh:IRI ;
+            sh:path ldt4ssc:stage ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it is, in our own words."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Description"@en ;
+            sh:path dcterms:description ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:description "Where a harvested record comes from: the file in the pilot's repository, at the commit it was read from, or the pilot registry."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Source"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:message "Work strand: at least one value expected"@en ;
+            sh:name "Work strand"@en ;
+            sh:path dcat:theme ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape shp:InWorkStrand ] ;
+    sh:targetClass ldt4ssc:Pilot .
+
+shp:PilotUpdate a sh:NodeShape ;
+    rdfs:label "Pilot update"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/update/[a-z0-9-]+/[a-z0-9-]+$" ;
+    sh:property [ sh:description "What kind of update it is."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Update type"@en ;
+            sh:node shp:InUpdateType ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:type ],
+        [ sh:message "Work strand: at least one value expected"@en ;
+            sh:name "Work strand"@en ;
+            sh:path dcat:theme ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape shp:InWorkStrand ],
+        [ sh:message "dcat:theme: value not in the lists this entity uses (Work strand)"@en ;
+            sh:name "Classification"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( shp:InWorkStrand ) ;
+            sh:path dcat:theme ],
+        [ sh:datatype xsd:string ;
+            sh:description "The name it is known by."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Title"@en ;
+            sh:path dcterms:title ],
+        [ sh:datatype xsd:date ;
+            sh:description "When it was published."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Date"@en ;
+            sh:path dcterms:issued ],
+        [ sh:datatype xsd:string ;
+            sh:description "Free topic words."@en ;
+            sh:name "Tags"@en ;
+            sh:path dcat:keyword ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:class ldt4ssc:Pilot ;
+            sh:description "The larger thing it belongs to."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Part of"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:isPartOf ],
+        [ sh:description "Who wrote it: name and organisation."@en ;
+            sh:minCount 1 ;
+            sh:name "Authors"@en ;
+            sh:node [ sh:property [ sh:minCount 1 ;
+                            sh:path foaf:name ] ] ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path dcterms:creator ] ;
+    sh:targetClass ldt4ssc:PilotUpdate .
+
+shp:Resource a sh:NodeShape ;
+    rdfs:label "Resource"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/resource/[a-z0-9-]+$" ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "The name it is known by."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Title"@en ;
+            sh:path dcterms:title ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it is, in our own words."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Description"@en ;
+            sh:path dcterms:description ],
+        [ sh:description "The larger thing it belongs to."@en ;
+            sh:maxCount 1 ;
+            sh:name "Part of"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( [ sh:class adms:Asset ] [ sh:class ldt4ssc:Pilot ] ) ;
+            sh:path dcterms:isPartOf ],
+        [ sh:description "Where a harvested record comes from: the file in the pilot's repository, at the commit it was read from, or the pilot registry."@en ;
+            sh:maxCount 1 ;
+            sh:name "Source"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:message "Work strand: at least one value expected"@en ;
+            sh:name "Work strand"@en ;
+            sh:path dcat:theme ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape shp:InWorkStrand ;
+            sh:severity sh:Warning ],
+        [ sh:description "What kind of resource it is: an EIRA 7.0.0 architecture building block, as ADMS-AP asks."@en ;
+            sh:maxCount 1 ;
+            sh:message "Resource type must be an EIRA building block address (http://data.europa.eu/dr8/…)"@en ;
+            sh:minCount 1 ;
+            sh:name "Resource type"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:type ;
+            sh:pattern "^http://data\\.europa\\.eu/dr8/[A-Za-z-]+$" ],
+        [ sh:message "dcat:theme: value not in the lists this entity uses (Work strand, Building block, Component, MIM)"@en ;
+            sh:name "Classification"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( shp:InWorkStrand shp:InBuildingBlock shp:InBlueprintComponent shp:InMim ) ;
+            sh:path dcat:theme ],
+        [ sh:class adms:Asset ;
+            sh:description "What it is about: a pilot's or demonstrator's use cases; the standards a test or assessment checks."@en ;
+            sh:name "About"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:subject ],
+        [ sh:class foaf:Organization ;
+            sh:description "Who publishes or maintains it."@en ;
+            sh:minCount 1 ;
+            sh:name "Publisher"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:publisher ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:description "Other names and spellings it appears under, such as in pilots' partner lists or source lists."@en ;
+            sh:name "Other names"@en ;
+            sh:path skos:altLabel ],
+        [ sh:description "Its source code repository."@en ;
+            sh:maxCount 1 ;
+            sh:name "Source code"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path doap:repository ],
+        [ sh:description "Who it is for: technical or non-technical users, or one of the four user archetypes (each narrower than technical or non-technical)."@en ;
+            sh:minCount 1 ;
+            sh:name "Audience"@en ;
+            sh:node shp:InAudience ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:audience ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:message "Building block: at least one value expected"@en ;
+            sh:name "Building block"@en ;
+            sh:path dcat:theme ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape shp:InBuildingBlock ;
+            sh:severity sh:Warning ],
+        [ sh:class adms:Asset ;
+            sh:description "The standards or specifications it implements."@en ;
+            sh:name "Implements"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:conformsTo ],
+        [ sh:description "The page where a reader finds out what it is. Other links go in the text."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Main link"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcat:landingPage ],
+        [ sh:class adms:Asset ;
+            sh:description "The resources it uses. For a resource: what it needs to work."@en ;
+            sh:name "Uses"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:requires ] ;
+    sh:targetClass adms:Asset .
+
+shp:TestResult a sh:NodeShape ;
+    rdfs:label "Test result"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/test\\-result/[a-z0-9-]+/[a-z0-9-]+$" ;
+    sh:property [ sh:description "Where a harvested record comes from: the file in the pilot's repository, at the commit it was read from, or the pilot registry."@en ;
+            sh:maxCount 1 ;
+            sh:name "Source"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:datatype xsd:date ;
+            sh:description "When the test ran."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Date"@en ;
+            sh:path ( earl:result dcterms:date ) ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it is, in our own words."@en ;
+            sh:maxCount 1 ;
+            sh:name "Description"@en ;
+            sh:path dcterms:description ],
+        [ sh:class ldt4ssc:Pilot ;
+            sh:description "The pilot that was tested."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Tested"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path earl:subject ],
+        [ sh:class adms:Asset ;
+            sh:description "The test, validator or assessment that produced the result."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Test used"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path earl:assertedBy ;
+            sh:severity sh:Warning ],
+        [ sh:class adms:Asset ;
+            sh:description "The standard or specification it was tested against."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Standard"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path earl:test ],
+        [ sh:description "Automatic (run by the Hub) or manual (reported by the pilot or a curator)."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Mode"@en ;
+            sh:node shp:InTestMode ;
+            sh:nodeKind sh:IRI ;
+            sh:path earl:mode ],
+        [ sh:description "Passed, failed, cannot tell, inapplicable or untested."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Outcome"@en ;
+            sh:node shp:InTestOutcome ;
+            sh:nodeKind sh:IRI ;
+            sh:path ( earl:result earl:outcome ) ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ] ;
+    sh:targetClass earl:Assertion .
+
+shp:UseCase a sh:NodeShape ;
+    rdfs:label "Use case"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgehub\\.ldt4ssc\\.eu/id/use\\-case/[a-z0-9-]+$" ;
+    sh:property [ sh:message "dcat:theme: value not in the lists this entity uses (Building block, Data theme)"@en ;
+            sh:name "Classification"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:or ( shp:InBuildingBlock shp:InDataTheme ) ;
+            sh:path dcat:theme ],
+        [ sh:datatype xsd:string ;
+            sh:description "The name it is known by."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Title"@en ;
+            sh:path dcterms:title ],
+        [ sh:class adms:Asset ;
+            sh:description "The resources it uses. For a resource: what it needs to work."@en ;
+            sh:name "Uses"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:requires ],
+        [ sh:description "Where a harvested record comes from: the file in the pilot's repository, at the commit it was read from, or the pilot registry."@en ;
+            sh:maxCount 1 ;
+            sh:name "Source"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:message "Data theme: at least one value expected"@en ;
+            sh:name "Data theme"@en ;
+            sh:path dcat:theme ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape shp:InDataTheme ;
+            sh:severity sh:Warning ],
+        [ sh:description "The records it mentions. Computed by the build from the links in its text, explicit or automatic; never written by hand, except a pilot update's related links."@en ;
+            sh:name "Mentions"@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:references ],
+        [ sh:datatype xsd:string ;
+            sh:description "One or two sentences on what it is, in our own words."@en ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "Description"@en ;
+            sh:path dcterms:description ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ldt4ssc:UseCase .
+
+shp:InPlace a sh:NodeShape ;
+    rdfs:label "a value of the Place list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/place> ;
+            sh:message "Not a value of the Place list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InStage a sh:NodeShape ;
+    rdfs:label "a value of the Stage list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/stage> ;
+            sh:message "Not a value of the Stage list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InTestMode a sh:NodeShape ;
+    rdfs:label "a value of the Test mode list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/test-mode> ;
+            sh:message "Not a value of the Test mode list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InTestOutcome a sh:NodeShape ;
+    rdfs:label "a value of the Test outcome list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/test-outcome> ;
+            sh:message "Not a value of the Test outcome list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InUpdateType a sh:NodeShape ;
+    rdfs:label "a value of the Update type list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/update-type> ;
+            sh:message "Not a value of the Update type list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InAudience a sh:NodeShape ;
+    rdfs:label "a value of the Audience list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/audience> ;
+            sh:message "Not a value of the Audience list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InBlueprintComponent a sh:NodeShape ;
+    rdfs:label "a value of the Blueprint component list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/component> ;
+            sh:message "Not a value of the Blueprint component list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InDataTheme a sh:NodeShape ;
+    rdfs:label "a value of the Data theme list"@en ;
+    sh:property [ sh:hasValue <http://publications.europa.eu/resource/authority/data-theme> ;
+            sh:message "Not a value of the Data theme list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InMim a sh:NodeShape ;
+    rdfs:label "a value of the MIM list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/mim> ;
+            sh:message "Not a value of the MIM list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InBuildingBlock a sh:NodeShape ;
+    rdfs:label "a value of the Building block list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/building-block> ;
+            sh:message "Not a value of the Building block list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InWorkStrand a sh:NodeShape ;
+    rdfs:label "a value of the Work strand list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/work-strand> ;
+            sh:message "Not a value of the Work strand list"@en ;
+            sh:path skos:inScheme ] .
+

@@ -1,0 +1,44 @@
+# Proposed additions to ALEX's pilot.yaml (pilot.yaml version 2).
+# Prepared by LDT4SSC from the pilot's PD1 deliverable and its focus areas. The pilot decides:
+# merge it into pilot.yaml (and set schema_version: 2), change it, or leave it out.
+# Ids such as res:postgis are Knowledge Base resources: https://knowledgehub.ldt4ssc.eu/resources_content/tech_resources/
+schema_version: 2
+use_cases:
+- title: Building energy retrofit prioritisation
+  data_themes:
+  - ENER
+- title: Climate action scenario simulation
+  data_themes:
+  - ENVI
+- title: Sustainable urban planning
+  data_themes:
+  - REGI
+uses:
+- resource: res:postgis
+  for: Stores the city’s GIS data, harmonised in ETL pipelines, alongside the 3D city models
+- resource: res:3dcitydb
+  for: Stores Helsinki’s CityGML building and tree models
+- resource: res:cityjson
+  for: Processing format for the 3D city models
+- resource: res:ogc-web-services
+  for: WFS access to Helsinki’s building data
+- resource: res:ogc-api-coverages
+  for: Raster access to harmonised European data through Location Europe
+- resource: res:stac
+  for: Catalogue of the data products ALEX creates
+- resource: res:geopackage
+  for: Exchange of PALM input data
+- resource: res:geotiff
+  for: Outputs of the PALM microclimate simulations
+- resource: res:netcdf
+  for: Outputs of the PALM microclimate simulations
+- resource: res:geoparquet
+  for: Exchange format for vector data
+- resource: res:inspire
+  for: Themes used to document datasets in the project catalogue
+- resource: res:prometheus-x-dataspace-connector
+  for: Connects Location Europe endpoints to data spaces
+- resource: res:palm
+  for: Microclimate simulations for Prague pilot areas
+- resource: res:city-energy-analyst
+  for: Neighbourhood energy simulations for Prague
