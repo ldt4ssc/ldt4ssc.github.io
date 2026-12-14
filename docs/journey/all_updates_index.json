@@ -2,6 +2,63 @@
   {
     "authors": [
       {
+        "name": "Jasna Veji\u0107",
+        "organisation": "AI-nergy"
+      },
+      {
+        "name": "Christos Papadopoulos",
+        "organisation": "Clockwork"
+      }
+    ],
+    "date": "2026-12-14",
+    "pilot_name": "PERFORM",
+    "pilot_page_url": "../journey/pilots/round2/perform/",
+    "short_name": "perform",
+    "slug": "2026-12-14-m3-deliverables-and-define-phase",
+    "summary": "PERFORM has reached another milestone with the submission of two key deliverables: PD3 - Pilot Scope and Architecture and PD5 - Communication, Dissemination and Exploitation.\n\nPD3 defines the technica",
+    "tags": [
+      "deliverables",
+      "architecture",
+      "interoperability",
+      "local-digital-twins"
+    ],
+    "title": "PERFORM completes its M3 deliverables and enters the Define phase",
+    "topics": [],
+    "type": "milestone",
+    "work_strand": "WS2",
+    "source": "repository",
+    "discussion": 17,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/17"
+  },
+  {
+    "authors": [
+      {
+        "name": "Kathleen Michl",
+        "organisation": "City of Ingolstadt"
+      }
+    ],
+    "date": "2026-12-11",
+    "pilot_name": "CivicTwinLab",
+    "pilot_page_url": "../journey/pilots/round2/civictwinlab/",
+    "short_name": "civictwinlab",
+    "slug": "2026-12-11-workshop-update",
+    "summary": "On 2 and 3 December 2026, a workshop was held as part of the CIVIC TWIN LAB project, bringing together representatives from the City of Ingolstadt\u2019s departments for Statistics, Climate Protection, Fir",
+    "tags": [
+      "stakeholder-engagement",
+      "mobility",
+      "regional-coordination"
+    ],
+    "title": "CIVIC TWIN LAB \u2013 Workshop to Refine Ingolstadt\u2019s Local Digital Twin",
+    "topics": [],
+    "type": "event",
+    "work_strand": "WS2",
+    "source": "repository",
+    "discussion": 16,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/16"
+  },
+  {
+    "authors": [
+      {
         "name": "Andr\u00e9s Juli\u00e1n",
         "organisation": "capillar IT"
       },

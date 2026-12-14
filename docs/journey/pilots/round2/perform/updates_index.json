@@ -10,6 +10,37 @@
         "organisation": "Clockwork"
       }
     ],
+    "date": "2026-12-14",
+    "pilot_name": "PERFORM",
+    "pilot_page_url": "../journey/pilots/round2/perform/",
+    "short_name": "perform",
+    "slug": "2026-12-14-m3-deliverables-and-define-phase",
+    "summary": "PERFORM has reached another milestone with the submission of two key deliverables: PD3 - Pilot Scope and Architecture and PD5 - Communication, Dissemination and Exploitation.\n\nPD3 defines the technica",
+    "tags": [
+      "deliverables",
+      "architecture",
+      "interoperability",
+      "local-digital-twins"
+    ],
+    "title": "PERFORM completes its M3 deliverables and enters the Define phase",
+    "topics": [],
+    "type": "milestone",
+    "work_strand": "WS2",
+    "source": "repository",
+    "discussion": 17,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/17"
+  },
+  {
+    "authors": [
+      {
+        "name": "Jasna Veji\u0107",
+        "organisation": "AI-nergy"
+      },
+      {
+        "name": "Christos Papadopoulos",
+        "organisation": "Clockwork"
+      }
+    ],
     "date": "2026-10-30",
     "pilot_name": "PERFORM",
     "pilot_page_url": "../journey/pilots/round2/perform/",

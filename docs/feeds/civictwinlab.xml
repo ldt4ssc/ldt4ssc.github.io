@@ -3,10 +3,17 @@
   <channel>
     <title>CivicTwinLab — LDT4SSC Updates</title>
     <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/civictwinlab/</link>
-    <description>A cross-sectoral civic digital twin integrating climate, infrastructure, and emergency management data to support evidence-based governance, disaster preparedness, and citizen transparency in two European cities.</description>
+    <description>CivicTwinLab develops interoperable Local Digital Twins for Ingolstadt and Zagreb, integrating fragmented urban data to address climate resilience, disaster management and urban-planning challenges. The pilot enables transparent, data-driven decision-making for public administrations, emergency services and citizens.</description>
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 02:58:38 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 13:10:50 +0000</lastBuildDate>
+    <item>
+      <title>CIVIC TWIN LAB – Workshop to Refine Ingolstadt’s Local Digital Twin</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/civictwinlab/#update=2026-12-11-workshop-update</link>
+      <description>On 2 and 3 December 2026, a workshop was held as part of the CIVIC TWIN LAB project, bringing together representatives from the City of Ingolstadt’s departments for Statistics, Climate Protection, Fir</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/civictwinlab/#update=2026-12-11-workshop-update</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
   </channel>
 </rss>
