@@ -125,6 +125,7 @@ extra_css:
   - css/feedback_widget.css
   - css/journey.css
   - css/guidance.css
+  - css/kb.css # Knowledge Base views: key facts, catalogue, Blueprint explorer, technical stack
 
 extra:
   social:
@@ -140,6 +141,10 @@ extra_javascript:
   - js/frame-escape.js # script to escape the frame for all external links
   - js/papaparse.min.js # CSV parser for the deliverables sheet (journey.js)
   - js/journey.js # pilot journey timeline and deliverables tracker
+  - js/kb_data.js # loads assets/kb/hub.json for the three Knowledge Base views below
+  - js/kb_catalogue.js # resource cards and filters (Technical and Non-technical Resources)
+  - js/kb_explorer.js # the Blueprint explorer
+  - js/kb_stack.js # a pilot's technical stack on its Journey page
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
 
 

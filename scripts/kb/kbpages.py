@@ -294,7 +294,9 @@ class Site:
     def record_page(self, r: Record) -> str:
         here = self.page_of(r.id)
         desc = r.fields.get("dcterms:description") or r.fields.get("skos:definition") or ""
-        out = [front_matter({"title": r.title, "description": one_line(desc) or None, "kb_tags": self.tags_of(r)}),
+        # The facts below list the same values as the tags; the tags still feed the listings under tags/.
+        out = [front_matter({"title": r.title, "description": one_line(desc) or None, "kb_tags": self.tags_of(r),
+                             "hide": ["tags"]}),
                f"# {r.title}\n"]
         if r.type == "ldt4ssc:GlossaryTerm" and r.values("skos:altLabel"):
             out.append(f'<div class="kb-meta" markdown>\n\n**Abbreviation:** '
@@ -359,7 +361,7 @@ class Site:
         if not rows:
             return ""
         body = "\n".join(f"{name}\n:   {value}\n" for name, value in rows)
-        return f'<div class="kb-meta" markdown>\n\n{body}\n</div>\n'
+        return f'<div class="kb-meta kb-facts" markdown>\n\n{body}\n</div>\n'
 
     def links_in_block(self, cid: str, here: str) -> str:
         sections = []
@@ -525,7 +527,7 @@ class Site:
                 ("Closest EIRA building blocks", self.links(self.d.comp_close.get(comp, [])) or "None"),
                 ("Recommended standards", self.links(rec) if rec else
                  "None yet, so pilots can reach adherence level 1 (covered) only. " + NO_STANDARD.get(comp, ""))]
-        out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in rows) + "\n</div>\n")
+        out.append('<div class="kb-meta kb-facts" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in rows) + "\n</div>\n")
         by_role = self.component_resources(comp)
         tabs = ['<div class="kb-meta" markdown>\n']
         for role, name in ROLES:
@@ -568,32 +570,21 @@ class Site:
         here = "blueprint/explorer/index.md"
         out = [front_matter({"title": "Blueprint explorer",
                              "description": "The components of the LDT4SSC Interoperability Blueprint, with the "
-                                            "methodologies, standards, tools and tests of the Knowledge Base for each."}),
+                                            "methodologies, standards, tools and tests of the Knowledge Base for each.",
+                             "hide": ["navigation", "toc"]}),   # the four columns need the width
                "# Blueprint explorer\n",
-               "The components of the [LDT4SSC Interoperability Blueprint](" + BLUEPRINT + ")'s technical "
-               "architecture, grouped by high-level component. Each card counts the Knowledge Base's resources for the "
-               "component, by role; open it for the resources themselves, the standards the Blueprint recommends, and "
-               "the tests that check them.\n"]
-        out.append('<div class="kb-meta" markdown>\n')
+               "Follow a technical building block of the [LDT4SSC Interoperability Blueprint](" + BLUEPRINT + ") to "
+               "the components that provide it, the specifications the Blueprint recommends for them, the Knowledge "
+               "Base resources that implement those specifications, and the tests that check them.\n"]
+        # docs/js/kb_explorer.js draws the explorer here; without JavaScript, the components by high-level component.
+        out.append('<div class="kb-explorer kb-meta" markdown>\n')
         groups = defaultdict(list)
         for c in self.d.components:
             groups[self.high_level.get(c, "")].append(c)
-        order = HIGH_LEVEL + sorted(set(groups) - set(HIGH_LEVEL))
-        short = {"role:methodology": "methodologies", "role:standard": "standards", "role:tool": "tools",
-                 "role:test": "tests"}
-        for hlc in order:
+        for hlc in HIGH_LEVEL + sorted(set(groups) - set(HIGH_LEVEL)):
             comps = sorted(groups.get(hlc, []), key=lambda c: self.label(c).lower())
-            if not comps:
-                continue
-            out.append(f'=== "{hlc or "Other"}"\n')
-            out.append('    <div class="grid cards" markdown>\n')
-            for c in comps:
-                by_role = self.component_resources(c)
-                counts = " · ".join(f"{len(by_role.get(r, []))} {short[r]}" for r, _ in ROLES)
-                rec = "" if self.d.recommends.get(c) else " · no recommended standard yet"
-                out.append(f"    -   **[{esc(self.label(c))}]({c})**\n\n        ---\n\n"
-                           f"        {self.definition.get(c, '')}\n\n        {counts}{rec}\n")
-            out.append("    </div>\n")
+            if comps:
+                out.append(f"**{esc(hlc or 'Other')}:** " + ", ".join(f"[{esc(self.label(c))}]({c})" for c in comps) + "\n")
         out.append("</div>\n")
         out.append("## Blueprint adherence of the pilots\n")
         out.append(LEGEND + "\n")
@@ -657,7 +648,8 @@ class Site:
         adh = self.d.adherence.get(pilot_id, {})
         counts = [sum(1 for a in adh.values() if a["level"] == n) for n in range(4)]
         link = rel(here, f"blueprint/adherence/{pilot_id[6:]}/index.md")
-        out = ['<div class="kb-meta" markdown>\n', LEGEND + "\n",
+        # docs/js/kb_stack.js draws the pilot's technical stack over this summary.
+        out = [f'<div class="kb-stack kb-meta" data-pilot="{pilot_id}" markdown>\n', LEGEND + "\n",
                f"Components by level: " + ", ".join(f"{LEVELS[n][0].lower()} {counts[n]}" for n in range(4)) + ".\n"]
         rows = self.adherence_rows(pilot_id, here, compact_table=True)
         if rows:
@@ -834,47 +826,87 @@ class Site:
     # -- markers on Hub pages ----------------------------------------------------------
 
     def catalogue(self, audience: str, here: str) -> str:
-        aud = f"aud:{audience}"
-        res = [r for r in self.resources if aud in r.values("dcterms:audience")]
-        bb_parent = {b: ps for b, ps in self.d.broader.items() if b.startswith("bb:")}
-        pillars = [b for b in self.scheme_of if b.startswith("bb:")
-                   and any(p in ("bb:technical", "bb:business-and-organisational") for p in bb_parent.get(b, []))]
-        tops = {"bb:technical": 0, "bb:business-and-organisational": 1 if audience == "technical" else -1}
+        """Marker kb:catalogue: docs/js/kb_catalogue.js draws the cards and filters here, from assets/kb/hub.json.
+        Without JavaScript, the facet listings stand in."""
+        n = sum(1 for r in self.resources if f"aud:{audience}" in r.values("dcterms:audience"))
+        return (f'<div class="kb-catalogue kb-meta" data-audience="{audience}" markdown>\n\n'
+                f"{n} resources. Browse them by facet: " +
+                " ".join(f"[{FACETS[f][0]}]({rel(here, f'tags/{f}/index.md')}){{ .md-button }}" for f in CATALOGUE_FACETS) +
+                f" or by component in the [Blueprint explorer]({rel(here, 'blueprint/explorer/index.md')}).\n\n</div>\n")
 
-        def pillar_of(b):
-            seen = b
-            while seen and seen not in pillars:
-                ps = bb_parent.get(seen, [])
-                seen = ps[0] if ps else None
-            return seen
-        sections = defaultdict(lambda: defaultdict(list))
-        for r in res:
-            bbs = [t for t in r.values("dcat:theme") if t.startswith("bb:")]
-            for b in bbs or [None]:
-                p = pillar_of(b) if b else None
-                sections[p][b if b != p else None].append(r.id)
-        pillar_order = sorted((p for p in sections if p), key=lambda p: (
-            tops.get(bb_parent.get(p, [None])[0], 2), self.label(p).lower())) + ([None] if None in sections else [])
-        out = ['<div class="kb-meta" markdown>\n',
-               f"{len(res)} resources, by pillar and building block of the Blueprint. Browse them by facet: " +
-               " ".join(f"[{FACETS[f][0]}]({rel(here, f'tags/{f}/index.md')}){{ .md-button }}"
-                        for f in CATALOGUE_FACETS) +
-               f" or by component in the [Blueprint explorer]({rel(here, 'blueprint/explorer/index.md')}).\n"]
-        for p in pillar_order:
-            out.append(f'=== "{self.label(p) if p else "No building block yet"}"\n')
-            groups = sections[p]
-            for b in sorted(groups, key=lambda b: (b is not None, self.label(b).lower() if b else "")):
-                heading = self.label(b) if b else ("General" if p else "Not classified yet")
-                out.append(f"    ### {heading}\n")
-                out.append("    | Resource | Type | Role | Publishers | Used by |\n    |---|---|---|---|---|")
-                for x in sorted(groups[b], key=lambda x: self.label(x).lower()):
-                    r = self.kb.by_id[x]
-                    out.append(f"    | {self.link(x)} | {self.links(r.values('dcterms:type'))} | "
-                               f"{self.link(self.d.role[x]) if self.d.role.get(x) else ''} | "
-                               f"{self.links(r.values('dcterms:publisher'))} | {self.used_by_pilots(x)} |")
-                out.append("")
-        out.append("</div>\n")
-        return "\n".join(out)
+    # -- data for the Hub's scripts (catalogue cards, Blueprint explorer, technical stack) ------------------
+
+    def url_of(self, cid: str) -> str | None:
+        """An id's page as a path from the site root, for the scripts: id/resource/postgis/."""
+        page = self.page_of(cid)
+        if page is None:
+            return None
+        path, _, frag = page.partition("#")
+        path = path[:-len("index.md")] if path.endswith("index.md") else path[:-3] + "/"
+        return path + ("#" + frag if frag else "")
+
+    def hub_data(self) -> dict:
+        """assets/kb/hub.json: what the catalogue, the explorer and the pilots' technical stack need."""
+        labels: dict[str, str] = {}
+
+        def ids(values):
+            out = [x for x in values if x]
+            for x in out:
+                labels.setdefault(x, self.label(x))
+            return out
+
+        bb_parent = {b: ps for b, ps in self.d.broader.items() if b.startswith("bb:")}
+        top = {"bb:technical", "bb:business-and-organisational"}
+        pillars = sorted({b for b in self.scheme_of if b.startswith("bb:") and set(bb_parent.get(b, [])) & top},
+                         key=lambda b: (bb_parent[b][0] != "bb:technical", self.label(b).lower()))
+        bbs = []
+        for b in sorted(self.scheme_of, key=lambda b: self.label(b).lower()):
+            parents = [p for p in bb_parent.get(b, []) if p in pillars]
+            if not b.startswith("bb:") or not parents:
+                continue
+            tiers = self.scope.get(b, "").split(":", 1)[1] if self.scope.get(b, "").startswith("Blueprint tiers") else ""
+            bbs.append({"id": b, "pillar": parents[0], "tiers": [t.strip() for t in tiers.split(",") if t.strip()],
+                        "def": self.definition.get(b, ""), "u": self.url_of(b)})
+        comps = []
+        for c in self.d.components:
+            comps.append({"id": c, "u": self.url_of(c), "def": self.definition.get(c, ""),
+                          "hlc": self.high_level.get(c, ""), "bbs": ids(self.d.comp_bbs.get(c, [])),
+                          "rec": ids(self.d.recommends.get(c, [])), "none": NO_STANDARD.get(c, "")})
+        used = defaultdict(list)
+        for p in self.pilots:
+            for x in self.d.pilot_resources(p):
+                used[x].append(p.id)
+        resources = []
+        for r in sorted(self.resources, key=lambda r: r.title.lower()):
+            themes = r.values("dcat:theme")
+            item = {"id": r.id, "t": r.title, "u": self.url_of(r.id),
+                    "d": one_line(r.fields.get("dcterms:description", ""), 240),
+                    "ty": ids([r.fields.get("dcterms:type", "")]), "ro": self.d.role.get(r.id) or "role:tool",
+                    "c": self.d.resource_components.get(r.id, []),
+                    "bb": ids([t for t in themes if t.startswith("bb:")]),
+                    "ws": ids([t for t in themes if t.startswith("ws:")]),
+                    "mim": ids([t for t in themes if t.startswith("mim:")]),
+                    "au": [a.split(":", 1)[1] for a in r.values("dcterms:audience")],
+                    "pub": ids(r.values("dcterms:publisher")), "p": used.get(r.id, []),
+                    "ct": ids(r.values("dcterms:conformsTo")), "sb": ids(r.values("dcterms:subject")),
+                    "lp": r.fields.get("dcat:landingPage") or "", "repo": r.fields.get("doap:repository") or ""}
+            if r.fields.get("dcterms:type") == "eira:ConformanceTestingApplicationService" and item["lp"]:
+                item["run"] = True
+            resources.append({k: v for k, v in item.items() if v not in ("", [], None)})
+        pilots = []
+        for p in self.pilots:
+            adh = {c: [a["level"], a["resources"], a["results"], a["failed"]]
+                   for c, a in self.d.adherence.get(p.id, {}).items() if a["level"] or a["failed"]}
+            for a in adh.values():
+                ids(a[1] + a[2])
+            pilots.append({"id": p.id, "t": p.title, "u": self.url_of(p.id), "adh": adh,
+                           "adhu": f"blueprint/adherence/{p.id[6:]}/"})
+        ids(pillars + [b["id"] for b in bbs] + self.d.components + [x for x, _ in ROLES])
+        labels.update({x: name for x, name in ROLES})
+        urls = {x: self.url_of(x) for x in labels if self.url_of(x)}
+        return {"hlc": HIGH_LEVEL, "levels": [LEVELS[n][0] for n in range(4)], "pillars": pillars, "bbs": bbs,
+                "components": comps, "resources": resources, "pilots": pilots, "labels": labels, "urls": urls,
+                "blueprint": BLUEPRINT}
 
     def pilot_directory(self, here: str) -> str:
         by_call = defaultdict(list)
@@ -995,7 +1027,8 @@ def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dic
     def lk(cid, text=None):
         return f"[{esc(text if text is not None else (kb.by_id[cid].title if cid in kb.by_id else kb.label(cid)))}]({cid})"
 
-    out = [front_matter({"title": p.title, "description": one_line(p.fields.get("dcterms:description"))},
+    out = [front_matter({"title": p.title, "description": one_line(p.fields.get("dcterms:description")),
+                         "hide": ["toc"]},   # the technical stack board needs the width
                         comment=f"# GENERATED by scripts/aggregate_pilots.py from kb/harvested/pilot/{slug}.md, "
                                 "pilot.json and the pilot's updates. Do not edit.\n"),
            f"# {p.title}\n"]
@@ -1030,7 +1063,7 @@ def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dic
         facts.append(("Contact", who.strip(", ")))
     if p.fields.get("doap:repository"):
         facts.append(("Repository", f"<{p.fields['doap:repository']}>"))
-    out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in facts) + "\n</div>\n")
+    out.append('<div class="kb-meta kb-facts" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in facts) + "\n</div>\n")
     text = _record_links_to_ids(kb, p).strip()
     if text:
         out.append(text + "\n")
@@ -1063,7 +1096,7 @@ def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dic
                    "\n\n</div>\n")
     else:
         out.append("None listed yet.\n")
-    out.append("## Blueprint adherence\n")
+    out.append("## Technical stack\n")
     out.append(f"<!-- kb:adherence {pid} -->\n")
     out.append("## Updates\n")
     out.append(f"[:material-rss: Subscribe via RSS]({rel(here, f'feeds/{slug}.xml')})\n"

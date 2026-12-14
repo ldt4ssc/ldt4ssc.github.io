@@ -5,7 +5,9 @@
      and tags for its facets; a pilot's id redirects to its Journey page;
    - a page per list at id/<list>/, with each value as a heading, and a page per Blueprint component;
    - the Glossary, the Blueprint explorer, an adherence page per pilot, the facet listings (tags/),
-     the removed records, the ontology (ns/), the Knowledge Base index (id/) and llms.txt.
+     the removed records, the ontology (ns/), the Knowledge Base index (id/) and llms.txt;
+   - assets/kb/hub.json, the data that docs/js/kb_*.js draw the catalogue, the explorer and the
+     pilots' technical stack from.
 2. Markers in Hub pages, replaced by generated Markdown: <!-- kb:catalogue audience=technical -->,
    <!-- kb:pilots -->, <!-- kb:updates --> and, on pilot pages, <!-- kb:adherence pilot:x -->.
 3. Links: a tree processor resolves ids as link targets ([PostGIS](res:postgis)) and records' relative
@@ -17,6 +19,7 @@ Settings in mkdocs.yml, under extra.kb: link_first_only, terms_first_only.
 
 from __future__ import annotations
 
+import json
 import logging
 import sys
 import time
@@ -133,6 +136,7 @@ def on_files(files, config):
                       ("context.jsonld", "context.jsonld"), ("update-context.jsonld", "update-context.jsonld")]:
         gen[f"ns/{name}"] = (kblib.MODEL / src).read_text(encoding="utf-8")
     gen["llms.txt"] = site.llms_txt()
+    gen["assets/kb/hub.json"] = json.dumps(site.hub_data(), ensure_ascii=False, separators=(",", ":"))
 
     for path, content in gen.items():
         if files.get_file_from_path(path):
