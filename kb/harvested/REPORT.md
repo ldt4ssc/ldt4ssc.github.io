@@ -5,14 +5,14 @@ source of truth: fix problems there (or in the profile, or the registry), not in
 
 | Pilot | Source | Errors | Unknown places | New partners | Unknown ids | To triage | SHACL |
 |---|---|---|---|---|---|---|---|
-| EUTwinLink | registry | 11 | 0 | 10 | 0 | 0 | 0 violations, 3 warnings |
+| EUTwinLink | registry | 11 | 0 | 10 | 0 | 0 | 0 violations, 13 warnings |
 | MUNICIPAL | repository `bbdfb4d` | 0 | 0 | 7 | 0 | 0 | 0 violations, 3 warnings |
-| UrbanIntelligence | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 3 warnings |
+| UrbanIntelligence | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 6 warnings |
 | ALEX | repository `ac64952` | 0 | 0 | 7 | 0 | 0 | 0 violations, 3 warnings |
-| GeoTwin-ELBG | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 2 warnings |
-| AquaGuard-Twin | registry | 7 | 0 | 6 | 0 | 0 | 0 violations, 2 warnings |
-| CITYRES | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 2 warnings |
-| CivicTwinLab | registry | 2 | 0 | 1 | 0 | 0 | 0 violations, 2 warnings |
+| GeoTwin-ELBG | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 5 warnings |
+| AquaGuard-Twin | registry | 7 | 0 | 6 | 0 | 0 | 0 violations, 8 warnings |
+| CITYRES | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 5 warnings |
+| CivicTwinLab | registry | 2 | 0 | 1 | 0 | 0 | 0 violations, 3 warnings |
 | NeWG+ | repository `9d31de6` | 0 | 0 | 6 | 0 | 0 | 0 violations, 3 warnings |
 | PERFORM | repository `f577564` | 0 | 0 | 9 | 0 | 0 | 0 violations, 3 warnings |
 
@@ -39,6 +39,16 @@ None.
     - kb/pilot-profiles/eu-twinlink.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Ayuntamiento de Cartagena; Almelo Energie; Ertico; iLabs Technologies; FHC Corp; Nunsys; iSHARE; LogiNex; University of the Aegean; HyEnSys
 - **SHACL and links** (from the build):
+    - Warning: `agent:almelo-energie` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:ayuntamiento-de-cartagena` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:ertico` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:fhc-corp` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:hyensys` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:ilabs-technologies` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:ishare-2` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:loginex` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:nunsys` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:university-of-the-aegean` foaf:homepage: Homepage: missing (recommended)
     - Warning: `usecase:eu-twinlink-low-emission-zones` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:eu-twinlink-positive-energy-districts` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:eu-twinlink-sustainable-travel-corridors` dcterms:description: Description: missing (recommended)
@@ -62,6 +72,9 @@ None.
     - kb/pilot-profiles/urbanintelligence.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): City of Kranj; Riko; 3fs
 - **SHACL and links** (from the build):
+    - Warning: `agent:3fs` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:city-of-kranj` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:riko` foaf:homepage: Homepage: missing (recommended)
     - Warning: `usecase:urbanintelligence-environmental-measure-scenario-analysis` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:urbanintelligence-predictive-traffic-event-planning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:urbanintelligence-traffic-environmental-data-sharing` dcterms:description: Description: missing (recommended)
@@ -85,6 +98,9 @@ None.
     - kb/pilot-profiles/geotwin-elbg.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Lioncode EE; Kavala Chamber of Commerce; Laboratory of Geoinformatics - AUTH (LabGeo)
 - **SHACL and links** (from the build):
+    - Warning: `agent:kavala-chamber-of-commerce` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:laboratory-of-geoinformatics-auth-labgeo` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:lioncode-ee` foaf:homepage: Homepage: missing (recommended)
     - Warning: `usecase:geotwin-elbg-environmental-policy-scenario-analysis` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:geotwin-elbg-predictive-air-quality-risk-assessment` dcterms:description: Description: missing (recommended)
 
@@ -101,6 +117,12 @@ None.
     - kb/pilot-profiles/aquaguard-twin.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Multiversal IKE; Lioncode; Union Code X Monoproso pi IKE; Progresso; International Hellenic University (IHU) -- Department of Science and Technology; Fundatia Magdalena Deijs
 - **SHACL and links** (from the build):
+    - Warning: `agent:fundatia-magdalena-deijs` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:international-hellenic-university-ihu-department-of-science` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:lioncode` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:multiversal-ike` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:progresso` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:union-code-x-monoproso-pi-ike` foaf:homepage: Homepage: missing (recommended)
     - Warning: `usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:aquaguard-twin-predictive-flood-risk-forecasting` dcterms:description: Description: missing (recommended)
 
@@ -114,6 +136,9 @@ None.
     - kb/pilot-profiles/cityres.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Municipality of Kočevje; VTC; Riko
 - **SHACL and links** (from the build):
+    - Warning: `agent:municipality-of-kocevje` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:riko` foaf:homepage: Homepage: missing (recommended)
+    - Warning: `agent:vtc` foaf:homepage: Homepage: missing (recommended)
     - Warning: `usecase:cityres-multi-hazard-early-warning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:cityres-resilience-impact-assessment-for-spatial-planning` dcterms:description: Description: missing (recommended)
 
@@ -125,6 +150,7 @@ None.
     - kb/pilot-profiles/civictwinlab.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Baral Geohaus - Geoconsulting AG
 - **SHACL and links** (from the build):
+    - Warning: `agent:baral-geohaus-geoconsulting-ag` foaf:homepage: Homepage: missing (recommended)
     - Warning: `usecase:civictwinlab-emergency-disaster-scenario-planning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:civictwinlab-public-climate-statistics-dashboard` dcterms:description: Description: missing (recommended)
 

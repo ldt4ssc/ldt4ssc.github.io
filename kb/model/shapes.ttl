@@ -193,11 +193,13 @@ shp:Organisation a sh:NodeShape ;
             sh:description "Other names and spellings it appears under, such as in pilots' partner lists or source lists."@en ;
             sh:name "Other names"@en ;
             sh:path skos:altLabel ],
-        [ sh:description "Its website."@en ;
+        [ sh:description "Its website. Recommended: only a person, an informal group or a joint publisher may have none."@en ;
             sh:maxCount 1 ;
+            sh:minCount 1 ;
             sh:name "Homepage"@en ;
             sh:nodeKind sh:IRI ;
-            sh:path foaf:homepage ] ;
+            sh:path foaf:homepage ;
+            sh:severity sh:Warning ] ;
     sh:targetClass foaf:Organization .
 
 shp:Pilot a sh:NodeShape ;

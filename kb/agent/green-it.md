@@ -1,6 +1,7 @@
 ---
 id: agent:green-it
 type: foaf:Organization
-foaf:name: Green.IT
+foaf:name: GreenIT.fr
 skos:altLabel: [Green.IT]
+foaf:homepage: https://www.greenit.fr/
 ---

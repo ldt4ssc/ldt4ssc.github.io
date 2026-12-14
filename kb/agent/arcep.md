@@ -2,5 +2,5 @@
 id: agent:arcep
 type: foaf:Organization
 foaf:name: Arcep
-skos:altLabel: [Arcep]
+foaf:homepage: https://www.arcep.fr/
 ---

@@ -827,7 +827,6 @@ class Linker:
                 key = _name_key(n)
                 owners.setdefault(key, set()).add(r.id)
                 spelled.setdefault(key, n)
-        self.ambiguous = {spelled[k]: sorted(v) for k, v in owners.items() if len(v) > 1}
         self.owners = owners   # every record with each name, ambiguous ones included (resolve_external)
         # Records by their own addresses, for external links (resolve_external).
         self.by_address: dict[str, set[str]] = {}
@@ -839,12 +838,28 @@ class Linker:
                         if isinstance(u, str) and u.startswith(("http://", "https://")):
                             self.by_address.setdefault(url_key(u), set()).add(r.id)
                             self.addresses.setdefault(r.id, set()).add(url_key(u))
-        self.names = {k: next(iter(v)) for k, v in owners.items() if len(v) == 1}
+        self.names = {k: rid for k, v in owners.items() if (rid := self._owner(v))}
+        self.ambiguous = {spelled[k]: sorted(v) for k, v in owners.items() if k not in self.names}
         alts = []
         for key in sorted(self.names, key=len, reverse=True):
             text = re.escape(spelled[key])
             alts.append(f"(?i:{text})" if key == key.lower() and key != key.upper() else text)   # any case, or as written
         self.regex = re.compile(r"(?<!\w)(?:" + "|".join(alts) + r")(?!\w)") if alts else None
+
+    def _owner(self, ids: set[str]) -> str | None:
+        """The record a name in running text stands for, when several records have it: a product over its
+        organisation ("KServe"), and a record over the glossary terms that point to it with rdfs:seeAlso
+        ("W3C", "ETSI"). Any other tie leaves the name unlinked."""
+        if len(ids) == 1:
+            return next(iter(ids))
+        records = [x for x in ids if not x.startswith("term:")]
+        terms = [x for x in ids if x.startswith("term:")]
+        if len(records) > 1:
+            assets = [x for x in records if self.kb.by_id[x].type == "adms:Asset"]
+            records = assets if len(assets) == 1 else records
+        if len(records) == 1 and all(records[0] in self.kb.by_id[t].values("rdfs:seeAlso") for t in terms):
+            return records[0]
+        return None
 
     def find_names(self, text: str):
         """(start, end, record id) for each name mentioned in a piece of plain text."""

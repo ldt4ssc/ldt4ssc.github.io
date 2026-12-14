@@ -2,5 +2,5 @@
 id: agent:ekitia
 type: foaf:Organization
 foaf:name: Ekitia
-skos:altLabel: [Ekitia]
+foaf:homepage: https://www.ekitia.fr/
 ---

@@ -2,5 +2,5 @@
 id: agent:fairlearn
 type: foaf:Organization
 foaf:name: Fairlearn community
-skos:altLabel: [Fairlearn Community]
+foaf:homepage: https://fairlearn.org/
 ---

@@ -78,7 +78,7 @@ Its `updates/` folder gives its updates. Version 1 files remain valid.
 | Entity | Fields |
 |---|---|
 | Resource | `dcterms:type` (an EIRA 7.0.0 building block), `dcterms:publisher`, `dcat:landingPage`, `dcterms:conformsTo` (implements), `doap:repository` |
-| Organisation | `foaf:homepage` |
+| Organisation | `foaf:homepage` (recommended: only a person, an informal group or a joint publisher may have none), `skos:altLabel` |
 | Pilot | `ldt4ssc:stage`, `dcterms:spatial` (`place:`), `dcterms:contributor` (partners), `doap:repository` |
 | Pilot update | `dcterms:type` (`utype:`), `dcterms:issued`, `dcterms:creator`, `dcat:keyword`, `dcterms:references` |
 | Hub page | `dcat:resource` (the records it presents) |
@@ -86,7 +86,7 @@ Its `updates/` folder gives its updates. Version 1 files remain valid.
 | Test result | `earl:subject` (the pilot), `earl:test` (the standard), `earl:assertedBy` (the test used), `earl:mode`, `earl:result` › `earl:outcome` and `dcterms:date` |
 | Glossary term | `skos:prefLabel`, `skos:altLabel` (abbreviations), `skos:definition`, `rdfs:seeAlso` |
 
-Two more fields: a resource may list its other names (`skos:altLabel`), so that mentions of them are linked. And every record gets `dcterms:references` (mentions), computed by the build.
+Two more fields: a resource or an organisation may list its other names (`skos:altLabel`), so that mentions of them are linked. An organisation known by an acronym is named "Full name (ACRONYM)", with the acronym and the full name as other names. Other names are names of that same organisation only: not a joint publisher line ("CERN, IETF, W3C, IANA"), a member list, a team or a product. They are also how the harvester recognises a pilot's partner, so a spelling a pilot uses belongs here. And every record gets `dcterms:references` (mentions), computed by the build.
 
 Which fields each entity requires is in `model/shapes.ttl`. The build stops on a violation of a required field and reports a missing recommended field as a warning. A `hub:` block holds settings for the Hub's scripts, such as a pilot's registered GitHub usernames; it is not part of the Knowledge Base.
 
@@ -101,6 +101,7 @@ Write each relation once, on the record it belongs to; the Hub shows the reverse
 **In a Hub page, link with the id as the target:** `[PostGIS](res:postgis)`, or `[](res:postgis)` to show the record's title.
 
 **Mentions by name are linked automatically.** At build time, a plain mention of a record's title or other name (`skos:altLabel`) becomes a link to its page (no card on hover; a glossary term shows its definition): its first mention in each section of a page, not counting the key facts. Glossary terms are highlighted once per page (both set in `mkdocs.yml`, `extra.kb`).
+- When several records share a name, a product wins over its organisation ("KServe"), and a record over a glossary term that points to it with `rdfs:seeAlso` ("W3C"). Any other shared name stays unlinked; `kb.py check-links --internal` lists them.
 - Every link, explicit or automatic, is recorded in the graph as a mention (`dcterms:references`), and shows on the record's page under "Mentioned in".
 - Glossary terms are highlighted the same way: a dotted underline, and their definition on hover.
 - External links to something the Knowledge Base has a record for lead to the record's page instead. This covers a link whose text is the record's name, or a link to the record's landing page, homepage or repository, as in `[SIMPL Open-Source Platform](https://code.europa.eu/simpl/simpl-open)`. If the link went somewhere else, such as a manual or an article, a small ↗ after it keeps the original link.

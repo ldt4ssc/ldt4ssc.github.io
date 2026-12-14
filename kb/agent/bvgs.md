@@ -1,6 +1,7 @@
 ---
 id: agent:bvgs
 type: foaf:Organization
-foaf:name: BVGS
-skos:altLabel: [BVGS]
+foaf:name: Bundesverband Green Software (BVGS)
+skos:altLabel: [BVGS, Bundesverband Green Software]
+foaf:homepage: https://www.bundesverband-green-software.de/
 ---

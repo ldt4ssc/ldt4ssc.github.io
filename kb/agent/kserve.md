@@ -2,5 +2,5 @@
 id: agent:kserve
 type: foaf:Organization
 foaf:name: KServe
-skos:altLabel: [KServe]
+foaf:homepage: https://kserve.github.io/website/
 ---

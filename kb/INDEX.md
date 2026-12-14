@@ -320,11 +320,11 @@ Resource: 284 · Organisation: 202 · Pilot: 10 · Use case: 25 · Demonstrator:
 | `agent:beta-gouv` | beta.gouv.fr | [kb/agent/beta-gouv.md](agent/beta-gouv.md) |
 | `agent:blender` | Blender Foundation | [kb/agent/blender.md](agent/blender.md) |
 | `agent:buildingsmart` | buildingSMART International | [kb/agent/buildingsmart.md](agent/buildingsmart.md) |
-| `agent:bvgs` | BVGS | [kb/agent/bvgs.md](agent/bvgs.md) |
+| `agent:bvgs` | Bundesverband Green Software (BVGS) | [kb/agent/bvgs.md](agent/bvgs.md) |
 | `agent:capillar-it` | capillar IT | [kb/harvested/agent/capillar-it.md](harvested/agent/capillar-it.md) |
 | `agent:cen-cenelec` | CEN / CENELEC | [kb/agent/cen-cenelec.md](agent/cen-cenelec.md) |
 | `agent:cerema` | Cerema | [kb/agent/cerema.md](agent/cerema.md) |
-| `agent:cern` | CERN | [kb/agent/cern.md](agent/cern.md) |
+| `agent:cern` | European Organization for Nuclear Research (CERN) | [kb/agent/cern.md](agent/cern.md) |
 | `agent:cesium` | Cesium GS Inc. | [kb/agent/cesium.md](agent/cesium.md) |
 | `agent:citcom-ai` | CitCom.ai | [kb/agent/citcom-ai.md](agent/citcom-ai.md) |
 | `agent:city-of-helsinki` | City of Helsinki | [kb/harvested/agent/city-of-helsinki.md](harvested/agent/city-of-helsinki.md) |
@@ -343,13 +343,13 @@ Resource: 284 · Organisation: 202 · Pilot: 10 · Use case: 25 · Demonstrator:
 | `agent:dinum` | French Interministerial Digital Office (DINUM) | [kb/agent/dinum.md](agent/dinum.md) |
 | `agent:dmlc` | XGBoost contributors (DMLC) | [kb/agent/dmlc.md](agent/dmlc.md) |
 | `agent:docker` | Docker Inc. | [kb/agent/docker.md](agent/docker.md) |
-| `agent:dome` | DOME project | [kb/agent/dome.md](agent/dome.md) |
-| `agent:ds4sscc` | DS4SSCC | [kb/agent/ds4sscc.md](agent/ds4sscc.md) |
+| `agent:dome` | Distributed Open Marketplace for Europe (DOME) | [kb/agent/dome.md](agent/dome.md) |
+| `agent:ds4sscc` | Data Space for Smart and Sustainable Cities and Communities (DS4SSCC) | [kb/agent/ds4sscc.md](agent/ds4sscc.md) |
 | `agent:dssc` | Data Spaces Support Centre (DSSC) | [kb/agent/dssc.md](agent/dssc.md) |
 | `agent:duckdb` | DuckDB Foundation | [kb/agent/duckdb.md](agent/duckdb.md) |
-| `agent:duet` | DUET | [kb/agent/duet.md](agent/duet.md) |
+| `agent:duet` | Digital Urban European Twins (DUET) | [kb/agent/duet.md](agent/duet.md) |
 | `agent:eclipse` | Eclipse Foundation | [kb/agent/eclipse.md](agent/eclipse.md) |
-| `agent:ecui` | European Citiverse Uniting for Inclusiveness | [kb/agent/ecui.md](agent/ecui.md) |
+| `agent:ecui` | European Citiverses Uniting for Inclusiveness (CU) | [kb/agent/ecui.md](agent/ecui.md) |
 | `agent:edinburgh` | University of Edinburgh | [kb/agent/edinburgh.md](agent/edinburgh.md) |
 | `agent:eea` | European Environment Agency (EEA) | [kb/agent/eea.md](agent/eea.md) |
 | `agent:egm` | EGM | [kb/agent/egm.md](agent/egm.md) |
@@ -360,7 +360,7 @@ Resource: 284 · Organisation: 202 · Pilot: 10 · Use case: 25 · Demonstrator:
 | `agent:ertico` | Ertico | [kb/harvested/agent/ertico.md](harvested/agent/ertico.md) |
 | `agent:estonia` | Estonian Government | [kb/agent/estonia.md](agent/estonia.md) |
 | `agent:eth-zurich` | ETH Zurich | [kb/agent/eth-zurich.md](agent/eth-zurich.md) |
-| `agent:etsi` | ETSI | [kb/agent/etsi.md](agent/etsi.md) |
+| `agent:etsi` | European Telecommunications Standards Institute (ETSI) | [kb/agent/etsi.md](agent/etsi.md) |
 | `agent:eu-ldt-toolbox` | EU LDT Toolbox | [kb/agent/eu-ldt-toolbox.md](agent/eu-ldt-toolbox.md) |
 | `agent:european-commission` | European Commission | [kb/agent/european-commission.md](agent/european-commission.md) |
 | `agent:european-parliament` | European Parliament (AIDA committee) | [kb/agent/european-parliament.md](agent/european-parliament.md) |
@@ -377,18 +377,18 @@ Resource: 284 · Organisation: 202 · Pilot: 10 · Use case: 25 · Demonstrator:
 | `agent:godot` | Godot Foundation | [kb/agent/godot.md](agent/godot.md) |
 | `agent:google` | Google LLC | [kb/agent/google.md](agent/google.md) |
 | `agent:grafana` | Grafana Labs | [kb/agent/grafana.md](agent/grafana.md) |
-| `agent:green-it` | Green.IT | [kb/agent/green-it.md](agent/green-it.md) |
+| `agent:green-it` | GreenIT.fr | [kb/agent/green-it.md](agent/green-it.md) |
 | `agent:gvsig` | gvSIG Association | [kb/agent/gvsig.md](agent/gvsig.md) |
 | `agent:hub-france-ia` | Hub France IA | [kb/agent/hub-france-ia.md](agent/hub-france-ia.md) |
 | `agent:huggingface` | Hugging Face | [kb/agent/huggingface.md](agent/huggingface.md) |
 | `agent:hyensys` | HyEnSys | [kb/harvested/agent/hyensys.md](harvested/agent/hyensys.md) |
 | `agent:idlab` | IDLab (Ghent University – imec) | [kb/agent/idlab.md](agent/idlab.md) |
 | `agent:idsa` | International Data Spaces Association (IDSA) | [kb/agent/idsa.md](agent/idsa.md) |
-| `agent:ietf` | IETF | [kb/agent/ietf.md](agent/ietf.md) |
+| `agent:ietf` | Internet Engineering Task Force (IETF) | [kb/agent/ietf.md](agent/ietf.md) |
 | `agent:ilabs-technologies` | iLabs Technologies | [kb/harvested/agent/ilabs-technologies.md](harvested/agent/ilabs-technologies.md) |
 | `agent:institute-of-computer-science-of-the-czech-academy-of-scienc` | Institute of Computer Science of the Czech Academy of Sciences | [kb/harvested/agent/institute-of-computer-science-of-the-czech-academy-of-scienc.md](harvested/agent/institute-of-computer-science-of-the-czech-academy-of-scienc.md) |
 | `agent:international-hellenic-university-ihu-department-of-science` | International Hellenic University (IHU) -- Department of Science and Technology | [kb/harvested/agent/international-hellenic-university-ihu-department-of-science.md](harvested/agent/international-hellenic-university-ihu-department-of-science.md) |
-| `agent:iscpif` | CNRS Institut des Systèmes Complexes | [kb/agent/iscpif.md](agent/iscpif.md) |
+| `agent:iscpif` | Institut des Systèmes Complexes de Paris Île-de-France (ISC-PIF) | [kb/agent/iscpif.md](agent/iscpif.md) |
 | `agent:ishare` | iSHARE Foundation | [kb/agent/ishare.md](agent/ishare.md) |
 | `agent:ishare-2` | iSHARE | [kb/harvested/agent/ishare-2.md](harvested/agent/ishare-2.md) |
 | `agent:iso-iec` | ISO / IEC | [kb/agent/iso-iec.md](agent/iso-iec.md) |
@@ -435,7 +435,7 @@ Resource: 284 · Organisation: 202 · Pilot: 10 · Use case: 25 · Demonstrator:
 | `agent:oasis` | OASIS Open | [kb/agent/oasis.md](agent/oasis.md) |
 | `agent:observable` | Observable | [kb/agent/observable.md](agent/observable.md) |
 | `agent:odins` | OdinS | [kb/harvested/agent/odins.md](harvested/agent/odins.md) |
-| `agent:oecd` | OECD | [kb/agent/oecd.md](agent/oecd.md) |
+| `agent:oecd` | Organisation for Economic Co-operation and Development (OECD) | [kb/agent/oecd.md](agent/oecd.md) |
 | `agent:oeg-upm` | Ontology Engineering Group (UPM) | [kb/agent/oeg-upm.md](agent/oeg-upm.md) |
 | `agent:oeko-institut` | Öko-Institut e.V. | [kb/agent/oeko-institut.md](agent/oeko-institut.md) |
 | `agent:ogc` | Open Geospatial Consortium (OGC) | [kb/agent/ogc.md](agent/ogc.md) |
@@ -478,7 +478,7 @@ Resource: 284 · Organisation: 202 · Pilot: 10 · Use case: 25 · Demonstrator:
 | `agent:technical-university-of-denmark` | Technical University of Denmark | [kb/harvested/agent/technical-university-of-denmark.md](harvested/agent/technical-university-of-denmark.md) |
 | `agent:the-open-group` | The Open Group | [kb/agent/the-open-group.md](agent/the-open-group.md) |
 | `agent:tm-forum` | TM Forum | [kb/agent/tm-forum.md](agent/tm-forum.md) |
-| `agent:tno` | TNO | [kb/agent/tno.md](agent/tno.md) |
+| `agent:tno` | Netherlands Organisation for Applied Scientific Research (TNO) | [kb/agent/tno.md](agent/tno.md) |
 | `agent:treeverse` | Treeverse (lakeFS) | [kb/agent/treeverse.md](agent/treeverse.md) |
 | `agent:trino` | Trino Software Foundation | [kb/agent/trino.md](agent/trino.md) |
 | `agent:uber` | Uber Technologies (H3 project) | [kb/agent/uber.md](agent/uber.md) |
@@ -492,11 +492,11 @@ Resource: 284 · Organisation: 202 · Pilot: 10 · Use case: 25 · Demonstrator:
 | `agent:university-of-cyprus` | University of Cyprus | [kb/harvested/agent/university-of-cyprus.md](harvested/agent/university-of-cyprus.md) |
 | `agent:university-of-the-aegean` | University of the Aegean | [kb/harvested/agent/university-of-the-aegean.md](harvested/agent/university-of-the-aegean.md) |
 | `agent:university-of-twente` | University of Twente | [kb/agent/university-of-twente.md](agent/university-of-twente.md) |
-| `agent:uwk` | University for Continuing Education Krems | [kb/agent/uwk.md](agent/uwk.md) |
+| `agent:uwk` | University for Continuing Education Krems (UWK) | [kb/agent/uwk.md](agent/uwk.md) |
 | `agent:visgl` | vis.gl | [kb/agent/visgl.md](agent/visgl.md) |
 | `agent:visions` | Visions | [kb/harvested/agent/visions.md](harvested/agent/visions.md) |
 | `agent:vtc` | VTC | [kb/harvested/agent/vtc.md](harvested/agent/vtc.md) |
-| `agent:w3c` | W3C | [kb/agent/w3c.md](agent/w3c.md) |
+| `agent:w3c` | World Wide Web Consortium (W3C) | [kb/agent/w3c.md](agent/w3c.md) |
 | `agent:whylabs` | WhyLabs | [kb/agent/whylabs.md](agent/whylabs.md) |
 | `agent:x-cite` | X-Cite | [kb/agent/x-cite.md](agent/x-cite.md) |
 
