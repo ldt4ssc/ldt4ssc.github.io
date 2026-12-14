@@ -357,6 +357,17 @@ def cmd_check(args) -> int:
         for p in problems:
             say(f"kb/blueprint-tools.csv line {n} ({row['tool']}): {p}")
         curated += len(problems)
+    # kb/pilot-uses.csv: known pilots and resources, a source for each row.
+    for n, row in enumerate(kblib.pilot_uses(), start=2):
+        problems = [] if kb.by_id.get(row["pilot"]) is not None and kb.by_id[row["pilot"]].type == "ldt4ssc:Pilot" \
+            else [f"no pilot {row['pilot']}"]
+        if row["resource"] not in kb.by_id:
+            problems.append(f"no record {row['resource']}")
+        if not (row.get("source") or "").strip():
+            problems.append("no source")
+        for p in problems:
+            say(f"kb/pilot-uses.csv line {n} ({row['pilot']}, {row['resource']}): {p}")
+        curated += len(problems)
     say("\nOK" if not curated else f"\n{curated} problems in curated records.")
     return 1 if curated else 0
 

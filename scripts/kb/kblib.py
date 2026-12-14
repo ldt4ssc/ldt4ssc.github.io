@@ -430,6 +430,11 @@ def records_graph(kb: KnowledgeBase):
     if kb.updates:
         upd = [jsonld_node(r) for r in kb.updates]
         g.parse(data=json.dumps({"@context": update_context()["@context"], "@graph": upd}), format="json-ld")
+    # What pilots use, as the KB editors record it (kb/pilot-uses.csv): the pilots' dcterms:requires.
+    from rdflib.namespace import DCTERMS
+    for row in pilot_uses():
+        if row["pilot"] in kb.by_id and row["resource"] in kb.by_id:
+            g.add((_iri(row["pilot"]), DCTERMS.requires, _iri(row["resource"])))
     bind_prefixes(g)
     return g
 
@@ -591,6 +596,24 @@ def blueprint_tools() -> tuple[dict, ...]:
 
 
 # ---------------------------------------------------------------------------
+# What pilots use
+# ---------------------------------------------------------------------------
+
+PILOT_USES = KB / "pilot-uses.csv"
+
+
+@lru_cache(maxsize=1)
+def pilot_uses() -> tuple[dict, ...]:
+    """The resources each pilot uses, as the KB editors record them from the pilots' deliverables
+    (kb/pilot-uses.csv): pilot, resource, what for, and the deliverable it comes from."""
+    import csv
+    if not PILOT_USES.exists():
+        return ()
+    with open(PILOT_USES, encoding="utf-8", newline="") as f:
+        return tuple(row for row in csv.DictReader(f) if row.get("pilot") and row.get("resource"))
+
+
+# ---------------------------------------------------------------------------
 # What is derived
 # ---------------------------------------------------------------------------
 
@@ -603,10 +626,15 @@ class Derived:
         self.kb = kb
         v = kb.vocab
         resources = [r for r in kb.records if r.type == "adms:Asset"]
+        # What pilots use: what the editors record from their deliverables, plus anything a pilot.yaml lists.
+        self.pilot_uses: dict[str, list[str]] = {}
+        for row in pilot_uses():
+            self.pilot_uses.setdefault(row["pilot"], []).append(row["resource"])
         self.used_by: dict[str, list[str]] = {}
         for r in kb.records:
-            for target in r.values("dcterms:requires"):
-                self.used_by.setdefault(target, []).append(r.id)
+            for target in r.values("dcterms:requires") + self.pilot_uses.get(r.id, []):
+                if r.id not in self.used_by.get(target, []):
+                    self.used_by.setdefault(target, []).append(r.id)
 
         # Roles: the collection of resource-type.ttl that holds the resource's type.
         self.role_of_type = {compact(str(m)): compact(str(c)) for c, m in v.subject_objects(SKOS.member)
@@ -675,7 +703,7 @@ class Derived:
 
     def pilot_resources(self, pilot: Record) -> list[str]:
         own = [r.id for r in self.kb.records if r.type == "adms:Asset" and r.fields.get("dcterms:isPartOf") == pilot.id]
-        return list(dict.fromkeys(pilot.values("dcterms:requires") + own))
+        return list(dict.fromkeys(self.pilot_uses.get(pilot.id, []) + pilot.values("dcterms:requires") + own))
 
     def latest_results(self, pilot_id: str) -> dict[str, Record]:
         """The latest test result per standard for a pilot."""

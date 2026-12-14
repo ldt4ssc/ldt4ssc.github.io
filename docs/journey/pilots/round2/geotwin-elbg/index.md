@@ -54,6 +54,29 @@ A zero-hardware cross-border digital twin leveraging Copernicus satellite data a
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [Apache Parquet](res:apache-parquet): CAMS products, rasters and station data
+- [CKAN](res:ckan): Data catalogue planned in the application, to be replaced by the platform’s own
+- [Copernicus](res:copernicus): CAMS forecasts through the Atmosphere Data Store, Sentinel-5P observations and the Copernicus elevation model
+- [EEA air quality data](res:eea-air-quality-data): Reference measurements to validate the air quality forecasts
+- [GeoServer](res:geoserver): WMS and WFS map services
+- [GeoTIFF and Cloud Optimized GeoTIFF](res:geotiff): CAMS products, rasters and station data
+- [INSPIRE](res:inspire): Facility data used when municipal layers are delayed
+- [NetCDF](res:netcdf): CAMS products, rasters and station data
+- [openEO](res:openeo): Retrieval and indexing of Sentinel data
+- [OpenStreetMap](res:openstreetmap): Road density for downscaling, and facility data when municipal layers are late
+- [PostGIS](res:postgis): Map layers and time series
+- [SpatioTemporal Asset Catalog (STAC)](res:stac): Retrieval and indexing of Sentinel data
+- [TimescaleDB](res:timescaledb): Map layers and time series
+- [UN/CEFACT Recommendation 20: codes for units of measure](res:uncefact-rec20): Unit codes for entity properties
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:geotwin-elbg -->

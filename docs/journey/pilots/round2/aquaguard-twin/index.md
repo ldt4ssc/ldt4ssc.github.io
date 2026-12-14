@@ -54,6 +54,22 @@ A satellite-only, hardware-free cross-border Local Digital Twin using Copernicus
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [Copernicus](res:copernicus): Sentinel-1 and Sentinel-2 data from the Data Space Ecosystem; Emergency Management Service activations to validate flood risk outputs
+- [GeoTIFF and Cloud Optimized GeoTIFF](res:geotiff): Format of the satellite rasters
+- [LightGBM](res:lightgbm): Combines soil saturation and rain forecasts into a flood risk level
+- [OGC Web Services (WMS, WMTS, WFS, WCS)](res:ogc-web-services): WMS and WFS for the flood map layers
+- [Open-Meteo](res:open-meteo): ECMWF IFS weather forecasts, retrieved every six hours
+- [openEO](res:openeo): Scheduled search and processing of Sentinel data in the Copernicus Data Space Ecosystem
+- [SpatioTemporal Asset Catalog (STAC)](res:stac): Scheduled search and processing of Sentinel data in the Copernicus Data Space Ecosystem
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:aquaguard-twin -->

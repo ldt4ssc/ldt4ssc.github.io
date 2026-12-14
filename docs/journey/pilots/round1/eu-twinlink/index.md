@@ -54,6 +54,30 @@ EUTwinLink interconnects Local Digital Twins in Cartagena, Almelo, Hamburg (Port
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [CityJSON](res:cityjson): Exchange of Cartagena’s building data
+- [Decentralized Identity Interop Profile (DIIP)](res:diip): Wallet and credential interoperability for the Aruba use case
+- [DEMKit](res:demkit): Energy system models and simulations for the Aadorp positive energy district
+- [Docker Compose](res:docker-compose): Reproduces the whole hub-and-spoke set-up locally for development and end-to-end tests
+- [DOME search service](res:dome-search): Full-text discovery over the marketplace catalogue
+- [Elasticsearch](res:elasticsearch): Search engine behind the DOME search service
+- [Energy System Description Language (ESDL)](res:esdl): Energy system models and simulations for the Aadorp positive energy district
+- [Energy System Simulator (ESSIM)](res:essim): Energy system models and simulations for the Aadorp positive energy district
+- [EU Login](res:eu-login): End-user authentication for the marketplace
+- [FIWARE Business API Ecosystem (BAE)](res:fiware-bae): Order handling, inventory completion and request brokering
+- [FIWARE IoT Agent for UltraLight 2.0](res:fiware-iot-agent-ul): Ingestion of legacy IoT sensors in Cartagena
+- [INSPIRE](res:inspire): Geospatial data harmonisation
+- [NGINX](res:nginx): Ingress that exposes the internal integration instance on Kubernetes
+- [OGC API – Records](res:ogc-api-records): Federated geospatial catalogue
+- [OGC Web Services (WMS, WMTS, WFS, WCS)](res:ogc-web-services): WMS and WFS for geospatial layers
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverables, EUTwinLink interim report).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:eu-twinlink -->

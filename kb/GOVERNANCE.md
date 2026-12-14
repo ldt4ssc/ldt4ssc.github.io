@@ -12,7 +12,7 @@ This file covers four things:
 ## Principles
 
 1. **One home per record.** A record lives in one place, and everything else reads it from there.
-2. **Pilots own what they say about themselves.** A pilot's repository is the source of truth for its pilot record, use cases, the resources it uses, its assets, its test targets and results, and its updates. The Hub harvests these; it never edits them.
+2. **Pilots own what they say about themselves.** A pilot's repository is the source of truth for its pilot record, use cases, assets, test targets and results, and its updates. The Hub harvests these; it never edits them. What a pilot uses is the exception: KB editors record it from the pilot's deliverables, in `kb/pilot-uses.csv`.
 3. **Every change goes through Git.** That means a pull request, a review, and a history. There are no spreadsheets.
 4. **Machines check, people decide.** The build validates every change, and bots harvest, test and check links. Editors decide what goes in.
 5. **Neutral.** The Knowledge Base lists and describes; it does not rank or endorse. Commercial products are welcome on the same terms as open ones.
@@ -60,7 +60,7 @@ There are four routes. All of them end in a pull request that a KB editor approv
    - open a pull request: the build checks it, and a KB editor reviews it.
 3. **From a pilot.** When a pilot lists something under `uses:` that the Knowledge Base lacks (a name and a link instead of an id), the aggregator adds it to the harvest report.
    - The triage editor either creates the record, or maps it to an existing one and asks the pilot to use the id.
-4. **From a deliverable.** When a deliverable or a consolidation (D3.x, pilot deliverables) adds resources, an editor adds them in one pull request that names the deliverable.
+4. **From a deliverable.** When a deliverable or a consolidation (D3.x, pilot deliverables) adds resources, an editor adds them in one pull request that names the deliverable. The same goes for what a pilot uses: one row per resource in `kb/pilot-uses.csv`, with the deliverable in `source`.
 
 **Conflicts of interest:** an editor never approves a record for their own organisation's product. Another editor does.
 

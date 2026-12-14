@@ -60,6 +60,29 @@ An AI-powered Local Digital Twin initiative evolving existing urban platforms in
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [3D City Database (3DCityDB)](res:3dcitydb): Stores Helsinki’s CityGML building and tree models
+- [City Energy Analyst (CEA)](res:city-energy-analyst): Neighbourhood energy simulations for Prague
+- [CityJSON](res:cityjson): Processing format for the 3D city models
+- [GeoPackage](res:geopackage): Exchange of PALM input data
+- [GeoParquet](res:geoparquet): Exchange format for vector data
+- [GeoTIFF and Cloud Optimized GeoTIFF](res:geotiff): Outputs of the PALM microclimate simulations
+- [INSPIRE](res:inspire): Themes used to document datasets in the project catalogue
+- [NetCDF](res:netcdf): Outputs of the PALM microclimate simulations
+- [OGC API – Coverages](res:ogc-api-coverages): Raster access to harmonised European data through Location Europe
+- [OGC Web Services (WMS, WMTS, WFS, WCS)](res:ogc-web-services): WFS access to Helsinki’s building data
+- [PALM model system](res:palm): Microclimate simulations for Prague pilot areas
+- [PostGIS](res:postgis): Stores the city’s GIS data, harmonised in ETL pipelines, alongside the 3D city models
+- [Prometheus-X Dataspace Connector](res:prometheus-x-dataspace-connector): Connects Location Europe endpoints to data spaces
+- [SpatioTemporal Asset Catalog (STAC)](res:stac): Catalogue of the data products ALEX creates
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:alex -->

@@ -31,7 +31,6 @@ Each record is a Markdown file. Its fields are YAML front matter, and its text f
 
 - its description, places, partners and contact;
 - its use cases;
-- the resources it uses;
 - its assets;
 - the targets the Hub may test, and the results of tests it ran elsewhere.
 
@@ -54,6 +53,8 @@ Its `updates/` folder gives its updates. Version 1 files remain valid.
   - partners not yet in the Knowledge Base.
 - Each harvested record carries `dcterms:source`: the file and commit it came from.
 - **Nobody edits `kb/harvested/` by hand.**
+
+**What a pilot uses** comes from its deliverables, not from its `pilot.yaml`. KB editors record it in `kb/pilot-uses.csv`, one row per resource: `pilot`, `resource` (ids), `for` (what the pilot uses it for, shown on its page) and `source` (the deliverable). It counts as the pilot's `dcterms:requires`: it shows on the pilot's page and the resource's "Used by", and counts for adherence. `python scripts/kb/kb.py check` checks the ids and that each row has a source.
 
 **A pilot without a repository** has a profile in `kb/pilot-profiles/<pilot>.yaml`, in the same format. KB editors keep it, agreed with the pilot. It is read only until the pilot registers a repository.
 

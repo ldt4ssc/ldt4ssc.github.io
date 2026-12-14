@@ -54,6 +54,22 @@ A federated Local Digital Twin pilot demonstrating that smaller municipalities c
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [Apache Parquet](res:apache-parquet): Preservation of larger time series
+- [GeoPackage](res:geopackage): Vector exchange and hazard maps
+- [GeoTIFF and Cloud Optimized GeoTIFF](res:geotiff): Vector exchange and hazard maps
+- [gvSIG Online](res:gvsig-online): Onda’s municipal geoportal for planning and infrastructure records
+- [OGC Web Services (WMS, WMTS, WFS, WCS)](res:ogc-web-services): WFS, WMS and WMTS from the cadastre and the municipal GIS
+- [PostGIS](res:postgis): Stores parcels, buildings, land use and planning geometries
+- [Zenodo](res:zenodo): Public preservation of approved datasets, models and documentation with persistent identifiers
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:cityres -->

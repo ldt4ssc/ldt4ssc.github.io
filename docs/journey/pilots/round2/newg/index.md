@@ -63,6 +63,16 @@ A two-scale digital twin pilot connecting a major wholesale food market in Madri
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [H3](res:h3): Aggregates sensor and logistics data into hexagons, so that exact locations are not shared
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:newg -->

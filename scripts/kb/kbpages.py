@@ -763,7 +763,7 @@ class Site:
             out += rows
             out.append("")
         else:
-            out.append("No component is covered yet: the pilot lists no resources it uses in its `pilot.yaml`.\n")
+            out.append("No component is covered yet: the Knowledge Base records no resources the pilot uses.\n")
         out.append(f"[:material-table: Adherence per component]({link})\n\n</div>\n")
         return "\n".join(out)
 
@@ -813,7 +813,8 @@ class Site:
                f"Every record page carries tags; this page lists the pages under each *{name}* tag. "
                f"[All facets](../index.md)\n\n")
         if not tags:
-            why = " Pilots list the resources they use under `uses` in their `pilot.yaml`." if facet == "pilot" else ""
+            why = (" The Knowledge Base editors record what each pilot uses from its deliverables, in "
+                   "`kb/pilot-uses.csv`." if facet == "pilot" else "")
             return out + f"No record carries a *{name}* tag yet.{why}\n"
         return out + f"<!-- material/tags {{ include: {json.dumps(tags, ensure_ascii=False)} }} -->\n"
 
@@ -1244,7 +1245,22 @@ def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dic
         else:
             out.append('<div class="kb-meta kb-chiprow" markdown>\n\n' + " ".join(lk(u, attrs="{ .kb-tag .kb-tag--usecase }") for u in ucs) + "\n\n</div>\n")
 
-    if text:   # "## Resources we use", with what each is for, and anything else the pilot wrote
+    # What the pilot uses: recorded by the KB editors from its deliverables (kb/pilot-uses.csv). A pilot.yaml that
+    # lists uses of its own adds a "## Resources we use" section to the harvested text; its ids join the list.
+    rows = [row for row in kblib.pilot_uses() if row["pilot"] == pid]
+    if rows:
+        text = re.sub(r"(?ms)^## Resources we use\n.*?(?=^## |\Z)", "", text).strip()
+        listed = {row["resource"] for row in rows}
+        extra = [x for x in p.values("dcterms:requires") if x not in listed]
+        out.append("## Resources it uses\n")
+        out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(
+            f"- {lk(row['resource'])}" + (f": {esc(row['for'].strip())}" if row.get("for", "").strip() else "")
+            for row in sorted(rows, key=lambda row: kb.label(row["resource"]).lower())) +
+            "".join(f"\n- {lk(x)}" for x in extra) + "\n\n</div>\n")
+        sources = ", ".join(dict.fromkeys(row["source"].strip() for row in rows if row.get("source", "").strip()))
+        out.append('<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot' + chr(39) +
+                   's deliverables' + (f" (source: {esc(sources)})" if sources else "") + '.</p>\n')
+    if text:   # anything else the pilot wrote, and "## Resources we use" if its pilot.yaml lists uses
         out.append(text + "\n")
     assets = sorted((r for r in kb.records if r.type == "adms:Asset" and r.fields.get("dcterms:isPartOf") == pid),
                     key=lambda r: r.title.lower())

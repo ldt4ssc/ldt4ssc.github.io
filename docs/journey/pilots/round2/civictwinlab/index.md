@@ -54,6 +54,17 @@ A cross-sectoral civic digital twin integrating climate, infrastructure, and eme
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [GeoTIFF and Cloud Optimized GeoTIFF](res:geotiff): Satellite data for Zagreb
+- [OGC Web Services (WMS, WMTS, WFS, WCS)](res:ogc-web-services): WMS layers for flood risk and satellite data
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:civictwinlab -->

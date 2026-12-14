@@ -63,6 +63,17 @@ The MUNICIPAL pilot demonstrates a networked ecosystem of Local Digital Twins ac
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [OGC Web Services (WMS, WMTS, WFS, WCS)](res:ogc-web-services): WMS and WFS for geospatial data
+- [Orion Context Broker (NGSI v2)](res:orion-context-broker): Context management in Murcia’s MiMurcia platform
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:municipal -->

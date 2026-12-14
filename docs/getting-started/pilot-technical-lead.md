@@ -69,7 +69,7 @@ dcat:resource:
 
 7. **Share what you learn.**
     - [Posting updates and contributing](../guidance_content/contributing.md).
-    - List the resources you use on your pilot record: `uses` in your `pilot.yaml` ([example](https://github.com/ldt4ssc/ldt4ssc.github.io/blob/main/kb/model/examples/pilot.yaml)).
+    - The resources you use show on your pilot page. The Knowledge Base editors record them from your deliverables.
     - Ask in [Peer exchange](https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/categories/peer-exchange).
 
 [:octicons-arrow-left-24: All journeys](index.md)

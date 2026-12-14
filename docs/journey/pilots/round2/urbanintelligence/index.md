@@ -54,6 +54,16 @@ A federated urban data space interconnecting two municipal Local Digital Twins t
 
 </div>
 
+## Resources it uses
+
+<div class="kb-meta" markdown>
+
+- [Apache Parquet](res:apache-parquet): Exchange of traffic and sensor data
+
+</div>
+
+<p class="kb-caption" markdown>Recorded by the Knowledge Base editors from the pilot's deliverables (source: PD1 deliverable).</p>
+
 ## Technical stack
 
 <!-- kb:adherence pilot:urbanintelligence -->
