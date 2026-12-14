@@ -86,7 +86,7 @@
     "round": "round1",
     "short_name": "eu-twinlink",
     "start_date": "2026-05-15",
-    "status": "EXPLORE",
+    "status": "IMPLEMENT",
     "work_strand": "WS1"
   },
   {
@@ -170,7 +170,7 @@
     "round": "round1",
     "short_name": "municipal",
     "start_date": "2026-05-14",
-    "status": "EXPLORE",
+    "status": "IMPLEMENT",
     "work_strand": "WS1",
     "schema_version": 1,
     "end_date": "2027-11-14",
@@ -452,7 +452,7 @@
     "round": "round2",
     "short_name": "aquaguard-twin",
     "start_date": "2026-09-15",
-    "status": "EXPLORE",
+    "status": "DEFINE",
     "work_strand": "WS2"
   },
   {
@@ -777,7 +777,7 @@
     "round": "round2",
     "short_name": "perform",
     "start_date": "2026-09-15",
-    "status": "EXPLORE",
+    "status": "DEFINE",
     "work_strand": "WS2",
     "schema_version": 1
   }
