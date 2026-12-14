@@ -10,6 +10,7 @@
      pilots' technical stack from.
 2. Markers in Hub pages, replaced by generated Markdown: <!-- kb:catalogue audience=technical -->,
    <!-- kb:pilots -->, <!-- kb:updates --> and, on pilot pages, <!-- kb:adherence pilot:x -->.
+   A pilot update's page gets its type, date, pilot and authors, and its comments (the update's Discussion).
 3. Links: a tree processor resolves ids as link targets ([PostGIS](res:postgis)) and records' relative
    links to record files, and links mentions of records and glossary terms by name, with a preview card.
    It uses kblib's matching code, as kb.py build does for the graph's dcterms:references.
@@ -152,4 +153,6 @@ def on_files(files, config):
 def on_page_markdown(markdown, page, config, files):
     if "<!-- kb:" in markdown:
         return STATE["site"].expand_markers(markdown, page.file.src_uri)
+    if kbpages.UPDATE_PAGE_RE.match(page.file.src_uri):   # a pilot update: header, comments, way back
+        return STATE["site"].update_page(markdown, page.meta, page.file.src_uri)
     return markdown

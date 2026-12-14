@@ -84,6 +84,8 @@ The MUNICIPAL pilot demonstrates a networked ecosystem of Local Digital Twins ac
 
 [:material-rss: Subscribe via RSS](../../../../feeds/municipal.xml)
 
+<div class="kb-updates" data-pilot="municipal" markdown>
+
 <div class="grid cards kb-meta" markdown>
 
 -   **[MUNICIPAL Project Kick-Off in Murcia](updates/2026-08-07-municipal-kickoff.md)**
@@ -91,6 +93,8 @@ The MUNICIPAL pilot demonstrates a networked ecosystem of Local Digital Twins ac
     2026-08-07 · event · Panagiotis Triantis
 
     The MUNICIPAL pilot project has officially launched following our kick-off meeting hosted by the City Council of Murcia on July 7th and 8th. The event brought together our consortium of seven partners
+
+</div>
 
 </div>
 

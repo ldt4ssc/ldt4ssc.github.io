@@ -83,6 +83,8 @@ A two-scale digital twin pilot connecting a major wholesale food market in Madri
 
 [:material-rss: Subscribe via RSS](../../../../feeds/newg.xml)
 
+<div class="kb-updates" data-pilot="newg" markdown>
+
 <div class="grid cards kb-meta" markdown>
 
 -   **[H3 Smart Mesh POC architecture and dynamic spatial-temporal granularity framework defined with Mines Paris - PSL](updates/2026-11-19-h3-smart-mesh-poc-and-dynamic-granularity-framework.md)**
@@ -120,6 +122,8 @@ A two-scale digital twin pilot connecting a major wholesale food market in Madri
     2026-08-31 · milestone · Fernando Álvarez García, Javier Esquillor, Andrés Julián
 
     The NeWG+ pilot (New Wholesale Market Generation: cities digital infrastructure implementation through sustainable logistics and commerce) has officially entered into force following the signature of
+
+</div>
 
 </div>
 

@@ -69,6 +69,8 @@ A federated network of AI-reasoning Local Digital Twins transforming public buil
 
 [:material-rss: Subscribe via RSS](../../../../feeds/perform.xml)
 
+<div class="kb-updates" data-pilot="perform" markdown>
+
 <div class="grid cards kb-meta" markdown>
 
 -   **[PERFORM submits its first deliverables and completes its initial self-assessment](updates/2026-10-30-first-deliverables-and-self-assessment.md)**
@@ -88,6 +90,8 @@ A federated network of AI-reasoning Local Digital Twins transforming public buil
     2026-09-23 · event · Jasna Vejić, Christos Papadopoulos
 
     On 23 September 2026, PERFORM held its online kick-off meeting, bringing together 18 participants from all consortium partners. The meeting opened with a presentation by Spiros Vlachos from CLOCKWORK,
+
+</div>
 
 </div>
 

@@ -79,7 +79,11 @@ A federated Local Digital Twin pilot demonstrating that smaller municipalities c
 
 [:material-rss: Subscribe via RSS](../../../../feeds/cityres.xml)
 
+<div class="kb-updates" data-pilot="cityres" markdown>
+
 No updates posted yet.
+
+</div>
 
 ---
 

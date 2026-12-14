@@ -88,7 +88,11 @@ EUTwinLink interconnects Local Digital Twins in Cartagena, Almelo, Hamburg (Port
 
 [:material-rss: Subscribe via RSS](../../../../feeds/eu-twinlink.xml)
 
+<div class="kb-updates" data-pilot="eu-twinlink" markdown>
+
 No updates posted yet.
+
+</div>
 
 ---
 

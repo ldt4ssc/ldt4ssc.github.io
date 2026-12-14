@@ -79,7 +79,11 @@ A satellite-only, hardware-free cross-border Local Digital Twin using Copernicus
 
 [:material-rss: Subscribe via RSS](../../../../feeds/aquaguard-twin.xml)
 
+<div class="kb-updates" data-pilot="aquaguard-twin" markdown>
+
 No updates posted yet.
+
+</div>
 
 ---
 

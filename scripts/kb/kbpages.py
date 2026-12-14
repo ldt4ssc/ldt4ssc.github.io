@@ -40,6 +40,8 @@ NO_STANDARD = {
         "Publishing trust anchors and trust service providers is not standardised.",
     "comp:raw-data-sources": "How sources feed the ETL is use-case dependent, so the Blueprint recommends nothing here.",
 }
+# A pilot update's page: journey/pilots/<round>/<pilot>/updates/<slug>.md
+UPDATE_PAGE_RE = re.compile(r"^journey/pilots/([^/]+)/([^/]+)/updates/([^/]+)\.md$")
 # The stages in the order of the LDT4SSC methodology.
 STAGE_ORDER = ["stage:explore", "stage:validate", "stage:define", "stage:implement"]
 
@@ -1056,7 +1058,8 @@ class Site:
         entries = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
         if not entries:
             return "No updates posted yet.\n"
-        out = ['<div class="kb-meta" markdown>\n']
+        # docs/js/kb_updates.js draws the cards, filters and the update modal here; this list is the fallback.
+        out = ['<div class="kb-updates kb-meta" data-feed markdown>\n']
         month = None
         for e in entries:
             if str(e.get("date", ""))[:7] != month:
@@ -1072,6 +1075,43 @@ class Site:
             if e.get("summary"):
                 out.append(f"{esc(one_line(e['summary'], 300))}\n")
         out.append("</div>\n")
+        return "\n".join(out)
+
+    def update_entries(self) -> dict:
+        """The aggregator's index of all updates, by (pilot short name, slug)."""
+        if not hasattr(self, "_update_entries"):
+            index = DOCS / "journey" / "all_updates_index.json"
+            entries = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
+            self._update_entries = {(e.get("short_name"), e.get("slug")): e for e in entries}
+        return self._update_entries
+
+    def update_page(self, markdown: str, meta: dict, here: str) -> str:
+        """An update's own page: its type, date, pilot and authors above the text; its comments (the update's
+        GitHub Discussion, drawn by docs/js/kb_updates.js with giscus) and the way back below."""
+        m = UPDATE_PAGE_RE.match(here)
+        if not m:
+            return markdown
+        short, slug = m.group(2), m.group(3)
+        e = self.update_entries().get((short, slug), {})
+        kind = str(meta.get("type") or e.get("type") or "")
+        pilot = f"pilot:{short}"
+        pilot_md = self.link(pilot) if pilot in self.kb.by_id else esc(e.get("pilot_name", short))
+        authors = ", ".join((a.get("name", "") + (f" ({a['organisation']})" if a.get("organisation") else ""))
+                            if isinstance(a, dict) else str(a) for a in meta.get("authors") or e.get("authors") or [])
+        parts = []
+        if kind:
+            parts.append(f'<span class="update-type-badge update-type-{re.sub(r"[^a-z0-9]+", "-", kind.lower())}">{esc(kind)}</span>')
+        parts += [f"<span>{esc(meta.get('date') or e.get('date', ''))}</span>", f"<span markdown>{pilot_md}</span>"]
+        if authors:
+            parts.append(f"<span>{esc(authors)}</span>")
+        out = ['<p class="kb-updmeta kb-meta" markdown>' + " ".join(parts) + "</p>\n", markdown.strip() + "\n", "---\n"]
+        if e.get("discussion"):
+            url = e.get("discussion_url") or f"https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/{e['discussion']}"
+            out.append(f'<div class="kb-comments kb-meta" data-discussion="{int(e["discussion"])}" markdown>\n\n'
+                       f"[:octicons-comment-discussion-24: Comment on GitHub Discussions]({url})\n\n</div>\n")
+        back = f"journey/pilots/{m.group(1)}/{short}/index.md"
+        out.append(f'<p class="kb-meta kb-updback" markdown>[:octicons-arrow-left-24: {esc(e.get("pilot_name") or short)}]({rel(here, back)}) · '
+                   f"[All updates]({rel(here, 'journey/feed.md')})</p>\n")
         return "\n".join(out)
 
     def expand_markers(self, markdown: str, here: str) -> str:
@@ -1285,8 +1325,10 @@ def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dic
     out.append(f"<!-- kb:adherence {pid} -->\n")
 
     out.append("## Updates\n")
+    # docs/js/kb_updates.js draws the cards, the tag filter and the update modal here; these cards are the fallback.
     if (DOCS / "feeds" / f"{slug}.xml").exists():
         out.append(f"[:material-rss: Subscribe via RSS]({rel(here, f'feeds/{slug}.xml')})\n")
+    out.append(f'<div class="kb-updates" data-pilot="{slug}" markdown>\n')
     if updates:
         cards = []
         for e in sorted(updates, key=lambda e: str(e.get("date", "")), reverse=True):
@@ -1301,6 +1343,7 @@ def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dic
         out.append('<div class="grid cards kb-meta" markdown>\n\n' + "\n".join(cards) + "\n</div>\n")
     else:
         out.append("No updates posted yet.\n")
+    out.append("</div>\n")
 
     out.append("---\n")
     out.append(f"Source: {source_md(p.fields.get('dcterms:source', ''))}"

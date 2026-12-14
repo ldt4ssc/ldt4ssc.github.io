@@ -74,7 +74,11 @@ A cross-sectoral civic digital twin integrating climate, infrastructure, and eme
 
 [:material-rss: Subscribe via RSS](../../../../feeds/civictwinlab.xml)
 
+<div class="kb-updates" data-pilot="civictwinlab" markdown>
+
 No updates posted yet.
+
+</div>
 
 ---
 

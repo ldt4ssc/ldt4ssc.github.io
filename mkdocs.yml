@@ -126,6 +126,7 @@ extra_css:
   - css/journey.css
   - css/guidance.css
   - css/kb.css # Knowledge Base views: key facts, catalogue, Blueprint explorer, technical stack
+  - css/pilot_updates.css # pilot updates: cards, filters, the update modal and comments
 
 extra:
   social:
@@ -145,6 +146,7 @@ extra_javascript:
   - js/kb_catalogue.js # resource cards and filters (Technical and Non-technical Resources)
   - js/kb_explorer.js # the Blueprint explorer
   - js/kb_stack.js # a pilot's technical stack on its Journey page
+  - js/kb_updates.js # pilot updates: cards, filters, the update modal and its giscus comments
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
 
 

@@ -74,7 +74,11 @@ A federated urban data space interconnecting two municipal Local Digital Twins t
 
 [:material-rss: Subscribe via RSS](../../../../feeds/urbanintelligence.xml)
 
+<div class="kb-updates" data-pilot="urbanintelligence" markdown>
+
 No updates posted yet.
+
+</div>
 
 ---
 

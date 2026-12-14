@@ -86,7 +86,11 @@ A zero-hardware cross-border digital twin leveraging Copernicus satellite data a
 
 [:material-rss: Subscribe via RSS](../../../../feeds/geotwin-elbg.xml)
 
+<div class="kb-updates" data-pilot="geotwin-elbg" markdown>
+
 No updates posted yet.
+
+</div>
 
 ---
 

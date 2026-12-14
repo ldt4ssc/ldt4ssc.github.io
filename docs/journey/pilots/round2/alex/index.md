@@ -93,7 +93,11 @@ An AI-powered Local Digital Twin initiative evolving existing urban platforms in
 
 [:material-rss: Subscribe via RSS](../../../../feeds/alex.xml)
 
+<div class="kb-updates" data-pilot="alex" markdown>
+
 No updates posted yet.
+
+</div>
 
 ---
 
