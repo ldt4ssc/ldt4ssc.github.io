@@ -57,9 +57,11 @@ The MUNICIPAL pilot demonstrates a networked ecosystem of Local Digital Twins ac
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Mobility](usecase:municipal-mobility){ .kb-tag .kb-tag--usecase } [Air-quality](usecase:municipal-air-quality){ .kb-tag .kb-tag--usecase } [Public lighting](usecase:municipal-public-lighting){ .kb-tag .kb-tag--usecase }
+- [Mobility](usecase:municipal-mobility){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Transport](theme:TRAN)
+- [Air-quality](usecase:municipal-air-quality){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI)
+- [Public lighting](usecase:municipal-public-lighting){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Energy](theme:ENER)
 
 </div>
 

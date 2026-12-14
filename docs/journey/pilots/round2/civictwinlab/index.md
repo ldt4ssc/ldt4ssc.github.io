@@ -48,9 +48,10 @@ A cross-sectoral civic digital twin integrating climate, infrastructure, and eme
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Public climate & statistics dashboard](usecase:civictwinlab-public-climate-statistics-dashboard){ .kb-tag .kb-tag--usecase } [Emergency & disaster scenario planning](usecase:civictwinlab-emergency-disaster-scenario-planning){ .kb-tag .kb-tag--usecase }
+- [Public climate & statistics dashboard](usecase:civictwinlab-public-climate-statistics-dashboard){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI), [Population and society](theme:SOCI)
+- [Emergency & disaster scenario planning](usecase:civictwinlab-emergency-disaster-scenario-planning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Justice, legal system and public safety](theme:JUST)
 
 </div>
 

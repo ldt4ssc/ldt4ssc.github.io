@@ -48,9 +48,10 @@ A zero-hardware cross-border digital twin leveraging Copernicus satellite data a
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Predictive air quality risk assessment](usecase:geotwin-elbg-predictive-air-quality-risk-assessment){ .kb-tag .kb-tag--usecase } [Environmental policy scenario analysis](usecase:geotwin-elbg-environmental-policy-scenario-analysis){ .kb-tag .kb-tag--usecase }
+- [Predictive air quality risk assessment](usecase:geotwin-elbg-predictive-air-quality-risk-assessment){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI), [Health](theme:HEAL)
+- [Environmental policy scenario analysis](usecase:geotwin-elbg-environmental-policy-scenario-analysis){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI)
 
 </div>
 

@@ -48,9 +48,11 @@ EUTwinLink interconnects Local Digital Twins in Cartagena, Almelo, Hamburg (Port
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Positive energy districts](usecase:eu-twinlink-positive-energy-districts){ .kb-tag .kb-tag--usecase } [Low emission zones](usecase:eu-twinlink-low-emission-zones){ .kb-tag .kb-tag--usecase } [Sustainable travel corridors](usecase:eu-twinlink-sustainable-travel-corridors){ .kb-tag .kb-tag--usecase }
+- [Positive energy districts](usecase:eu-twinlink-positive-energy-districts){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Energy](theme:ENER)
+- [Low emission zones](usecase:eu-twinlink-low-emission-zones){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI), [Transport](theme:TRAN)
+- [Sustainable travel corridors](usecase:eu-twinlink-sustainable-travel-corridors){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Transport](theme:TRAN)
 
 </div>
 

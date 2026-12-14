@@ -563,7 +563,14 @@ class Site:
                 rows.append(("Page", f"[{esc(self.label(cid))}]({cid})"))
             count = len(self.inbound.get(cid, [])) + sum(cid in self.d.resource_components.get(r.id, [])
                                                          for r in self.resources if cid.startswith("comp:"))
-            if count:
+            if cid.startswith("theme:"):   # a data theme: its use cases, and the pilots they belong to
+                ucs = sorted({x for x, _ in self.inbound.get(cid, []) if x in self.kb.by_id
+                              and self.kb.by_id[x].type == "ldt4ssc:UseCase"}, key=lambda x: self.label(x).lower())
+                if ucs:
+                    rows.append(("Use cases", self.links(ucs)))
+                    pilots = [p.id for p in self.pilots if set(p.values("dcterms:subject")) & set(ucs)]
+                    rows.append(("Pilots", self.links(pilots)))
+            elif count:
                 rows.append(("Records", str(count)))
             rows.append(("Id", f"`{cid}`"))
             out.append('<div class="kb-meta" markdown>\n\n' +
@@ -1242,8 +1249,13 @@ def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dic
                 cards.append(f"-   **{lk(u)}**\n\n    ---\n\n    {body}\n" +
                              (f"\n    :material-tag-multiple-outline: {', '.join(lk(t) for t in themes)}\n" if themes else ""))
             out.append('<div class="grid cards kb-meta" markdown>\n\n' + "\n".join(cards) + "\n</div>\n")
-        else:
-            out.append('<div class="kb-meta kb-chiprow" markdown>\n\n' + " ".join(lk(u, attrs="{ .kb-tag .kb-tag--usecase }") for u in ucs) + "\n\n</div>\n")
+        else:   # not described yet: each use case with its data themes
+            items = []
+            for u in ucs:
+                themes = [t for t in kb.by_id[u].values("dcat:theme") if t.startswith("theme:")]
+                items.append(f"- {lk(u, attrs='{ .kb-tag .kb-tag--usecase }')}" +
+                             (f" :material-tag-multiple-outline: {', '.join(lk(t) for t in themes)}" if themes else ""))
+            out.append('<div class="kb-meta kb-uclist" markdown>\n\n' + "\n".join(items) + "\n\n</div>\n")
 
     # What the pilot uses: recorded by the KB editors from its deliverables (kb/pilot-uses.csv). A pilot.yaml that
     # lists uses of its own adds a "## Resources we use" section to the harvested text; its ids join the list.

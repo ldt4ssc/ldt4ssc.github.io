@@ -57,9 +57,11 @@ A two-scale digital twin pilot connecting a major wholesale food market in Madri
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Fresh-food logistics optimisation](usecase:newg-fresh-food-logistics-optimisation){ .kb-tag .kb-tag--usecase } [Governed data publishing](usecase:newg-governed-data-publishing){ .kb-tag .kb-tag--usecase } [Agrifood corridor simulation & planning](usecase:newg-agrifood-corridor-simulation-planning){ .kb-tag .kb-tag--usecase }
+- [Fresh-food logistics optimisation](usecase:newg-fresh-food-logistics-optimisation){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Agriculture, fisheries, forestry and food](theme:AGRI), [Transport](theme:TRAN)
+- [Governed data publishing](usecase:newg-governed-data-publishing){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Government and public sector](theme:GOVE)
+- [Agrifood corridor simulation & planning](usecase:newg-agrifood-corridor-simulation-planning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Agriculture, fisheries, forestry and food](theme:AGRI), [Transport](theme:TRAN)
 
 </div>
 

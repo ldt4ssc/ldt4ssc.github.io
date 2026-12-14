@@ -54,9 +54,10 @@ A federated network of AI-reasoning Local Digital Twins transforming public buil
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Building energy monitoring & optimisation](usecase:perform-building-energy-monitoring-optimisation){ .kb-tag .kb-tag--usecase } [Renewable energy & storage investment planning](usecase:perform-renewable-energy-storage-investment-planning){ .kb-tag .kb-tag--usecase }
+- [Building energy monitoring & optimisation](usecase:perform-building-energy-monitoring-optimisation){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Energy](theme:ENER)
+- [Renewable energy & storage investment planning](usecase:perform-renewable-energy-storage-investment-planning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Energy](theme:ENER)
 
 </div>
 

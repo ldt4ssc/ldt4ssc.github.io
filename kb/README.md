@@ -56,6 +56,8 @@ Its `updates/` folder gives its updates. Version 1 files remain valid.
 
 **What a pilot uses** comes from its deliverables, not from its `pilot.yaml`. KB editors record it in `kb/pilot-uses.csv`, one row per resource: `pilot`, `resource` (ids), `for` (what the pilot uses it for, shown on its page) and `source` (the deliverable). It counts as the pilot's `dcterms:requires`: it shows on the pilot's page and the resource's "Used by", and counts for adherence. `python scripts/kb/kb.py check` checks the ids and that each row has a source.
 
+**A use case's data themes** are assigned by KB editors too, in `kb/use-case-themes.csv`: `use_case` (the harvested id), `title` (for reading) and `themes` (EU data theme ids, separated by spaces). They are added to the use case's own `dcat:theme` when the Knowledge Base loads, and show on the use case's page, the pilot's page and the list of data themes. `python scripts/kb/kb.py check` checks the ids. If a pilot renames a use case, its id changes: update the row.
+
 **A pilot without a repository** has a profile in `kb/pilot-profiles/<pilot>.yaml`, in the same format. KB editors keep it, agreed with the pilot. It is read only until the pilot registers a repository.
 
 **Other records** (resources, organisations, glossary terms, demonstrators, open calls, shared use cases) are written in `kb/` by pull request. `GOVERNANCE.md` says who does what.

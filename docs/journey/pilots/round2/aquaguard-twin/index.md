@@ -48,9 +48,10 @@ A satellite-only, hardware-free cross-border Local Digital Twin using Copernicus
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Predictive flood risk forecasting](usecase:aquaguard-twin-predictive-flood-risk-forecasting){ .kb-tag .kb-tag--usecase } [Drainage maintenance prioritisation & resilience planning](usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning){ .kb-tag .kb-tag--usecase }
+- [Predictive flood risk forecasting](usecase:aquaguard-twin-predictive-flood-risk-forecasting){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI), [Justice, legal system and public safety](theme:JUST)
+- [Drainage maintenance prioritisation & resilience planning](usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI), [Regions and cities](theme:REGI)
 
 </div>
 

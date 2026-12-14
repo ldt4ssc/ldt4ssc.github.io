@@ -1,0 +1,26 @@
+use_case,title,themes
+usecase:alex-building-energy-retrofit-prioritisation,Building energy retrofit prioritisation,theme:ENER
+usecase:alex-climate-action-scenario-simulation,Climate action scenario simulation,theme:ENVI
+usecase:alex-sustainable-urban-planning,Sustainable urban planning,theme:REGI
+usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning,Drainage maintenance prioritisation & resilience planning,theme:ENVI theme:REGI
+usecase:aquaguard-twin-predictive-flood-risk-forecasting,Predictive flood risk forecasting,theme:ENVI theme:JUST
+usecase:cityres-multi-hazard-early-warning,Multi-hazard early warning,theme:JUST theme:ENVI
+usecase:cityres-resilience-impact-assessment-for-spatial-planning,Resilience impact assessment for spatial planning,theme:REGI theme:ENVI
+usecase:civictwinlab-emergency-disaster-scenario-planning,Emergency & disaster scenario planning,theme:JUST
+usecase:civictwinlab-public-climate-statistics-dashboard,Public climate & statistics dashboard,theme:ENVI theme:SOCI
+usecase:eu-twinlink-low-emission-zones,Low emission zones,theme:ENVI theme:TRAN
+usecase:eu-twinlink-positive-energy-districts,Positive energy districts,theme:ENER
+usecase:eu-twinlink-sustainable-travel-corridors,Sustainable travel corridors,theme:TRAN
+usecase:geotwin-elbg-environmental-policy-scenario-analysis,Environmental policy scenario analysis,theme:ENVI
+usecase:geotwin-elbg-predictive-air-quality-risk-assessment,Predictive air quality risk assessment,theme:ENVI theme:HEAL
+usecase:municipal-air-quality,Air-quality,theme:ENVI
+usecase:municipal-mobility,Mobility,theme:TRAN
+usecase:municipal-public-lighting,Public lighting,theme:ENER
+usecase:newg-agrifood-corridor-simulation-planning,Agrifood corridor simulation & planning,theme:AGRI theme:TRAN
+usecase:newg-fresh-food-logistics-optimisation,Fresh-food logistics optimisation,theme:AGRI theme:TRAN
+usecase:newg-governed-data-publishing,Governed data publishing,theme:GOVE
+usecase:perform-building-energy-monitoring-optimisation,Building energy monitoring & optimisation,theme:ENER
+usecase:perform-renewable-energy-storage-investment-planning,Renewable energy & storage investment planning,theme:ENER
+usecase:urbanintelligence-environmental-measure-scenario-analysis,Environmental measure scenario analysis,theme:ENVI
+usecase:urbanintelligence-predictive-traffic-event-planning,Predictive traffic & event planning,theme:TRAN
+usecase:urbanintelligence-traffic-environmental-data-sharing,Traffic & environmental data sharing,theme:TRAN theme:ENVI

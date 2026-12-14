@@ -355,6 +355,11 @@ class KnowledgeBase:
         for r in self.records + self.pages + self.updates:
             self.by_id.setdefault(r.id, r)
         self.by_file = {r.path.resolve(): r for r in self.records}
+        # Data themes of use cases: assigned by the KB editors (kb/use-case-themes.csv), added to the record's own.
+        for row in use_case_themes():
+            r = self.by_id.get(row["use_case"])
+            if r is not None and r.type == "ldt4ssc:UseCase":
+                r.fields["dcat:theme"] = list(dict.fromkeys(r.values("dcat:theme") + row["themes"]))
         self.vocab = Graph()
         for p in sorted(VOCAB.glob("*.ttl")):
             self.vocab.parse(p)
@@ -600,6 +605,17 @@ def blueprint_tools() -> tuple[dict, ...]:
 # ---------------------------------------------------------------------------
 
 PILOT_USES = KB / "pilot-uses.csv"
+USE_CASE_THEMES = KB / "use-case-themes.csv"
+
+
+@lru_cache(maxsize=1)
+def use_case_themes() -> tuple[dict, ...]:
+    """The EU data themes of each use case, as the KB editors assign them (kb/use-case-themes.csv)."""
+    import csv
+    if not USE_CASE_THEMES.exists():
+        return ()
+    with open(USE_CASE_THEMES, encoding="utf-8", newline="") as f:
+        return tuple({**row, "themes": row["themes"].split()} for row in csv.DictReader(f) if row.get("use_case"))
 
 
 @lru_cache(maxsize=1)

@@ -54,9 +54,11 @@ An AI-powered Local Digital Twin initiative evolving existing urban platforms in
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Building energy retrofit prioritisation](usecase:alex-building-energy-retrofit-prioritisation){ .kb-tag .kb-tag--usecase } [Climate action scenario simulation](usecase:alex-climate-action-scenario-simulation){ .kb-tag .kb-tag--usecase } [Sustainable urban planning](usecase:alex-sustainable-urban-planning){ .kb-tag .kb-tag--usecase }
+- [Building energy retrofit prioritisation](usecase:alex-building-energy-retrofit-prioritisation){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Energy](theme:ENER)
+- [Climate action scenario simulation](usecase:alex-climate-action-scenario-simulation){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI)
+- [Sustainable urban planning](usecase:alex-sustainable-urban-planning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Regions and cities](theme:REGI)
 
 </div>
 

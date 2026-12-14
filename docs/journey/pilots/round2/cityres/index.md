@@ -48,9 +48,10 @@ A federated Local Digital Twin pilot demonstrating that smaller municipalities c
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Multi-hazard early warning](usecase:cityres-multi-hazard-early-warning){ .kb-tag .kb-tag--usecase } [Resilience impact assessment for spatial planning](usecase:cityres-resilience-impact-assessment-for-spatial-planning){ .kb-tag .kb-tag--usecase }
+- [Multi-hazard early warning](usecase:cityres-multi-hazard-early-warning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Justice, legal system and public safety](theme:JUST), [Environment](theme:ENVI)
+- [Resilience impact assessment for spatial planning](usecase:cityres-resilience-impact-assessment-for-spatial-planning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Regions and cities](theme:REGI), [Environment](theme:ENVI)
 
 </div>
 

@@ -186,3 +186,7 @@
 .md-typeset details.kb-board-more > summary::before { left: 0; top: .1rem; width: .9rem; height: .9rem; background-color: var(--md-typeset-a-color); -webkit-mask-image: var(--md-details-icon); mask-image: var(--md-details-icon); transform: rotate(0); }
 .md-typeset details.kb-board-more[open] > summary::before { transform: rotate(90deg); }
 .md-typeset details.kb-board-more > summary::after { display: none; }
+/* A pilot's use cases with their data themes. */
+.md-typeset .kb-uclist ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+.md-typeset .kb-uclist li { margin: 0 0 .45rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .kb-uclist li .kb-tag { margin-right: .5em; }

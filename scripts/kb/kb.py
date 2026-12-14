@@ -357,6 +357,17 @@ def cmd_check(args) -> int:
         for p in problems:
             say(f"kb/blueprint-tools.csv line {n} ({row['tool']}): {p}")
         curated += len(problems)
+    # kb/use-case-themes.csv: known use cases and data themes.
+    data_themes = {kblib.compact(str(x)) for x in kb.vocab.subjects()}
+    for n, row in enumerate(kblib.use_case_themes(), start=2):
+        problems = [] if kb.by_id.get(row["use_case"]) is not None and kb.by_id[row["use_case"]].type == "ldt4ssc:UseCase" \
+            else [f"no use case {row['use_case']}"]
+        problems += [f"unknown data theme {t}" for t in row["themes"] if not t.startswith("theme:") or t not in data_themes]
+        if not row["themes"]:
+            problems.append("no data theme")
+        for p in problems:
+            say(f"kb/use-case-themes.csv line {n} ({row['use_case']}): {p}")
+        curated += len(problems)
     # kb/pilot-uses.csv: known pilots and resources, a source for each row.
     for n, row in enumerate(kblib.pilot_uses(), start=2):
         problems = [] if kb.by_id.get(row["pilot"]) is not None and kb.by_id[row["pilot"]].type == "ldt4ssc:Pilot" \

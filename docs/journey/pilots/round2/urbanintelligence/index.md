@@ -48,9 +48,11 @@ A federated urban data space interconnecting two municipal Local Digital Twins t
 
 ## Use cases
 
-<div class="kb-meta kb-chiprow" markdown>
+<div class="kb-meta kb-uclist" markdown>
 
-[Traffic & environmental data sharing](usecase:urbanintelligence-traffic-environmental-data-sharing){ .kb-tag .kb-tag--usecase } [Predictive traffic & event planning](usecase:urbanintelligence-predictive-traffic-event-planning){ .kb-tag .kb-tag--usecase } [Environmental measure scenario analysis](usecase:urbanintelligence-environmental-measure-scenario-analysis){ .kb-tag .kb-tag--usecase }
+- [Traffic & environmental data sharing](usecase:urbanintelligence-traffic-environmental-data-sharing){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Transport](theme:TRAN), [Environment](theme:ENVI)
+- [Predictive traffic & event planning](usecase:urbanintelligence-predictive-traffic-event-planning){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Transport](theme:TRAN)
+- [Environmental measure scenario analysis](usecase:urbanintelligence-environmental-measure-scenario-analysis){ .kb-tag .kb-tag--usecase } :material-tag-multiple-outline: [Environment](theme:ENVI)
 
 </div>
 
