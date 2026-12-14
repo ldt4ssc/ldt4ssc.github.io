@@ -9,61 +9,56 @@ hide:
 
 # PERFORM
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS2 Creation of LDTs](ws:ws2){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 A federated network of AI-reasoning Local Digital Twins transforming public buildings into a coordinated energy flexibility and renewable energy integration system for municipalities.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [Clockwork](agent:clockwork)
 
-Work strand
-:   [WS2 Creation of LDTs](ws:ws2)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
-:   [Naoussa](place:naoussa), [Vila Franca de Xira](place:vila-franca-de-xira)
-
-Partners
-:   [Clockwork](agent:clockwork) (Pilot lead, Technology partner), [Ubitech](agent:ubitech) (Technology partner), [Municipality of Heroic City of Naoussa](agent:municipality-of-heroic-city-of-naoussa) (Public authority), [Stereograph](agent:stereograph) (Technology partner), [Municipality of Vila Franca de Xira](agent:municipality-of-vila-franca-de-xira) (Public authority), [Technical University of Denmark](agent:technical-university-of-denmark) (Research), [Nhood Services Portugal](agent:nhood-services-portugal) (Technology partner), [AI-nergy](agent:ai-nergy) (Technology partner), [AIT Austrian Institute of Technology GmbH](agent:ait-austrian-institute-of-technology-gmbh) (Research)
-
-Contact
+:material-account-outline: Contact
 :   Spyridon Vlachos (Clockwork), <spivla@clockwork.engineering>
 
-Repository
+:material-map-marker-outline: Places
+:   [Naoussa](place:naoussa), [Vila Franca de Xira](place:vila-franca-de-xira)
+
+:material-calendar-range: Dates
+:   from 2026-09-15
+
+:material-handshake-outline: Partners
+:   [Clockwork](agent:clockwork) (Pilot lead, Technology partner), [Ubitech](agent:ubitech) (Technology partner), [Municipality of Heroic City of Naoussa](agent:municipality-of-heroic-city-of-naoussa) (Public authority), [Stereograph](agent:stereograph) (Technology partner), [Municipality of Vila Franca de Xira](agent:municipality-of-vila-franca-de-xira) (Public authority), [Technical University of Denmark](agent:technical-university-of-denmark) (Research), [Nhood Services Portugal](agent:nhood-services-portugal) (Technology partner), [AI-nergy](agent:ai-nergy) (Technology partner), [AIT Austrian Institute of Technology GmbH](agent:ait-austrian-institute-of-technology-gmbh) (Research)
+
+:material-source-repository: Repository
 :   <https://github.com/Clockwork-Eng/ldt4ssc-perform>
 
 </div>
 
-- **Pilot lead:** [Clockwork](agent:clockwork)
-- **Start date:** 2026-09-15
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Building energy monitoring & optimisation
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:perform-building-energy-monitoring-optimisation)
+[Building energy monitoring & optimisation](usecase:perform-building-energy-monitoring-optimisation){ .kb-tag .kb-tag--usecase } [Renewable energy & storage investment planning](usecase:perform-renewable-energy-storage-investment-planning){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Renewable energy & storage investment planning
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:perform-renewable-energy-storage-investment-planning)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -73,23 +68,28 @@ None listed yet.
 
 [:material-rss: Subscribe via RSS](../../../../feeds/perform.xml)
 
-<div class="kb-meta" markdown>
+<div class="grid cards kb-meta" markdown>
 
-**[PERFORM submits its first deliverables and completes its initial self-assessment](updates/2026-10-30-first-deliverables-and-self-assessment.md)**  
-2026-10-30 · milestone · Jasna Vejić, Christos Papadopoulos  
-By the end of October 2026, PERFORM had submitted its first two deliverables, PD1 and PD2, and completed its initial pilot self-assessment. These early outputs establish a starting point for organisi
+-   **[PERFORM submits its first deliverables and completes its initial self-assessment](updates/2026-10-30-first-deliverables-and-self-assessment.md)**
 
-**[PERFORM partners meet in Naoussa to advance pilot planning](updates/2026-10-19-perform-partners-meet-in-naoussa.md)**  
-2026-10-19 · event · Jasna Vejić, Christos Papadopoulos  
-On 19–20 October 2026, PERFORM partners met in Naoussa, Greece, to review the pilot scope, align technical activities and prepare the first project deliverables. Both Naoussa and Vila Franca de Xira
+    2026-10-30 · milestone · Jasna Vejić, Christos Papadopoulos
 
-**[PERFORM launches with an online kick-off meeting](updates/2026-09-23-perform-online-kick-off-meeting.md)**  
-2026-09-23 · event · Jasna Vejić, Christos Papadopoulos  
-On 23 September 2026, PERFORM held its online kick-off meeting, bringing together 18 participants from all consortium partners. The meeting opened with a presentation by Spiros Vlachos from CLOCKWORK,
+    By the end of October 2026, PERFORM had submitted its first two deliverables, PD1 and PD2, and completed its initial pilot self-assessment. These early outputs establish a starting point for organisi
+
+-   **[PERFORM partners meet in Naoussa to advance pilot planning](updates/2026-10-19-perform-partners-meet-in-naoussa.md)**
+
+    2026-10-19 · event · Jasna Vejić, Christos Papadopoulos
+
+    On 19–20 October 2026, PERFORM partners met in Naoussa, Greece, to review the pilot scope, align technical activities and prepare the first project deliverables. Both Naoussa and Vila Franca de Xira
+
+-   **[PERFORM launches with an online kick-off meeting](updates/2026-09-23-perform-online-kick-off-meeting.md)**
+
+    2026-09-23 · event · Jasna Vejić, Christos Papadopoulos
+
+    On 23 September 2026, PERFORM held its online kick-off meeting, bringing together 18 participants from all consortium partners. The meeting opened with a presentation by Spiros Vlachos from CLOCKWORK,
 
 </div>
 
 ---
 
-Source: [`pilot.yaml` at f577564](https://github.com/Clockwork-Eng/ldt4ssc-perform/blob/f577564b9cecc903186516b894968489978a914a/pilot.yaml)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: [`pilot.yaml` at f577564](https://github.com/Clockwork-Eng/ldt4ssc-perform/blob/f577564b9cecc903186516b894968489978a914a/pilot.yaml) · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

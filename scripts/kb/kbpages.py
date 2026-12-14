@@ -102,6 +102,21 @@ def rel(here: str, target: str) -> str:
     return out + ("#" + anchor if anchor else "")
 
 
+def source_md(source) -> str:
+    """A record's source for a page. The pilot registry is a published Google Sheet: name it, never link it."""
+    s = str(source or "")
+    if "docs.google.com" in s:
+        return "the pilot registry"
+    if not s.startswith(("http://", "https://")):
+        return esc(s)
+    if "pilot-profiles" in s:
+        return f"[the pilot's profile]({s})"
+    m = re.search(r"/blob/([0-9a-f]{7,40})/(.*)$", s)
+    if m:
+        return f"[`{m.group(2).rsplit('/', 1)[-1]}` at {m.group(1)[:7]}]({s})"
+    return f"<{s}>"
+
+
 def one_line(text, limit: int = 300) -> str:
     text = re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", str(text or ""))).strip()
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
@@ -291,7 +306,46 @@ class Site:
 
     # -- record pages ----------------------------------------------------------
 
+    def usecase_page(self, r: Record) -> str:
+        """A use case: what it is, the pilot that runs it, and the pilot's other use cases."""
+        here = self.page_of(r.id)
+        pilots = [s for s, path in self.inbound.get(r.id, []) if path == "dcterms:subject"
+                  and s in self.kb.by_id and self.kb.by_id[s].type == "ldt4ssc:Pilot"]
+        names = ", ".join(self.kb.by_id[p].title for p in pilots) or "The pilot"
+        desc = str(r.fields.get("dcterms:description") or "").strip()
+        out = [front_matter({"title": r.title, "description": one_line(desc) or f"A use case of {names}.",
+                             "kb_tags": self.tags_of(r), "hide": ["tags"]}),
+               f"# {r.title}\n"]
+        if pilots:
+            out.append('<p class="kb-eyebrow kb-meta" markdown>Use case of ' + ", ".join(self.link(p) for p in pilots) + "</p>\n")
+        out.append((desc or f"*{esc(names)} has not described this use case yet.*") + "\n")
+        rows = []
+        if r.values("dcat:theme"):
+            rows.append((":material-tag-multiple-outline: Data themes", self.links(r.values("dcat:theme"))))
+        for p in pilots:
+            pr = self.kb.by_id[p]
+            rows.append((":material-flag-outline: Pilot", self.link(p) + (
+                f" · {esc(one_line(pr.fields.get('dcterms:description', ''), 160))}" if pr.fields.get("dcterms:description") else "")))
+            if pr.values("dcterms:spatial"):
+                rows.append((":material-map-marker-outline: Places", self.links(pr.values("dcterms:spatial"))))
+            if pr.fields.get("ldt4ssc:stage"):
+                rows.append((":material-stairs: Stage", self.link(pr.fields["ldt4ssc:stage"])))
+        if rows:
+            out.append('<div class="kb-meta kb-facts" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in rows) + "\n</div>\n")
+        if r.text.strip():
+            out.append(r.text.strip() + "\n")
+        for p in pilots:
+            others = [u for u in self.kb.by_id[p].values("dcterms:subject") if u != r.id and u in self.kb.by_id]
+            if others:
+                out.append(f"## Other use cases of {esc(self.kb.by_id[p].title)}\n")
+                out.append('<div class="kb-meta kb-chiprow" markdown>\n\n' +
+                           " ".join(f"[{esc(self.label(u))}]({u}){{ .kb-tag }}" for u in others) + "\n\n</div>\n")
+        out.append(self.data_block(r, here))
+        return "\n".join(out)
+
     def record_page(self, r: Record) -> str:
+        if r.type == "ldt4ssc:UseCase":
+            return self.usecase_page(r)
         here = self.page_of(r.id)
         desc = r.fields.get("dcterms:description") or r.fields.get("skos:definition") or ""
         # The facts below list the same values as the tags; the tags still feed the listings under tags/.
@@ -321,6 +375,10 @@ class Site:
                       key=lambda k: FIELD_ORDER.index(k) if k in FIELD_ORDER else len(FIELD_ORDER))
         for key in keys:
             if r.type == "ldt4ssc:GlossaryTerm" and key == "skos:altLabel":
+                continue
+            if key == "dcterms:source":   # a harvested record's source is in its data line, below
+                if not r.harvested:
+                    rows.append((labels.get(key) or "Source", source_md(r.fields[key])))
                 continue
             values = r.values(key)
             if key == "dcat:theme":
@@ -404,10 +462,10 @@ class Site:
     def data_block(self, r: Record, here: str) -> str:
         parts = ["[Turtle](index.ttl)", "[JSON-LD](index.jsonld)"]
         if r.harvested and r.fields.get("dcterms:source"):
-            parts.append(f"harvested from <{r.fields['dcterms:source']}>")
+            parts.append(f"harvested from {source_md(r.fields['dcterms:source'])}")
         else:
             parts.append(f"record file [{r.rel}]({REPO}/blob/main/{r.rel})")
-        return '<div class="kb-meta" markdown>\n\n' \
+        return '<div class="kb-meta kb-dataline" markdown>\n\n' \
                f':material-database: `{r.id}` · ' + " · ".join(parts) + "\n\n</div>\n"
 
     # -- the record's data, beside its page ------------------------------------
@@ -1018,109 +1076,148 @@ def _record_links_to_ids(kb: kblib.KnowledgeBase, r: Record) -> str:
     return kblib.MD_LINK_RE.sub(repl, r.text)
 
 
+KEY_FACT_RE = re.compile(r"^- \*\*(Pilot lead|Start date|End date|Links?):\*\*\s*(.*)$", re.M)
+
+
+def _vocab_definition(kb: kblib.KnowledgeBase, cid: str) -> str:
+    from rdflib.namespace import SKOS
+    v = kb.vocab.value(kblib._iri(cid), SKOS.definition)
+    return str(v) if v else ""
+
+
 def pilot_page(kb: kblib.KnowledgeBase, pid: str, pilot: dict, updates: list[dict]) -> str:
     """A pilot's Journey page, from its harvested records, pilot.json (contact) and its updates."""
     p = kb.by_id[pid]
     slug = pid.split(":", 1)[1]
     here = f"journey/pilots/{pilot.get('round', 'round1')}/{slug}/index.md"
 
-    def lk(cid, text=None):
-        return f"[{esc(text if text is not None else (kb.by_id[cid].title if cid in kb.by_id else kb.label(cid)))}]({cid})"
+    def lk(cid, text=None, attrs=""):
+        name = text if text is not None else (kb.by_id[cid].title if cid in kb.by_id else kb.label(cid))
+        return f"[{esc(name)}]({cid}){attrs}"
 
     out = [front_matter({"title": p.title, "description": one_line(p.fields.get("dcterms:description")),
                          "hide": ["toc"]},   # the technical stack board needs the width
                         comment=f"# GENERATED by scripts/aggregate_pilots.py from kb/harvested/pilot/{slug}.md, "
                                 "pilot.json and the pilot's updates. Do not edit.\n"),
            f"# {p.title}\n"]
+
+    # Badges: open call, work strand, stage.
+    badges = []
+    if p.fields.get("dcterms:isPartOf"):
+        badges.append(lk(p.fields["dcterms:isPartOf"], attrs="{ .kb-tag }"))
+    badges += [lk(w, attrs="{ .kb-tag }") for w in p.values("dcat:theme") if w.startswith("ws:")]
+    stage = p.fields.get("ldt4ssc:stage")
+    if stage:
+        badges.append(lk(stage, attrs="{ .kb-tag .kb-tag--stage }"))
+    if badges:
+        out.append('<div class="kb-meta kb-chiprow" markdown>\n\n' + " ".join(badges) + "\n\n</div>\n")
     if p.fields.get("dcterms:description"):
         out.append(str(p.fields["dcterms:description"]).strip() + "\n")
+
+    # Key facts: the harvested text's own key facts (lead, dates, links) join the record's fields.
+    text = _record_links_to_ids(kb, p)
+    found = {}
+    for m in KEY_FACT_RE.finditer(text):
+        found.setdefault(m.group(1).rstrip("s"), []).append(m.group(2).strip())
+    text = KEY_FACT_RE.sub("", text).strip()
     facts = []
-    if p.fields.get("dcterms:isPartOf"):
-        facts.append(("Open call", lk(p.fields["dcterms:isPartOf"])))
-    ws = [t for t in p.values("dcat:theme") if t.startswith("ws:")]
-    if ws:
-        facts.append(("Work strand", ", ".join(lk(w) for w in ws)))
-    if p.fields.get("ldt4ssc:stage"):
-        facts.append(("Stage", lk(p.fields["ldt4ssc:stage"])))
-    if p.values("dcterms:spatial"):
-        facts.append(("Places", ", ".join(lk(x) for x in p.values("dcterms:spatial"))))
+    if found.get("Pilot lead"):
+        facts.append((":material-account-tie: Pilot lead", ", ".join(found["Pilot lead"])))
+    contact = pilot.get("contact") or {}
+    if isinstance(contact, dict) and contact.get("name") and \
+            kblib.norm_name(contact["name"]) not in {kblib.norm_name(re.sub(r"\[([^]]*)\].*", r"\1", x)) for x in found.get("Pilot lead", [])}:
+        who = esc(contact["name"]) + (f" ({esc(contact['organisation'])})" if contact.get("organisation") else "")
+        facts.append((":material-account-outline: Contact", who + (f", <{contact['email']}>" if contact.get("email") else "")))
+    codes = {kblib.norm_name(loc.get("city", "")): loc.get("country_code", "") for loc in pilot.get("locations") or []
+             if isinstance(loc, dict)}
+    places = []
+    for x in p.values("dcterms:spatial"):
+        code = codes.get(kblib.norm_name(kb.by_id[x].title if x in kb.by_id else kb.label(x)), "")
+        places.append(lk(x) + (f" ({esc(code)})" if code else ""))
+    if places:
+        facts.append((":material-map-marker-outline: Places", ", ".join(places)))
+    dates = " to ".join(d for d in [", ".join(found.get("Start date", [])), ", ".join(found.get("End date", []))] if d)
+    if dates:
+        facts.append((":material-calendar-range: Dates", esc(dates) if "to" in dates or not found.get("Start date")
+                      else f"from {esc(dates)}"))
     roles = {kblib.norm_name(c.get("name", "")): c.get("role", "") for c in pilot.get("consortium") or []
              if isinstance(c, dict)}
     partners = []
     for a in p.values("dcterms:contributor"):
-        role = next((v for k, v in roles.items() if kb.by_id.get(a) and
-                     k in {kblib.norm_name(n) for n in [kb.by_id[a].title] + [str(x) for x in kb.by_id[a].values("skos:altLabel")]}), "")
+        names = {kblib.norm_name(n) for n in ([kb.by_id[a].title] + [str(x) for x in kb.by_id[a].values("skos:altLabel")]
+                                             if a in kb.by_id else [])}
+        role = next((v for k, v in roles.items() if k in names), "")
         partners.append(lk(a) + (f" ({esc(role)})" if role else ""))
     if partners:
-        facts.append(("Partners", ", ".join(partners)))
-    contact = pilot.get("contact") or {}
-    if isinstance(contact, dict) and (contact.get("name") or contact.get("email")):
-        who = esc(contact.get("name", ""))
-        if contact.get("organisation"):
-            who += f" ({esc(contact['organisation'])})"
-        if contact.get("email"):
-            who += f", <{contact['email']}>"
-        facts.append(("Contact", who.strip(", ")))
+        facts.append((":material-handshake-outline: Partners", ", ".join(partners)))
+    if found.get("Link"):
+        facts.append((":material-link-variant: Links", ", ".join(found["Link"])))
     if p.fields.get("doap:repository"):
-        facts.append(("Repository", f"<{p.fields['doap:repository']}>"))
-    out.append('<div class="kb-meta kb-facts" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in facts) + "\n</div>\n")
-    text = _record_links_to_ids(kb, p).strip()
-    if text:
-        out.append(text + "\n")
-    out.append("## Use cases\n")
-    ucs = p.values("dcterms:subject")
+        facts.append((":material-source-repository: Repository", f"<{p.fields['doap:repository']}>"))
+    if facts:
+        out.append('<div class="kb-meta kb-facts" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in facts) + "\n</div>\n")
+
+    # Stage in the LDT4SSC methodology.
+    if stage in STAGE_ORDER:
+        at = STAGE_ORDER.index(stage)
+        out.append("## Progress\n")
+        steps = []
+        for i, s in enumerate(STAGE_ORDER):
+            cls = "kb-done" if i < at else "kb-current" if i == at else "kb-next"
+            steps.append(f"1. {lk(s, attrs='{ .' + cls + ' }')}")
+        out.append('<div class="kb-meta kb-stepper" markdown>\n\n' + "\n".join(steps) + "\n\n</div>\n")
+        if _vocab_definition(kb, stage):
+            out.append(f'<p class="kb-caption kb-meta" markdown>**{esc(kb.label(stage))}:** {esc(_vocab_definition(kb, stage))}</p>\n')
+
+    # Use cases: cards when the pilot describes them, otherwise chips.
+    ucs = [u for u in p.values("dcterms:subject") if u in kb.by_id]
     if ucs:
-        for u in ucs:
-            r = kb.by_id.get(u)
-            if not r:
-                continue
-            out.append(f"### {r.title}\n")
-            if r.fields.get("dcterms:description"):
-                out.append(str(r.fields["dcterms:description"]).strip() + "\n")
-            themes = [t for t in r.values("dcat:theme") if t.startswith("theme:")]
-            out.append('<div class="kb-meta" markdown>\n\n' + lk(u, "Use case page") +
-                       (" · Data themes: " + ", ".join(lk(t) for t in themes) if themes else "") + "\n\n</div>\n")
-    else:
-        out.append("None listed yet.\n")
-    if "## Resources we use" not in text:
-        out.append("## Resources we use\n")
-        out.append(('<div class="kb-meta" markdown>\n\n' + "\n".join(f"- {lk(x)}" for x in p.values("dcterms:requires"))
-                    + "\n\n</div>\n") if p.values("dcterms:requires") else
-                   "None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.\n")
-    out.append("## Assets\n")
+        out.append("## Use cases\n")
+        if any(kb.by_id[u].fields.get("dcterms:description") for u in ucs):
+            cards = []
+            for u in ucs:
+                r = kb.by_id[u]
+                themes = [t for t in r.values("dcat:theme") if t.startswith("theme:")]
+                body = esc(one_line(r.fields.get("dcterms:description", ""), 280)) or "*Not described yet.*"
+                cards.append(f"-   **{lk(u)}**\n\n    ---\n\n    {body}\n" +
+                             (f"\n    :material-tag-multiple-outline: {', '.join(lk(t) for t in themes)}\n" if themes else ""))
+            out.append('<div class="grid cards kb-meta" markdown>\n\n' + "\n".join(cards) + "\n</div>\n")
+        else:
+            out.append('<div class="kb-meta kb-chiprow" markdown>\n\n' + " ".join(lk(u, attrs="{ .kb-tag .kb-tag--usecase }") for u in ucs) + "\n\n</div>\n")
+
+    if text:   # "## Resources we use", with what each is for, and anything else the pilot wrote
+        out.append(text + "\n")
     assets = sorted((r for r in kb.records if r.type == "adms:Asset" and r.fields.get("dcterms:isPartOf") == pid),
                     key=lambda r: r.title.lower())
     if assets:
+        out.append("## Assets\n")
         out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(
-            f"- {lk(a.id)}: {esc(one_line(a.fields.get('dcterms:description', ''), 200))}" for a in assets) +
-                   "\n\n</div>\n")
-    else:
-        out.append("None listed yet.\n")
+            f"- {lk(a.id)}: {esc(one_line(a.fields.get('dcterms:description', ''), 200))}" for a in assets) + "\n\n</div>\n")
+
     out.append("## Technical stack\n")
     out.append(f"<!-- kb:adherence {pid} -->\n")
+
     out.append("## Updates\n")
-    out.append(f"[:material-rss: Subscribe via RSS]({rel(here, f'feeds/{slug}.xml')})\n"
-               if (DOCS / "feeds" / f"{slug}.xml").exists() else "")
+    if (DOCS / "feeds" / f"{slug}.xml").exists():
+        out.append(f"[:material-rss: Subscribe via RSS]({rel(here, f'feeds/{slug}.xml')})\n")
     if updates:
-        rows = []
+        cards = []
         for e in sorted(updates, key=lambda e: str(e.get("date", "")), reverse=True):
             f = f"updates/{e.get('slug')}.md"
-            title = f"[{esc(e.get('title') or e.get('slug'))}]({f})" if (PILOTS_DIR / pilot.get("round", "") / slug / f).exists() \
-                else esc(e.get("title") or e.get("slug"))
+            title = esc(e.get("title") or e.get("slug"))
+            if (PILOTS_DIR / pilot.get("round", "") / slug / f).exists():
+                title = f"[{title}]({f})"
             authors = ", ".join(a.get("name", "") if isinstance(a, dict) else str(a) for a in e.get("authors") or [])
-            rows.append(f"**{title}**  \n{esc(e.get('date', ''))} · {esc(e.get('type', ''))}"
-                        + (f" · {esc(authors)}" if authors else "")
-                        + (f"  \n{esc(one_line(e['summary'], 300))}" if e.get("summary") else "") + "\n")
-        out.append('<div class="kb-meta" markdown>\n\n' + "\n".join(rows) + "\n</div>\n")
+            meta = " · ".join(x for x in [esc(e.get("date", "")), esc(e.get("type", "")), esc(authors)] if x)
+            cards.append(f"-   **{title}**\n\n    {meta}\n" +
+                         (f"\n    {esc(one_line(e['summary'], 300))}\n" if e.get("summary") else ""))
+        out.append('<div class="grid cards kb-meta" markdown>\n\n' + "\n".join(cards) + "\n</div>\n")
     else:
         out.append("No updates posted yet.\n")
-    source = p.fields.get("dcterms:source", "")
-    m = re.search(r"/blob/([0-9a-f]{7,40})/", str(source))
-    where = f"`pilot.yaml` at {m.group(1)[:7]}" if m and "pilot-profiles" not in source else \
-        "the pilot's profile" if "pilot-profiles" in str(source) else "the pilot registry"
+
     out.append("---\n")
-    out.append(f"Source: [{where}]({source})" if str(source).startswith("http") else f"Source: {where}")
-    out.append(f" · [:octicons-arrow-left-24: Pilot Journey]({rel(here, 'journey/index.md')})\n")
+    out.append(f"Source: {source_md(p.fields.get('dcterms:source', ''))}"
+               f" · [:octicons-arrow-left-24: Pilot Journey]({rel(here, 'journey/index.md')})\n")
     return "\n".join(out)
 
 

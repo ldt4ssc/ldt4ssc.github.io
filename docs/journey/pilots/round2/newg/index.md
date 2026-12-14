@@ -9,73 +9,59 @@ hide:
 
 # NeWG+
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS1 Interconnection of LDTs](ws:ws1){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 A two-scale digital twin pilot connecting a major wholesale food market in Madrid (Mercamadrid) with a medium-sized producer city in Lombardy (Codogno) to transform agrifood logistics and commerce into reusable, governed public digital infrastructure.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [Ayuntamiento de Madrid - Dirección General de la Oficina Digital (DGOD)](agent:ayuntamiento-de-madrid-direccion-general-de-la-oficina-digit)
 
-Work strand
-:   [WS1 Interconnection of LDTs](ws:ws1)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
-:   [Madrid](place:madrid), [Codogno](place:codogno)
-
-Partners
-:   [Ayuntamiento de Madrid - Dirección General de la Oficina Digital (DGOD)](agent:ayuntamiento-de-madrid-direccion-general-de-la-oficina-digit) (Pilot lead), [Comune di Codogno](agent:comune-di-codogno) (Public authority), [capillar IT](agent:capillar-it) (Technology partner & Technical coordinator), [SEAMWARE](agent:seamware) (Technology partner), [Mines Paris - PSL](agent:mines-paris-psl) (Research), [Politecnico di Milano (POLIMI)](agent:politecnico-di-milano-polimi) (Research)
-
-Contact
+:material-account-outline: Contact
 :   Ayuntamiento de Madrid - DGOD (Fernando Álvarez García) & capillar IT (Javier Esquillor, Andrés Julián) (Ayuntamiento de Madrid - Dirección General de la Oficina Digital (DGOD) / capillar IT), <alvarezgf@madrid.es>
 
-Repository
+:material-map-marker-outline: Places
+:   [Madrid](place:madrid) (ES), [Codogno](place:codogno) (IT)
+
+:material-calendar-range: Dates
+:   2026-08-31 to 2028-02-29
+
+:material-handshake-outline: Partners
+:   [Ayuntamiento de Madrid - Dirección General de la Oficina Digital (DGOD)](agent:ayuntamiento-de-madrid-direccion-general-de-la-oficina-digit) (Pilot lead), [Comune di Codogno](agent:comune-di-codogno) (Public authority), [capillar IT](agent:capillar-it) (Technology partner & Technical coordinator), [SEAMWARE](agent:seamware) (Technology partner), [Mines Paris - PSL](agent:mines-paris-psl) (Research), [Politecnico di Milano (POLIMI)](agent:politecnico-di-milano-polimi) (Research)
+
+:material-link-variant: Links
+:   [Madrid Digital Twin (Gemelo Digital de Madrid)](https://gemelo.madrid.es/en/), [Codogno Digital Twin (POLIMI)](https://codogno-digital-twin.netlify.app/), [LDT4SSC Knowledge Hub — NeWG+ Pilot Page](https://knowledgehub.ldt4ssc.eu/journey/pilots/round2/newg/)
+
+:material-source-repository: Repository
 :   <https://github.com/Capillar-IT/ldt4ssc-newg>
 
 </div>
 
-- **Pilot lead:** [Ayuntamiento de Madrid - Dirección General de la Oficina Digital (DGOD)](agent:ayuntamiento-de-madrid-direccion-general-de-la-oficina-digit)
-- **Start date:** 2026-08-31
-- **End date:** 2028-02-29
-- **Link:** [Madrid Digital Twin (Gemelo Digital de Madrid)](https://gemelo.madrid.es/en/)
-- **Link:** [Codogno Digital Twin (POLIMI)](https://codogno-digital-twin.netlify.app/)
-- **Link:** [LDT4SSC Knowledge Hub — NeWG+ Pilot Page](https://knowledgehub.ldt4ssc.eu/journey/pilots/round2/newg/)
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Fresh-food logistics optimisation
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:newg-fresh-food-logistics-optimisation)
+[Fresh-food logistics optimisation](usecase:newg-fresh-food-logistics-optimisation){ .kb-tag .kb-tag--usecase } [Governed data publishing](usecase:newg-governed-data-publishing){ .kb-tag .kb-tag--usecase } [Agrifood corridor simulation & planning](usecase:newg-agrifood-corridor-simulation-planning){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Governed data publishing
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:newg-governed-data-publishing)
-
-</div>
-
-### Agrifood corridor simulation & planning
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:newg-agrifood-corridor-simulation-planning)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -85,35 +71,46 @@ None listed yet.
 
 [:material-rss: Subscribe via RSS](../../../../feeds/newg.xml)
 
-<div class="kb-meta" markdown>
+<div class="grid cards kb-meta" markdown>
 
-**[H3 Smart Mesh POC architecture and dynamic spatial-temporal granularity framework defined with Mines Paris - PSL](updates/2026-11-19-h3-smart-mesh-poc-and-dynamic-granularity-framework.md)**  
-2026-11-19 · general · Andrés Julián, Yu Liu, Javier Esquillor, Alberto L.  
-Through our November bi-weekly technical working sessions between capillar IT and Mines Paris — PSL, we have defined the H3 Spatial Smart Mesh Proof-of-Concept (POC) architecture and the spatial-tempo
+-   **[H3 Smart Mesh POC architecture and dynamic spatial-temporal granularity framework defined with Mines Paris - PSL](updates/2026-11-19-h3-smart-mesh-poc-and-dynamic-granularity-framework.md)**
 
-**[NeWG+ participates in the LDT4SSC Pilots Needs Assessment Workshop](updates/2026-11-18-ldt4ssc-pilots-needs-assessment-workshop.md)**  
-2026-11-18 · event · Andrés Julián, Paula Callejas  
-Representatives of the NeWG+ consortium participated in the LDT4SSC Needs Assessment Workshop for Pilots organised across Work Strands 1, 2, and 3 to benchmark technical and non-technical building-blo
+    2026-11-19 · general · Andrés Julián, Yu Liu, Javier Esquillor, Alberto L.
 
-**[Month 2 deliverables completed: Data Management & Ethics baseline and Interoperability Self-Assessment V1](updates/2026-10-30-m2-data-management-and-interoperability-baseline.md)**  
-2026-10-30 · milestone · Fernando Álvarez García, Javier Esquillor, Andrés Julián  
-The NeWG+ consortium has completed its Month 2 (M2) foundational deliverables—the Data Management Plan & Ethics baseline (PD1) and the initial LDT4SSC Interoperability Self-Assessment (PD2 V1 / ISAQ)—
+    Through our November bi-weekly technical working sessions between capillar IT and Mines Paris — PSL, we have defined the H3 Spatial Smart Mesh Proof-of-Concept (POC) architecture and the spatial-tempo
 
-**[NeWG+ Madrid operational kick-off with Mercamadrid, sector associations, and municipal areas](updates/2026-10-18-mercamadrid-and-municipal-areas-kickoff.md)**  
-2026-10-18 · event · Fernando Álvarez García, Javier Esquillor, Andrés Julián  
-We held the NeWG+ Madrid Operational Kick-Off bringing together Mercamadrid, wholesale and retail sector associations (AEMPM, ADEPESCA, COMAPES), and the five participating municipal areas of Ayuntami
+-   **[NeWG+ participates in the LDT4SSC Pilots Needs Assessment Workshop](updates/2026-11-18-ldt4ssc-pilots-needs-assessment-workshop.md)**
 
-**[Madrid Open Data catalog audit completed to power the multi-resolution H3 Smart Mesh](updates/2026-10-15-madrid-open-data-h3-smart-mesh-audit.md)**  
-2026-10-15 · general · Andrés Julián, Javier Esquillor  
-We have completed a comprehensive technical audit and live stream verification of the Madrid Open Data Portal (datos.madrid.es), informo.madrid.es, and mc30.es across 131 catalog entries to map the re
+    2026-11-18 · event · Andrés Julián, Paula Callejas
 
-**[NeWG+ Pilot Grant Agreement signed and WS1 consortium officially launched](updates/2026-08-31-pilot-grant-agreement-signed-and-launch.md)**  
-2026-08-31 · milestone · Fernando Álvarez García, Javier Esquillor, Andrés Julián  
-The NeWG+ pilot (New Wholesale Market Generation: cities digital infrastructure implementation through sustainable logistics and commerce) has officially entered into force following the signature of
+    Representatives of the NeWG+ consortium participated in the LDT4SSC Needs Assessment Workshop for Pilots organised across Work Strands 1, 2, and 3 to benchmark technical and non-technical building-blo
+
+-   **[Month 2 deliverables completed: Data Management & Ethics baseline and Interoperability Self-Assessment V1](updates/2026-10-30-m2-data-management-and-interoperability-baseline.md)**
+
+    2026-10-30 · milestone · Fernando Álvarez García, Javier Esquillor, Andrés Julián
+
+    The NeWG+ consortium has completed its Month 2 (M2) foundational deliverables—the Data Management Plan & Ethics baseline (PD1) and the initial LDT4SSC Interoperability Self-Assessment (PD2 V1 / ISAQ)—
+
+-   **[NeWG+ Madrid operational kick-off with Mercamadrid, sector associations, and municipal areas](updates/2026-10-18-mercamadrid-and-municipal-areas-kickoff.md)**
+
+    2026-10-18 · event · Fernando Álvarez García, Javier Esquillor, Andrés Julián
+
+    We held the NeWG+ Madrid Operational Kick-Off bringing together Mercamadrid, wholesale and retail sector associations (AEMPM, ADEPESCA, COMAPES), and the five participating municipal areas of Ayuntami
+
+-   **[Madrid Open Data catalog audit completed to power the multi-resolution H3 Smart Mesh](updates/2026-10-15-madrid-open-data-h3-smart-mesh-audit.md)**
+
+    2026-10-15 · general · Andrés Julián, Javier Esquillor
+
+    We have completed a comprehensive technical audit and live stream verification of the Madrid Open Data Portal (datos.madrid.es), informo.madrid.es, and mc30.es across 131 catalog entries to map the re
+
+-   **[NeWG+ Pilot Grant Agreement signed and WS1 consortium officially launched](updates/2026-08-31-pilot-grant-agreement-signed-and-launch.md)**
+
+    2026-08-31 · milestone · Fernando Álvarez García, Javier Esquillor, Andrés Julián
+
+    The NeWG+ pilot (New Wholesale Market Generation: cities digital infrastructure implementation through sustainable logistics and commerce) has officially entered into force following the signature of
 
 </div>
 
 ---
 
-Source: [`pilot.yaml` at 9d31de6](https://github.com/Capillar-IT/ldt4ssc-newg/blob/9d31de663edfd60a9ec6da983618968eecd07704/pilot.yaml)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: [`pilot.yaml` at 9d31de6](https://github.com/Capillar-IT/ldt4ssc-newg/blob/9d31de663edfd60a9ec6da983618968eecd07704/pilot.yaml) · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

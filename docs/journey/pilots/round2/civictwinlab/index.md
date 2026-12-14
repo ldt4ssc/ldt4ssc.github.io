@@ -9,58 +9,50 @@ hide:
 
 # CivicTwinLab
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS2 Creation of LDTs](ws:ws2){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 A cross-sectoral civic digital twin integrating climate, infrastructure, and emergency management data to support evidence-based governance, disaster preparedness, and citizen transparency in two European cities.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [Baral Geohaus - Geoconsulting AG](agent:baral-geohaus-geoconsulting-ag)
 
-Work strand
-:   [WS2 Creation of LDTs](ws:ws2)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
+:material-map-marker-outline: Places
 :   [Ingolstadt](place:ingolstadt), [Zagreb](place:zagreb)
 
-Partners
-:   [Baral Geohaus - Geoconsulting AG](agent:baral-geohaus-geoconsulting-ag) (Partner)
+:material-calendar-range: Dates
+:   from 2026-09-15
 
-Contact
-:   Baral Geohaus - Geoconsulting AG
+:material-handshake-outline: Partners
+:   [Baral Geohaus - Geoconsulting AG](agent:baral-geohaus-geoconsulting-ag) (Partner)
 
 </div>
 
-- **Pilot lead:** [Baral Geohaus - Geoconsulting AG](agent:baral-geohaus-geoconsulting-ag)
-- **Start date:** 2026-09-15
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Public climate & statistics dashboard
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:civictwinlab-public-climate-statistics-dashboard)
+[Public climate & statistics dashboard](usecase:civictwinlab-public-climate-statistics-dashboard){ .kb-tag .kb-tag--usecase } [Emergency & disaster scenario planning](usecase:civictwinlab-emergency-disaster-scenario-planning){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Emergency & disaster scenario planning
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:civictwinlab-emergency-disaster-scenario-planning)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -74,5 +66,4 @@ No updates posted yet.
 
 ---
 
-Source: [the pilot registry](https://docs.google.com/spreadsheets/d/e/2PACX-1vT9r0KcIhKLggTKbkD4HJM5zmCXYoVlTIhhriJw9RvlHdAGdZW7Sf6tq0w6wq9UBbVbNSnhMHn5Uf7e/pub?gid=0&single=true&output=csv)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: the pilot registry · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

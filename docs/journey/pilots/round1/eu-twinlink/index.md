@@ -9,66 +9,50 @@ hide:
 
 # EUTwinLink
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 1](call:open-call-1){ .kb-tag } [WS1 Interconnection of LDTs](ws:ws1){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 EUTwinLink interconnects Local Digital Twins in Cartagena, Almelo, Hamburg (Port), and Aruba (Airport) with shared data models, scenario simulation, and citizen dashboards to drive evidence-based decisions on air quality, energy, and decarbonisation.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 1](call:open-call-1)
+:material-account-tie: Pilot lead
+:   [Ayuntamiento de Cartagena](agent:ayuntamiento-de-cartagena)
 
-Work strand
-:   [WS1 Interconnection of LDTs](ws:ws1)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
+:material-map-marker-outline: Places
 :   [Cartagena](place:cartagena), [Almelo](place:almelo)
 
-Partners
-:   [Ayuntamiento de Cartagena](agent:ayuntamiento-de-cartagena) (Pilot lead), [Almelo Energie](agent:almelo-energie) (Partner), [Ertico](agent:ertico) (Partner), [iLabs Technologies](agent:ilabs-technologies) (Partner), [FHC Corp](agent:fhc-corp) (Partner), [Nunsys](agent:nunsys) (Partner), [iSHARE](agent:ishare-2) (Partner), [LogiNex](agent:loginex) (Partner), [University of the Aegean](agent:university-of-the-aegean) (Partner), [HyEnSys](agent:hyensys) (Partner)
+:material-calendar-range: Dates
+:   from 2026-05-15
 
-Contact
-:   Ayuntamiento de Cartagena
+:material-handshake-outline: Partners
+:   [Ayuntamiento de Cartagena](agent:ayuntamiento-de-cartagena) (Pilot lead), [Almelo Energie](agent:almelo-energie) (Partner), [Ertico](agent:ertico) (Partner), [iLabs Technologies](agent:ilabs-technologies) (Partner), [FHC Corp](agent:fhc-corp) (Partner), [Nunsys](agent:nunsys) (Partner), [iSHARE](agent:ishare-2) (Partner), [LogiNex](agent:loginex) (Partner), [University of the Aegean](agent:university-of-the-aegean) (Partner), [HyEnSys](agent:hyensys) (Partner)
 
 </div>
 
-- **Pilot lead:** [Ayuntamiento de Cartagena](agent:ayuntamiento-de-cartagena)
-- **Start date:** 2026-05-15
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Positive energy districts
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:eu-twinlink-positive-energy-districts)
+[Positive energy districts](usecase:eu-twinlink-positive-energy-districts){ .kb-tag .kb-tag--usecase } [Low emission zones](usecase:eu-twinlink-low-emission-zones){ .kb-tag .kb-tag--usecase } [Sustainable travel corridors](usecase:eu-twinlink-sustainable-travel-corridors){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Low emission zones
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:eu-twinlink-low-emission-zones)
-
-</div>
-
-### Sustainable travel corridors
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:eu-twinlink-sustainable-travel-corridors)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -82,5 +66,4 @@ No updates posted yet.
 
 ---
 
-Source: [the pilot registry](https://docs.google.com/spreadsheets/d/e/2PACX-1vT9r0KcIhKLggTKbkD4HJM5zmCXYoVlTIhhriJw9RvlHdAGdZW7Sf6tq0w6wq9UBbVbNSnhMHn5Uf7e/pub?gid=0&single=true&output=csv)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: the pilot registry · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

@@ -9,58 +9,50 @@ hide:
 
 # AquaGuard-Twin
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS2 Creation of LDTs](ws:ws2){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 A satellite-only, hardware-free cross-border Local Digital Twin using Copernicus and open meteorological data to deliver predictive flood risk forecasting and resilience planning for small coastal municipalities.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [Multiversal IKE](agent:multiversal-ike)
 
-Work strand
-:   [WS2 Creation of LDTs](ws:ws2)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
+:material-map-marker-outline: Places
 :   [Pangaio](place:pangaio), [Limanu](place:limanu)
 
-Partners
-:   [Multiversal IKE](agent:multiversal-ike) (Partner), [Lioncode](agent:lioncode) (Partner), [Union Code X Monoproso pi IKE](agent:union-code-x-monoproso-pi-ike) (Partner), [Progresso](agent:progresso) (Partner), [International Hellenic University (IHU) -- Department of Science and Technology](agent:international-hellenic-university-ihu-department-of-science) (Partner), [Fundatia Magdalena Deijs](agent:fundatia-magdalena-deijs) (Partner)
+:material-calendar-range: Dates
+:   from 2026-09-15
 
-Contact
-:   Multiversal IKE
+:material-handshake-outline: Partners
+:   [Multiversal IKE](agent:multiversal-ike) (Partner), [Lioncode](agent:lioncode) (Partner), [Union Code X Monoproso pi IKE](agent:union-code-x-monoproso-pi-ike) (Partner), [Progresso](agent:progresso) (Partner), [International Hellenic University (IHU) -- Department of Science and Technology](agent:international-hellenic-university-ihu-department-of-science) (Partner), [Fundatia Magdalena Deijs](agent:fundatia-magdalena-deijs) (Partner)
 
 </div>
 
-- **Pilot lead:** [Multiversal IKE](agent:multiversal-ike)
-- **Start date:** 2026-09-15
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Predictive flood risk forecasting
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:aquaguard-twin-predictive-flood-risk-forecasting)
+[Predictive flood risk forecasting](usecase:aquaguard-twin-predictive-flood-risk-forecasting){ .kb-tag .kb-tag--usecase } [Drainage maintenance prioritisation & resilience planning](usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Drainage maintenance prioritisation & resilience planning
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -74,5 +66,4 @@ No updates posted yet.
 
 ---
 
-Source: [the pilot registry](https://docs.google.com/spreadsheets/d/e/2PACX-1vT9r0KcIhKLggTKbkD4HJM5zmCXYoVlTIhhriJw9RvlHdAGdZW7Sf6tq0w6wq9UBbVbNSnhMHn5Uf7e/pub?gid=0&single=true&output=csv)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: the pilot registry · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

@@ -9,58 +9,50 @@ hide:
 
 # GeoTwin-ELBG
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS2 Creation of LDTs](ws:ws2){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 A zero-hardware cross-border digital twin leveraging Copernicus satellite data and AI to deliver predictive air quality risk assessment and prescriptive policy analysis for small municipalities unable to afford physical sensor infrastructure.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [Lioncode EE](agent:lioncode-ee)
 
-Work strand
-:   [WS2 Creation of LDTs](ws:ws2)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
+:material-map-marker-outline: Places
 :   [Nestos](place:nestos), [Sandanski](place:sandanski)
 
-Partners
-:   [Lioncode EE](agent:lioncode-ee) (Partner), [Kavala Chamber of Commerce](agent:kavala-chamber-of-commerce) (Partner), [Laboratory of Geoinformatics - AUTH (LabGeo)](agent:laboratory-of-geoinformatics-auth-labgeo) (Partner)
+:material-calendar-range: Dates
+:   from 2026-09-15
 
-Contact
-:   Lioncode EE
+:material-handshake-outline: Partners
+:   [Lioncode EE](agent:lioncode-ee) (Partner), [Kavala Chamber of Commerce](agent:kavala-chamber-of-commerce) (Partner), [Laboratory of Geoinformatics - AUTH (LabGeo)](agent:laboratory-of-geoinformatics-auth-labgeo) (Partner)
 
 </div>
 
-- **Pilot lead:** [Lioncode EE](agent:lioncode-ee)
-- **Start date:** 2026-09-15
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Predictive air quality risk assessment
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:geotwin-elbg-predictive-air-quality-risk-assessment)
+[Predictive air quality risk assessment](usecase:geotwin-elbg-predictive-air-quality-risk-assessment){ .kb-tag .kb-tag--usecase } [Environmental policy scenario analysis](usecase:geotwin-elbg-environmental-policy-scenario-analysis){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Environmental policy scenario analysis
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:geotwin-elbg-environmental-policy-scenario-analysis)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -74,5 +66,4 @@ No updates posted yet.
 
 ---
 
-Source: [the pilot registry](https://docs.google.com/spreadsheets/d/e/2PACX-1vT9r0KcIhKLggTKbkD4HJM5zmCXYoVlTIhhriJw9RvlHdAGdZW7Sf6tq0w6wq9UBbVbNSnhMHn5Uf7e/pub?gid=0&single=true&output=csv)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: the pilot registry · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

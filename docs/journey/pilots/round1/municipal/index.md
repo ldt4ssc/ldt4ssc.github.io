@@ -9,71 +9,59 @@ hide:
 
 # MUNICIPAL
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 1](call:open-call-1){ .kb-tag } [WS1 Interconnection of LDTs](ws:ws1){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 The MUNICIPAL pilot demonstrates a networked ecosystem of Local Digital Twins across energy, mobility, and public services by interconnecting the cities of Murcia and Nicosia. It leverages the SIMPL middleware to enable sovereign, cross-border sharing of data and AI-driven digital services.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 1](call:open-call-1)
+:material-account-tie: Pilot lead
+:   [Ubitech](agent:ubitech)
 
-Work strand
-:   [WS1 Interconnection of LDTs](ws:ws1)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
-:   [Murcia](place:murcia), [Nicosia](place:nicosia)
-
-Partners
-:   [Ubitech](agent:ubitech) (Pilot lead), [Technical University of Denmark](agent:technical-university-of-denmark) (Research), [OdinS](agent:odins) (Technology partner), [AI-nergy](agent:ai-nergy) (Technology partner), [University of Cyprus](agent:university-of-cyprus) (Research), [Murcia Municipality](agent:murcia-municipality) (Public authority), [Nicosia Municipality](agent:nicosia-municipality) (Public authority)
-
-Contact
+:material-account-outline: Contact
 :   Stamatis Diakakis (Ubitech), <sdiakakis@ubitech.eu>
 
-Repository
+:material-map-marker-outline: Places
+:   [Murcia](place:murcia) (ES), [Nicosia](place:nicosia) (CY)
+
+:material-calendar-range: Dates
+:   2026-05-14 to 2027-11-14
+
+:material-handshake-outline: Partners
+:   [Ubitech](agent:ubitech) (Pilot lead), [Technical University of Denmark](agent:technical-university-of-denmark) (Research), [OdinS](agent:odins) (Technology partner), [AI-nergy](agent:ai-nergy) (Technology partner), [University of Cyprus](agent:university-of-cyprus) (Research), [Murcia Municipality](agent:murcia-municipality) (Public authority), [Nicosia Municipality](agent:nicosia-municipality) (Public authority)
+
+:material-link-variant: Links
+:   [UBITECH MUNICIPAL Press Release](https://ubitech.eu/ubitech-awarded-ldt4ssc-cascading-grant-to-advance-cross-border-digital-twin-interconnection/)
+
+:material-source-repository: Repository
 :   <https://github.com/ptriantis-ubitech/ldt4ssc-municipal>
 
 </div>
 
-- **Pilot lead:** [Ubitech](agent:ubitech)
-- **Start date:** 2026-05-14
-- **End date:** 2027-11-14
-- **Link:** [UBITECH MUNICIPAL Press Release](https://ubitech.eu/ubitech-awarded-ldt4ssc-cascading-grant-to-advance-cross-border-digital-twin-interconnection/)
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Mobility
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:municipal-mobility)
+[Mobility](usecase:municipal-mobility){ .kb-tag .kb-tag--usecase } [Air-quality](usecase:municipal-air-quality){ .kb-tag .kb-tag--usecase } [Public lighting](usecase:municipal-public-lighting){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Air-quality
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:municipal-air-quality)
-
-</div>
-
-### Public lighting
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:municipal-public-lighting)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -83,15 +71,16 @@ None listed yet.
 
 [:material-rss: Subscribe via RSS](../../../../feeds/municipal.xml)
 
-<div class="kb-meta" markdown>
+<div class="grid cards kb-meta" markdown>
 
-**[MUNICIPAL Project Kick-Off in Murcia](updates/2026-08-07-municipal-kickoff.md)**  
-2026-08-07 · event · Panagiotis Triantis  
-The MUNICIPAL pilot project has officially launched following our kick-off meeting hosted by the City Council of Murcia on July 7th and 8th. The event brought together our consortium of seven partners
+-   **[MUNICIPAL Project Kick-Off in Murcia](updates/2026-08-07-municipal-kickoff.md)**
+
+    2026-08-07 · event · Panagiotis Triantis
+
+    The MUNICIPAL pilot project has officially launched following our kick-off meeting hosted by the City Council of Murcia on July 7th and 8th. The event brought together our consortium of seven partners
 
 </div>
 
 ---
 
-Source: [`pilot.yaml` at bbdfb4d](https://github.com/ptriantis-ubitech/ldt4ssc-municipal/blob/bbdfb4deda5b2752a7c1ce996cd3572610bac9ca/pilot.yaml)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: [`pilot.yaml` at bbdfb4d](https://github.com/ptriantis-ubitech/ldt4ssc-municipal/blob/bbdfb4deda5b2752a7c1ce996cd3572610bac9ca/pilot.yaml) · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

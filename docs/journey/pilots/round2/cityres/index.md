@@ -9,58 +9,50 @@ hide:
 
 # CITYRES
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS2 Creation of LDTs](ws:ws2){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 A federated Local Digital Twin pilot demonstrating that smaller municipalities can deploy effective, data-driven climate resilience services using commonly available data sources and replicable architectures.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [Municipality of Kočevje](agent:municipality-of-kocevje)
 
-Work strand
-:   [WS2 Creation of LDTs](ws:ws2)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
+:material-map-marker-outline: Places
 :   [Kočevje](place:kocevje), [Onda](place:onda)
 
-Partners
-:   [Municipality of Kočevje](agent:municipality-of-kocevje) (Pilot lead), [VTC](agent:vtc) (Partner), [Riko](agent:riko) (Partner)
+:material-calendar-range: Dates
+:   from 2026-09-15
 
-Contact
-:   Municipality of Kočevje
+:material-handshake-outline: Partners
+:   [Municipality of Kočevje](agent:municipality-of-kocevje) (Pilot lead), [VTC](agent:vtc) (Partner), [Riko](agent:riko) (Partner)
 
 </div>
 
-- **Pilot lead:** [Municipality of Kočevje](agent:municipality-of-kocevje)
-- **Start date:** 2026-09-15
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Multi-hazard early warning
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:cityres-multi-hazard-early-warning)
+[Multi-hazard early warning](usecase:cityres-multi-hazard-early-warning){ .kb-tag .kb-tag--usecase } [Resilience impact assessment for spatial planning](usecase:cityres-resilience-impact-assessment-for-spatial-planning){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Resilience impact assessment for spatial planning
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:cityres-resilience-impact-assessment-for-spatial-planning)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -74,5 +66,4 @@ No updates posted yet.
 
 ---
 
-Source: [the pilot registry](https://docs.google.com/spreadsheets/d/e/2PACX-1vT9r0KcIhKLggTKbkD4HJM5zmCXYoVlTIhhriJw9RvlHdAGdZW7Sf6tq0w6wq9UBbVbNSnhMHn5Uf7e/pub?gid=0&single=true&output=csv)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: the pilot registry · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

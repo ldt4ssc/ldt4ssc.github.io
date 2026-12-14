@@ -9,70 +9,56 @@ hide:
 
 # ALEX
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS3 AI-based capabilities](ws:ws3){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 An AI-powered Local Digital Twin initiative evolving existing urban platforms into dynamic tools for building energy retrofit prioritisation, climate neutrality planning, and sustainable urban design.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [City of Helsinki](agent:city-of-helsinki)
 
-Work strand
-:   [WS3 AI-based capabilities](ws:ws3)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
-:   [Helsinki](place:helsinki), [Prague](place:prague)
-
-Partners
-:   [City of Helsinki](agent:city-of-helsinki) (Coordinator, Helsinki pilot), [Forum Virium Helsinki](agent:forum-virium-helsinki) (Development, Helsinki pilot), [Prague Institute of Planning and Development (IPR Praha)](agent:prague-institute-of-planning-and-development-ipr-praha) (Prague pilot), [Operator ICT](agent:operator-ict) (AI components, Prague pilot), [Institute of Computer Science of the Czech Academy of Sciences](agent:institute-of-computer-science-of-the-czech-academy-of-scienc) (Atmospheric and micro-scale simulation), [National Land Survey of Finland, Finnish Geospatial Research Institute](agent:national-land-survey-of-finland-finnish-geospatial-research) (Geospatial interoperability, Location Europe), [Visions](agent:visions) (Data space connector)
-
-Contact
+:material-account-outline: Contact
 :   Tapani Heino (City of Helsinki)
 
-Repository
+:material-map-marker-outline: Places
+:   [Helsinki](place:helsinki) (FI), [Prague](place:prague) (CZ)
+
+:material-calendar-range: Dates
+:   2026-08-31 to 2028-02-29
+
+:material-handshake-outline: Partners
+:   [City of Helsinki](agent:city-of-helsinki) (Coordinator, Helsinki pilot), [Forum Virium Helsinki](agent:forum-virium-helsinki) (Development, Helsinki pilot), [Prague Institute of Planning and Development (IPR Praha)](agent:prague-institute-of-planning-and-development-ipr-praha) (Prague pilot), [Operator ICT](agent:operator-ict) (AI components, Prague pilot), [Institute of Computer Science of the Czech Academy of Sciences](agent:institute-of-computer-science-of-the-czech-academy-of-scienc) (Atmospheric and micro-scale simulation), [National Land Survey of Finland, Finnish Geospatial Research Institute](agent:national-land-survey-of-finland-finnish-geospatial-research) (Geospatial interoperability, Location Europe), [Visions](agent:visions) (Data space connector)
+
+:material-source-repository: Repository
 :   <https://github.com/ALEX-LDT/ldt4ssc-alex>
 
 </div>
 
-- **Pilot lead:** [City of Helsinki](agent:city-of-helsinki)
-- **Start date:** 2026-08-31
-- **End date:** 2028-02-29
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Building energy retrofit prioritisation
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:alex-building-energy-retrofit-prioritisation)
+[Building energy retrofit prioritisation](usecase:alex-building-energy-retrofit-prioritisation){ .kb-tag .kb-tag--usecase } [Climate action scenario simulation](usecase:alex-climate-action-scenario-simulation){ .kb-tag .kb-tag--usecase } [Sustainable urban planning](usecase:alex-sustainable-urban-planning){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Climate action scenario simulation
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:alex-climate-action-scenario-simulation)
-
-</div>
-
-### Sustainable urban planning
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:alex-sustainable-urban-planning)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -86,5 +72,4 @@ No updates posted yet.
 
 ---
 
-Source: [`pilot.yaml` at ac64952](https://github.com/ALEX-LDT/ldt4ssc-alex/blob/ac6495248bf8db918bc70348a87526ffc2f94d1c/pilot.yaml)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: [`pilot.yaml` at ac64952](https://github.com/ALEX-LDT/ldt4ssc-alex/blob/ac6495248bf8db918bc70348a87526ffc2f94d1c/pilot.yaml) · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)

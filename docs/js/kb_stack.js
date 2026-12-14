@@ -30,6 +30,7 @@
         <ul class="kb-legend">${[3, 2, 1, 0].map(n => `<li>${KB.LEVEL_ICON[n]}<b>${counts[n]}</b> ${esc(D.levels[n].toLowerCase())}</li>`).join("")}
         ${failed ? `<li>${KB.FAILED_ICON}<b>${failed}</b> with a failed test</li>` : ""}</ul></div>
       ${uses.length ? "" : `<p class="kb-note">${esc(pilot.t)} lists no resources it uses yet, so no component counts as covered. Pilots list them under <code>uses</code> in their <code>pilot.yaml</code>.</p>`}
+      <details class="kb-board-more"${counts[0] < D.components.length ? " open" : ""}><summary>The Blueprint's ${D.components.length} components, and what ${esc(pilot.t)} could use for each</summary>
       <div class="kb-board-grid"><div>
         <p class="kb-caption">Data comes in from the sources, is acquired and managed, then feeds analysis, visualisations and decision-making. Connectivity components link this LDT to others. Select a component for details.</p>
         <div class="kb-board">${LAYOUT.map(([row, regions]) => `<div class="kb-row kb-row--${row}">${regions.map(([h, cols]) => {
@@ -54,7 +55,7 @@
             });
             return `<div><h5>${t}<span>${bbs.filter(b => D.components.some(c => c.bbs.includes(b.id) && level(c.id))).length} of ${bbs.length}</span></h5>${rows.join("")}</div>`;
           }).join("")}</div></section>
-      </div><aside class="kb-rail" aria-live="polite"></aside></div>
+      </div><aside class="kb-rail" aria-live="polite"></aside></div></details>
       <p><a href="${esc(KB.site(pilot.adhu))}">Adherence per component, as a table</a> · <a href="${esc(KB.site("blueprint/explorer/?pilot=" + encodeURIComponent(pilot.id)))}">Blueprint explorer</a></p>
     </div>`;
 

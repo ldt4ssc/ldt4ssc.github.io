@@ -9,66 +9,50 @@ hide:
 
 # UrbanIntelligence
 
+<div class="kb-meta kb-chiprow" markdown>
+
+[LDT4SSC open call 2](call:open-call-2){ .kb-tag } [WS1 Interconnection of LDTs](ws:ws1){ .kb-tag } [Explore](stage:explore){ .kb-tag .kb-tag--stage }
+
+</div>
+
 A federated urban data space interconnecting two municipal Local Digital Twins to enable cross-city data sharing, predictive traffic planning, and environmental scenario analysis.
 
 <div class="kb-meta kb-facts" markdown>
 
-Open call
-:   [LDT4SSC open call 2](call:open-call-2)
+:material-account-tie: Pilot lead
+:   [City of Kranj](agent:city-of-kranj)
 
-Work strand
-:   [WS1 Interconnection of LDTs](ws:ws1)
-
-Stage
-:   [Explore](stage:explore)
-
-Places
+:material-map-marker-outline: Places
 :   [Kranj](place:kranj), [Pula](place:pula)
 
-Partners
-:   [City of Kranj](agent:city-of-kranj) (Pilot lead), [Riko](agent:riko) (Partner), [3fs](agent:3fs) (Partner)
+:material-calendar-range: Dates
+:   from 2026-09-15
 
-Contact
-:   City of Kranj
+:material-handshake-outline: Partners
+:   [City of Kranj](agent:city-of-kranj) (Pilot lead), [Riko](agent:riko) (Partner), [3fs](agent:3fs) (Partner)
 
 </div>
 
-- **Pilot lead:** [City of Kranj](agent:city-of-kranj)
-- **Start date:** 2026-09-15
+## Progress
+
+<div class="kb-meta kb-stepper" markdown>
+
+1. [Explore](stage:explore){ .kb-current }
+1. [Validate](stage:validate){ .kb-next }
+1. [Define](stage:define){ .kb-next }
+1. [Implement](stage:implement){ .kb-next }
+
+</div>
+
+<p class="kb-caption kb-meta" markdown>**Explore:** Stage 1 of the LDT4SSC development methodology.</p>
 
 ## Use cases
 
-### Traffic & environmental data sharing
+<div class="kb-meta kb-chiprow" markdown>
 
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:urbanintelligence-traffic-environmental-data-sharing)
+[Traffic & environmental data sharing](usecase:urbanintelligence-traffic-environmental-data-sharing){ .kb-tag .kb-tag--usecase } [Predictive traffic & event planning](usecase:urbanintelligence-predictive-traffic-event-planning){ .kb-tag .kb-tag--usecase } [Environmental measure scenario analysis](usecase:urbanintelligence-environmental-measure-scenario-analysis){ .kb-tag .kb-tag--usecase }
 
 </div>
-
-### Predictive traffic & event planning
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:urbanintelligence-predictive-traffic-event-planning)
-
-</div>
-
-### Environmental measure scenario analysis
-
-<div class="kb-meta" markdown>
-
-[Use case page](usecase:urbanintelligence-environmental-measure-scenario-analysis)
-
-</div>
-
-## Resources we use
-
-None listed yet. Pilots list the resources they use under `uses` in their `pilot.yaml`.
-
-## Assets
-
-None listed yet.
 
 ## Technical stack
 
@@ -82,5 +66,4 @@ No updates posted yet.
 
 ---
 
-Source: [the pilot registry](https://docs.google.com/spreadsheets/d/e/2PACX-1vT9r0KcIhKLggTKbkD4HJM5zmCXYoVlTIhhriJw9RvlHdAGdZW7Sf6tq0w6wq9UBbVbNSnhMHn5Uf7e/pub?gid=0&single=true&output=csv)
- · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
+Source: the pilot registry · [:octicons-arrow-left-24: Pilot Journey](../../../index.md)
