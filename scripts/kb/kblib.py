@@ -865,6 +865,9 @@ class Linker:
         owners = self.owners.get(_name_key(name), set()) if len(name) >= NAME_MIN else set()
         records = [x for x in owners if not x.startswith("term:")]
         terms = [x for x in owners if x.startswith("term:")]
+        if len(records) > 1:   # a product and its organisation share the name ("KServe"): the product
+            assets = [x for x in records if self.kb.by_id[x].type == "adms:Asset"]
+            records = assets if len(assets) == 1 else records
         if len(records) == 1:   # a record's name, even if a glossary term has it too: the record
             return records[0], key in self.addresses.get(records[0], ())
         if not records and len(terms) == 1:
