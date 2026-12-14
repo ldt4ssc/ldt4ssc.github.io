@@ -133,8 +133,8 @@ extra:
   generator: false  # hide "Made with Material for MkDocs"
   homepage: https://ldt4ssc.eu/ # logo links back to project home, instead of KH home
   kb:                       # settings of docs/overrides/hooks/kb_pages.py
-    link_first_only: true   # link only the first mention of each record on a page
-    terms_first_only: true  # highlight only the first mention of each glossary term on a page
+    link_first_only: section   # link the first mention of each record in each section (h2); true: on the page
+    terms_first_only: true     # highlight only the first mention of each glossary term on a page
 
 extra_javascript:
 #  - js/footer.js

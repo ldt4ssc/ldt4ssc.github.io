@@ -947,11 +947,9 @@ class MentionTreeprocessor(Treeprocessor):
         self.found, self._seen, self._external = set(), set(), []
 
     def run(self, root):
-        # Explicit links win: a record the page links explicitly is not linked again by name.
-        for a in root.iter("a"):
-            rid = self.linker.resolve_href(a.get("href", ""), self.source)
-            if rid:
-                self._seen.add(rid)
+        # In reading order: a record already linked in the text (explicitly or by name) is not linked again,
+        # in the page or, with first_only="section", until the next h2. Links in kb-meta blocks (key facts,
+        # "used by") do not count, so a description above the facts still links what they list.
         self._walk(root, True)
         external, self._external = self._external, []
         if self.on_external:
@@ -967,10 +965,15 @@ class MentionTreeprocessor(Treeprocessor):
         if names:
             el.text = self._text(el, el.text, None)
         for child in children:
+            if child.tag == "h2":   # a new section: what is linked once per section is linked again
+                self._seen = {x for x in self._seen if (self.terms_first_only if x.startswith("term:")
+                                                         else self.first_only) != "section"}
             if child.tag == "a":
                 rid = self.linker.resolve_href(child.get("href", ""), self.source)
                 if rid and rid != self.subject:
                     self.found.add(rid)
+                    if names:
+                        self._seen.add(rid)
                 if self.on_explicit:
                     self.on_explicit(child, rid)
                 if not rid and names and "kb-external" not in (child.tail or "").split("}", 1)[0]:
