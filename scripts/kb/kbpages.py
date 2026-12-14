@@ -1078,11 +1078,13 @@ class Site:
         return "\n".join(out)
 
     def update_entries(self) -> dict:
-        """The aggregator's index of all updates, by (pilot short name, slug)."""
+        """Every update, by (pilot short name, slug), from each pilot's updates_index.json (the aggregator caps
+        all_updates_index.json at the latest 200)."""
         if not hasattr(self, "_update_entries"):
-            index = DOCS / "journey" / "all_updates_index.json"
-            entries = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
-            self._update_entries = {(e.get("short_name"), e.get("slug")): e for e in entries}
+            self._update_entries = {}
+            for index in sorted(PILOTS_DIR.glob("*/*/updates_index.json")):
+                for e in json.loads(index.read_text(encoding="utf-8")) or []:
+                    self._update_entries[(e.get("short_name") or index.parent.name, e.get("slug"))] = e
         return self._update_entries
 
     def update_page(self, markdown: str, meta: dict, here: str) -> str:

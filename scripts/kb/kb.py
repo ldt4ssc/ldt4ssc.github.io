@@ -283,10 +283,11 @@ def write_outputs(kb, graph, derived) -> list[dict]:
     return kblib.validate(cat, DCAT_AP_SHAPES[0])
 
 
-def write_harvest_report(kb, links, shacl) -> None:
+def write_harvest_report(kb, links, shacl) -> bool:
+    """Rewrite kb/harvested/REPORT.md with the findings. False when there is no harvest to report on."""
     reports = harvest.load_reports()
     if not reports:
-        return
+        return False
     by_pilot = defaultdict(list)
     contributors = defaultdict(list)
     for r in kb.records:
@@ -307,6 +308,7 @@ def write_harvest_report(kb, links, shacl) -> None:
     ordered = {p: sorted(fs, key=lambda f: (f["focus"], f["path"], f["severity"], f["message"]))
                for p, fs in by_pilot.items()}
     harvest.write_report(reports, ordered)
+    return True
 
 
 def cmd_build(args) -> int:
@@ -316,7 +318,17 @@ def cmd_build(args) -> int:
         f"{len(kb.pages)} Hub pages, {len(kb.documents)} other pages and {len(kb.updates)} pilot updates.")
     links, shacl, graph = check(kb)
     curated, harvested = print_findings(links, shacl, args.all)
-    write_harvest_report(kb, links, shacl)
+    rewritten = write_harvest_report(kb, links, shacl)
+    # The editors' CSV files: listed in the harvest report (and its issue), not failing the build.
+    problems = curated_file_problems(kb)
+    report = kblib.KB / "harvested" / "REPORT.md"
+    if problems and rewritten and report.exists():
+        report.write_text(report.read_text(encoding="utf-8").rstrip() + "\n\n## KB editors' files\n\n"
+                          "Rows that no longer match the Knowledge Base, after a harvest or an edit. "
+                          "Fix them in the file named.\n\n" + "\n".join(f"- {x}" for x in problems) + "\n",
+                          encoding="utf-8")
+    for x in problems:
+        say(f"Editors' files: {x}")
     if curated:
         say(f"\nBuild failed: {curated} problems in curated records.")
         return 1
@@ -340,10 +352,11 @@ def cmd_build(args) -> int:
     return 0
 
 
-def cmd_check(args) -> int:
-    kb = kblib.KnowledgeBase()
-    links, shacl, _ = check(kb)
-    curated, _ = print_findings(links, shacl, args.all)
+def curated_file_problems(kb) -> list[str]:
+    """Problems in the KB editors' CSV files: kb/blueprint-tools.csv, kb/use-case-themes.csv, kb/pilot-uses.csv.
+    `kb.py check` fails on them; `kb.py build` lists them in the harvest report, since a pilot renaming a use case
+    or dropping a record can cause them between two harvests."""
+    out = []
     # kb/blueprint-tools.csv: known tables and components; a record that exists or was removed.
     removed = {line.split(",", 1)[0] for line in (kblib.KB / "REMOVED.csv").read_text(encoding="utf-8").splitlines()[1:]}
     components = set(kblib.Derived(kb).components)
@@ -354,31 +367,41 @@ def cmd_check(args) -> int:
             problems.append("no component")
         if row["record"] and row["record"] not in kb.by_id and row["record"] not in removed:
             problems.append(f"no record {row['record']}")
-        for p in problems:
-            say(f"kb/blueprint-tools.csv line {n} ({row['tool']}): {p}")
-        curated += len(problems)
+        out += [f"kb/blueprint-tools.csv line {n} ({row['tool']}): {x}" for x in problems]
     # kb/use-case-themes.csv: known use cases and data themes.
     data_themes = {kblib.compact(str(x)) for x in kb.vocab.subjects()}
     for n, row in enumerate(kblib.use_case_themes(), start=2):
-        problems = [] if kb.by_id.get(row["use_case"]) is not None and kb.by_id[row["use_case"]].type == "ldt4ssc:UseCase" \
-            else [f"no use case {row['use_case']}"]
+        r = kb.by_id.get(row["use_case"])
+        problems = [] if r is not None and r.type == "ldt4ssc:UseCase" else [
+            f"no use case {row['use_case']} (renamed by its pilot? its themes are not shown)"]
         problems += [f"unknown data theme {t}" for t in row["themes"] if not t.startswith("theme:") or t not in data_themes]
         if not row["themes"]:
             problems.append("no data theme")
-        for p in problems:
-            say(f"kb/use-case-themes.csv line {n} ({row['use_case']}): {p}")
-        curated += len(problems)
+        out += [f"kb/use-case-themes.csv line {n} ({row['use_case']}): {x}" for x in problems]
+    # Use cases without a row: a new or renamed use case has no data theme yet.
+    themed = {row["use_case"] for row in kblib.use_case_themes()}
+    out += [f"kb/use-case-themes.csv: no row for {r.id} ({r.title}), so it has no data theme"
+            for r in kb.records if r.type == "ldt4ssc:UseCase" and r.id not in themed]
     # kb/pilot-uses.csv: known pilots and resources, a source for each row.
     for n, row in enumerate(kblib.pilot_uses(), start=2):
-        problems = [] if kb.by_id.get(row["pilot"]) is not None and kb.by_id[row["pilot"]].type == "ldt4ssc:Pilot" \
-            else [f"no pilot {row['pilot']}"]
+        r = kb.by_id.get(row["pilot"])
+        problems = [] if r is not None and r.type == "ldt4ssc:Pilot" else [f"no pilot {row['pilot']}"]
         if row["resource"] not in kb.by_id:
             problems.append(f"no record {row['resource']}")
         if not (row.get("source") or "").strip():
             problems.append("no source")
-        for p in problems:
-            say(f"kb/pilot-uses.csv line {n} ({row['pilot']}, {row['resource']}): {p}")
-        curated += len(problems)
+        out += [f"kb/pilot-uses.csv line {n} ({row['pilot']}, {row['resource']}): {x}" for x in problems]
+    return out
+
+
+def cmd_check(args) -> int:
+    kb = kblib.KnowledgeBase()
+    links, shacl, _ = check(kb)
+    curated, _ = print_findings(links, shacl, args.all)
+    problems = curated_file_problems(kb)
+    for x in problems:
+        say(x)
+    curated += len(problems)
     say("\nOK" if not curated else f"\n{curated} problems in curated records.")
     return 1 if curated else 0
 
