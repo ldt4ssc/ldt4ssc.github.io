@@ -19,7 +19,7 @@
     D.hlcOf = r => [...new Set((r.c || []).map(c => D.comp[c].hlc))]
       .sort((a, b) => D.hlc.indexOf(a) - D.hlc.indexOf(b));
     D.recommended = new Set(D.components.flatMap(c => c.rec));
-    D.label = id => (D.res[id] && D.res[id].t) || D.labels[id] || id;
+    D.label = id => (D.res[id] && D.res[id].t) || (D.pilot[id] && D.pilot[id].t) || D.labels[id] || id;
     D.href = id => {
       const u = (D.res[id] && D.res[id].u) || (D.comp[id] && D.comp[id].u) || (D.pilot[id] && D.pilot[id].u) || D.urls[id];
       return u == null ? null : new URL(u, ROOT).href;

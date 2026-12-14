@@ -147,6 +147,7 @@ extra_javascript:
   - js/kb_explorer.js # the Blueprint explorer
   - js/kb_stack.js # a pilot's technical stack on its Journey page
   - js/kb_updates.js # pilot updates: cards, filters, the update modal and its giscus comments
+  - js/kb_glossary.js # the Glossary: a filter beside the A–Z bar
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
 
 

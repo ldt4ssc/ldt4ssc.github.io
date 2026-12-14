@@ -771,6 +771,26 @@ def _name_key(name: str) -> str:
     return name if len(name) < CASE_SENSITIVE_UNDER else name.lower()
 
 
+# External links to a record: a link to one of these addresses of a record leads to the record's page.
+RECORD_ADDRESS_FIELDS = ("dcat:landingPage", "foaf:homepage", "doap:repository")
+# Link texts that say where a link goes rather than what it is about: such a link stays external.
+GENERIC_LINK_TEXT = {"github", "gitlab", "website", "web site", "site", "link", "here", "pdf", "documentation",
+                     "docs", "repository", "repo", "source", "source code", "code", "homepage", "home page",
+                     "more", "read more", "learn more", "download", "user guide", "user manual", "specification"}
+
+
+def url_key(url: str) -> str:
+    """An address compared without its scheme, www., query, fragment, trailing slash or case."""
+    url = url.strip().split("#", 1)[0].split("?", 1)[0]
+    return re.sub(r"^https?://(www\.)?", "", url, flags=re.I).rstrip("/").lower()
+
+
+def generic_link_text(text: str) -> bool:
+    t = text.strip().lower()
+    return (not t or t in GENERIC_LINK_TEXT or t.startswith(("download", "http://", "https://", "www."))
+            or bool(re.fullmatch(r"[\w.-]+\.[a-z]{2,}(/\S*)?", t)))
+
+
 class Linker:
     """Finds the records a text mentions: by id as a link target, by a relative link to a record
     file, and by name (a record's title or other names), under the rules of automatic linking."""
@@ -795,6 +815,16 @@ class Linker:
                 owners.setdefault(key, set()).add(r.id)
                 spelled.setdefault(key, n)
         self.ambiguous = {spelled[k]: sorted(v) for k, v in owners.items() if len(v) > 1}
+        # Records by their own addresses, for external links (resolve_external).
+        self.by_address: dict[str, set[str]] = {}
+        self.addresses: dict[str, set[str]] = {}
+        for r in kb.records:
+            if r.type in LINKABLE_KINDS and r.type != "ldt4ssc:GlossaryTerm":
+                for f in RECORD_ADDRESS_FIELDS:
+                    for u in r.values(f):
+                        if isinstance(u, str) and u.startswith(("http://", "https://")):
+                            self.by_address.setdefault(url_key(u), set()).add(r.id)
+                            self.addresses.setdefault(r.id, set()).add(url_key(u))
         self.names = {k: next(iter(v)) for k, v in owners.items() if len(v) == 1}
         alts = []
         for key in sorted(self.names, key=len, reverse=True):
@@ -810,6 +840,37 @@ class Linker:
             rid = self.names.get(_name_key(m.group(0)))
             if rid:
                 yield m.start(), m.end(), rid
+
+    def resolve_external(self, href: str, text: str) -> tuple[str, bool] | None:
+        """The record an external link is about, and whether the link goes to the record's own address.
+        A link whose whole text is a record's name (not a glossary term's) is about that record, wherever it
+        goes; a link to a record's landing page, homepage or repository is too, unless its text says where
+        it goes ("GitHub", "Website", "Download …", a URL)."""
+        href = href.strip()
+        if not re.match(r"^https?://", href, re.I):
+            return None
+        key = url_key(href)
+        name = " ".join(text.split()).strip(" *_()")
+        rid = self.names.get(_name_key(name)) if len(name) >= NAME_MIN else None
+        if rid and not rid.startswith("term:"):
+            return rid, key in self.addresses.get(rid, ())
+        if generic_link_text(name):   # by address only: not when the text says where it goes
+            return None
+        rids = self.by_address.get(key, set())
+        if len(rids) > 1:   # an organisation and its product at one address: the product
+            assets = {x for x in rids if self.kb.by_id[x].type == "adms:Asset"}
+            rids = assets if len(assets) == 1 else rids
+        if len(rids) != 1:
+            return None
+        rid = next(iter(rids))
+        # An acronym or a code ("OGC", "ISO/IEC 30186") names an organisation or a standard, not necessarily the
+        # record at that address: only when it is the record's, as its name or in brackets ("… (ODRL)").
+        if re.fullmatch(r"[A-Z0-9][A-Z0-9 ./:&+-]*", name):
+            r = self.kb.by_id[rid]
+            names = [r.title] + [str(n) for n in r.values("skos:altLabel")]
+            if not any(n == name or f"({name})" in n for n in names):
+                return None
+        return rid, True
 
     def resolve_href(self, href: str, source: Path | None) -> str | None:
         """The record an explicit link points to: an id, or (from a record) a relative link to its file."""
@@ -836,20 +897,25 @@ class MentionTreeprocessor(Treeprocessor):
     """Walks the rendered page, never inside headings, code or existing links.
 
     Explicit links (an id as the target, or a relative link from a record to a record file) are
-    mentions. Plain names are mentions too, except inside blocks with the class `kb-meta`.
+    mentions. Plain names are mentions too, except inside blocks with the class `kb-meta`, and so are
+    external links to a record (Linker.resolve_external), outside those blocks. A link followed by
+    `{ .kb-external }` stays as written.
 
     collect mode (kb.py build): only records what the page mentions, for the graph.
     link mode (the MkDocs hook): also turns mentions of names into links, through
     `make_link(parent, record_id, text)`, the first one per page or all of them, and passes every
-    existing link to `on_explicit(element, record_id or None)`, which may rewrite it.
+    existing link to `on_explicit(element, record_id or None)`, which may rewrite it, and each external
+    link to a record to `on_external(parent, element, record_id, own_address)`, after the walk.
     """
 
     def __init__(self, md, linker: Linker, make_link=None, on_explicit=None, first_only: bool = True,
-                 terms_first_only: bool = True):
+                 terms_first_only: bool = True, on_external=None):
         super().__init__(md)
         self.linker = linker
         self.make_link = make_link
         self.on_explicit = on_explicit
+        self.on_external = on_external
+        self._external: list[tuple] = []
         self.first_only = first_only
         self.terms_first_only = terms_first_only
         self.subject: str | None = None      # the page's own record, never linked to itself
@@ -859,7 +925,7 @@ class MentionTreeprocessor(Treeprocessor):
 
     def reset(self, subject: str | None, source: Path | None) -> None:
         self.subject, self.source = subject, source
-        self.found, self._seen = set(), set()
+        self.found, self._seen, self._external = set(), set(), []
 
     def run(self, root):
         # Explicit links win: a record the page links explicitly is not linked again by name.
@@ -868,6 +934,10 @@ class MentionTreeprocessor(Treeprocessor):
             if rid:
                 self._seen.add(rid)
         self._walk(root, True)
+        external, self._external = self._external, []
+        if self.on_external:
+            for parent, a, rid, own in external:
+                self.on_external(parent, a, rid, own)
         return None
 
     def _walk(self, el, names: bool):
@@ -884,6 +954,12 @@ class MentionTreeprocessor(Treeprocessor):
                     self.found.add(rid)
                 if self.on_explicit:
                     self.on_explicit(child, rid)
+                if not rid and names and "kb-external" not in (child.tail or "").split("}", 1)[0]:
+                    hit = self.linker.resolve_external(child.get("href", ""), "".join(child.itertext()))
+                    if hit and hit[0] != self.subject:
+                        self.found.add(hit[0])
+                        self._seen.add(hit[0])
+                        self._external.append((el, child) + hit)
             elif child.tag not in SKIP_TAGS:
                 self._walk(child, names)
             if names:

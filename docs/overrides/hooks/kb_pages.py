@@ -13,6 +13,8 @@
    A pilot update's page gets its type, date, pilot and authors, and its comments (the update's Discussion).
 3. Links: a tree processor resolves ids as link targets ([PostGIS](res:postgis)) and records' relative
    links to record files, and links mentions of records and glossary terms by name, with a preview card.
+   An external link to a record's address, or named after a record, leads to the record's page instead
+   (kblib.Linker.resolve_external); a link followed by { .kb-external } stays as written.
    It uses kblib's matching code, as kb.py build does for the graph's dcterms:references.
 
 Settings in mkdocs.yml, under extra.kb: link_first_only, terms_first_only.
@@ -45,7 +47,7 @@ class HubLinks(kblib.MentionTreeprocessor):
     def __init__(self, md, site: kbpages.Site, settings: dict):
         super().__init__(md, site.linker, make_link=self._make_link, on_explicit=self._explicit,
                          first_only=settings.get("link_first_only", True),
-                         terms_first_only=settings.get("terms_first_only", True))
+                         terms_first_only=settings.get("terms_first_only", True), on_external=self._external_link)
         self.site = site
         self.here = ""
 
@@ -61,6 +63,25 @@ class HubLinks(kblib.MentionTreeprocessor):
             a.set("class", "kb-term")
         a.text = text
         return a
+
+    def _external_link(self, parent, a, rid: str, own_address: bool):
+        """An external link about a record leads to the record's page (its card on hover). If it went
+        elsewhere than the record's own address (a manual, an article), a small arrow keeps that link."""
+        target = self.site.page_of(rid)
+        if target is None:
+            return
+        original = a.get("href", "")
+        a.set("href", kbpages.rel(self.here, target))
+        a.set("data-preview", "")
+        for k in ("target", "rel"):
+            a.attrib.pop(k, None)
+        if own_address:
+            return
+        ext = etree.Element("a", {"href": original, "class": "kb-ext", "title": f"Original link: {original}",
+                                  "aria-label": "Original link (external)"})
+        ext.text = "\u2197"
+        ext.tail, a.tail = a.tail, None
+        parent.insert(list(parent).index(a) + 1, ext)
 
     def _explicit(self, a, rid):
         hit = self.site.resolve(a.get("href", ""), self.source)

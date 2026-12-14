@@ -54,13 +54,13 @@
         <div class="kb-selects">
           ${select("bb", "Building block", bbOpts)}${select("comp", "Component", compOpts)}
           ${select("type", "Type", options("type", byLabel(present("type"))))}${select("pilot", "Used by pilot", options("pilot", byLabel(present("pilot"))))}
-          <label class="kb-select"><span>Sort by</span><select data-f="sort"><option value="">Title</option>
-            <option value="type"${state.sort === "type" ? " selected" : ""}>Type</option><option value="layer"${state.sort === "layer" ? " selected" : ""}>Blueprint layer</option></select></label>
         </div>
         <label class="kb-check"><input type="checkbox" data-f="rec"${state.rec ? " checked" : ""}> Only what the Blueprint recommends or lists as an example</label>
         </div></details>
       </div>
-      <p class="kb-count" aria-live="polite"></p>
+      <div class="kb-results"><p class="kb-count" aria-live="polite"></p>
+        <label class="kb-select kb-select--inline"><span>Sort by</span><select data-f="sort"><option value="">Title</option>
+          <option value="type"${state.sort === "type" ? " selected" : ""}>Type</option><option value="layer"${state.sort === "layer" ? " selected" : ""}>Blueprint layer</option></select></label></div>
       <div class="kb-cards"></div>
       <p class="kb-more"></p>
     </div>`;
@@ -77,18 +77,26 @@
 
     function card(r) {
       const layers = D.hlcOf(r);
-      const badge = (key, id, text) => `<button type="button" class="kb-badge-btn" data-f="${key}" data-v="${esc(id)}">${esc(text || D.label(id))}</button>`;
+      // One badge style for everything on a card: layer, role, type, and what the Blueprint says. Clicking one filters.
+      const badge = (key, id, text, cls, style) => `<button type="button" class="kb-badge kb-badge--${cls}" data-f="${key}" data-v="${esc(id)}"` +
+        `${style ? ` style="${style}"` : ""} title="${esc(D.label(id))}">${esc(text || D.label(id))}</button>`;
+      const shortType = id => D.label(id).replace(/\s*\([^)]*\)\s*$/, "");   // "Data Persistence (ApplicationComponent)" → "Data Persistence"
+      const badges = layers.map(h => badge("layer", h, h, "layer", `--kb-c:var(--kb-hlc-${slug(h)})`))
+        .concat(r.ro ? [badge("role", r.ro, null, "role")] : [], (r.ty || []).map(t => badge("type", t, shortType(t), "type")));
+      const bp = [];
+      if (D.recommended.has(r.id)) bp.push("recommends it");
+      if ((r.bl || []).length) bp.push(`lists it, ${r.bl.map(t => "§" + D.bpt[t][0]).join(", ")}`);
+      if (bp.length) badges.push(`<span class="kb-badge kb-badge--bp" title="The LDT4SSC Interoperability Blueprint ${esc(bp.join(" and "))}">Blueprint: ${esc(bp.join("; "))}</span>`);
       const meta = [];
-      if (layers.length) meta.push(`<span class="kb-meta-k">Layer</span> ${layers.map(h => `<button type="button" class="kb-chip kb-chip--sm" data-f="layer" data-v="${esc(h)}" style="--kb-c:var(--kb-hlc-${slug(h)})">${esc(h)}</button>`).join("")}`);
-      if ((r.c || []).length && r.c.length < 6) meta.push(`<span class="kb-meta-k">Components</span> ${D.links(r.c)}`);
-      if ((r.pub || []).length) meta.push(`<span class="kb-meta-k">Publisher</span> ${D.links(r.pub)}`);
-      if ((r.p || []).length) meta.push(`<span class="kb-meta-k">Used by</span> ${D.links(r.p)}`);
+      if ((r.c || []).length && r.c.length < 6) meta.push(["Components", D.links(r.c)]);
+      if ((r.pub || []).length) meta.push(["Publisher", D.links(r.pub)]);
+      if ((r.p || []).length) meta.push(["Used by", D.links(r.p)]);
       return `<article class="kb-card"${layers.length ? ` style="--kb-c:var(--kb-hlc-${slug(layers[0])})"` : ""}>
         <div class="kb-card__head"><a class="kb-card__title" href="${esc(D.href(r.id))}">${esc(r.t)}</a>
           <span class="kb-dots">${(r.mim || []).map(m => `<span class="kb-dot" style="background:${MIM[m] || "#999"}" title="${esc(D.label(m))}"></span>`).join("")}</span></div>
-        <div class="kb-card__badges">${badge("role", r.ro)}${(r.ty || []).map(t => badge("type", t)).join("")}${D.recommended.has(r.id) ? '<span class="kb-rec">Recommended by the Blueprint</span>' : ""}${(r.bl || []).length ? `<span class="kb-rec">Listed by the Blueprint, ${r.bl.map(t => "§" + D.bpt[t][0]).join(", ")}</span>` : ""}</div>
+        <div class="kb-card__badges">${badges.join("")}</div>
         <p class="kb-card__desc">${esc(r.d || "")}</p>
-        ${meta.length ? `<div class="kb-card__meta">${meta.map(m => `<div>${m}</div>`).join("")}</div>` : ""}
+        ${meta.length ? `<dl class="kb-card__meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
         <div class="kb-card__links">${r.lp ? `<a href="${esc(r.lp)}" target="_blank" rel="noopener">${r.run ? "Run online" : "Website"} ↗</a>` : ""}${r.repo ? `<a href="${esc(r.repo)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<a href="${esc(D.href(r.id))}">Details →</a></div>
       </article>`;
     }

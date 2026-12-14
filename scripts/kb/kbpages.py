@@ -109,6 +109,9 @@ def source_md(source) -> str:
     s = str(source or "")
     if "docs.google.com" in s:
         return "the pilot registry"
+    m = re.fullmatch(r"(.+?)\s*\((https?://[^\s)]+)\)", s.strip())
+    if m:   # "Blueprint v1, Section 2 (https://…)": the name, linked
+        return f"[{esc(m.group(1))}]({m.group(2)})"
     if not s.startswith(("http://", "https://")):
         return esc(s)
     if "pilot-profiles" in s:
@@ -530,53 +533,97 @@ class Site:
             walk(t)
         return out
 
+    def concept_facts(self, cid: str, scheme: dict, shown_under: str | None) -> list[tuple[str, str]]:
+        """What a list page says about one value, besides its definition."""
+        rows = []
+        if self.alt.get(cid):
+            rows.append(("Other names", ", ".join(esc(a) for a in self.alt[cid])))
+        broader = [b for b in self.d.broader.get(cid, []) if b != shown_under]
+        if broader:
+            rows.append(("Building blocks" if cid.startswith("comp:") else "Broader", self.links(broader)))
+        if self.close.get(cid):
+            rows.append(("Closest EIRA", self.links(self.close[cid])))
+        if cid.startswith("role:") and self.members.get(cid):
+            rows.append(("Resource types", self.links(sorted(self.members[cid], key=lambda c: self.label(c)))))
+        if cid.startswith("theme:"):   # a data theme: its use cases, and the pilots they belong to
+            ucs = sorted({x for x, _ in self.inbound.get(cid, []) if x in self.kb.by_id
+                          and self.kb.by_id[x].type == "ldt4ssc:UseCase"}, key=lambda x: self.label(x).lower())
+            if ucs:
+                rows.append(("Use cases", self.links(ucs)))
+                rows.append(("Pilots", self.links([p.id for p in self.pilots if set(p.values("dcterms:subject")) & set(ucs)])))
+        return rows
+
+    def concept_count(self, cid: str) -> int:
+        return len(self.inbound.get(cid, [])) + (sum(cid in self.d.resource_components.get(r.id, []) for r in self.resources)
+                                                 if cid.startswith("comp:") else 0)
+
+    def concept_md(self, cid: str, scheme: dict, level: int, shown_under: str | None, card: bool) -> str:
+        """One value of a list: a card, or (with narrower values) a section holding their cards."""
+        facts = self.concept_facts(cid, scheme, shown_under)
+        n = self.concept_count(cid)
+        foot = [f"`{cid}`"]
+        if n and not cid.startswith("theme:"):
+            foot.append(f"{n} record{'s' if n != 1 else ''}")
+        title = esc(self.label(cid))
+        if cid.startswith("comp:"):   # the title leads to the component's page (links in headings are not resolved later)
+            title = f"[{title}]({rel('id/' + scheme['folder'] + '/index.md', self.page_of(cid))})"
+        body = [f"{'#' * level} {title} {{ #{anchor(cid)} }}\n"]
+        if self.definition.get(cid):
+            body.append(self.definition[cid] + "\n")
+        if facts:
+            body.append('<div class="kb-meta kb-facts kb-facts--compact" markdown>\n\n' +
+                        "\n".join(f"{k}\n:   {v}\n" for k, v in facts) + "\n</div>\n")
+        body.append(f'<p class="kb-meta kb-concept__foot" markdown>{" · ".join(foot)}</p>\n')
+        if not card:
+            return f'<div class="kb-concept-head" markdown>\n\n' + "\n".join(body) + "\n</div>\n"
+        colour = ""
+        if cid.startswith("comp:") and self.high_level.get(cid):
+            colour = f' style="--kb-c:var(--kb-hlc-{re.sub(r"[^a-z0-9]+", "-", self.high_level[cid].lower()).strip("-")})"'
+        return f'<div class="kb-concept"{colour} markdown>\n\n' + "\n".join(body) + "\n</div>\n"
+
     def list_page(self, scheme: dict) -> str:
         here = f"id/{scheme['folder']}/index.md"
+        values = scheme["values"]
+        order = self.list_order(scheme)
         out = [front_matter({"title": scheme["title"], "description": one_line(scheme["description"]) or None}),
                f"# {scheme['title']}\n"]
         if scheme["description"]:
             out.append(scheme["description"] + "\n")
-        meta = []
+        meta = [f"{len(values)} values"]
         if scheme["source"]:
-            meta.append(f"**Source:** {esc(scheme['source'])}")
-        meta.append(f"**Address:** <{scheme['iri']}>")
-        meta.append("**Data:** [all lists in Turtle](" + GRAPH + "vocab.ttl)")
-        out.append('<div class="kb-meta" markdown>\n\n' + "  \n".join(meta) + "\n\n</div>\n")
-        for cid in self.list_order(scheme):
-            out.append(f"## {self.label(cid)} {{ #{anchor(cid)} }}\n")
-            if self.definition.get(cid):
-                out.append(self.definition[cid] + "\n")
-            rows = []
-            if self.alt.get(cid):
-                rows.append(("Other names", ", ".join(esc(a) for a in self.alt[cid])))
-            if cid.startswith("comp:"):
-                rows.append(("High-level component", esc(self.high_level.get(cid, ""))))
-            broader = [b for b in self.d.broader.get(cid, [])]
-            if broader:
-                rows.append(("Broader", self.links(broader)))
-            narrower = [n for n in self.narrower.get(cid, []) if n in scheme["values"]]
-            if narrower:
-                rows.append(("Narrower", self.links(sorted(narrower, key=lambda c: self.label(c).lower()))))
-            if self.close.get(cid):
-                rows.append(("Closest EIRA building blocks", self.links(self.close[cid])))
-            if cid.startswith("role:") and self.members.get(cid):
-                rows.append(("Resource types", self.links(sorted(self.members[cid], key=lambda c: self.label(c)))))
-            if cid.startswith("comp:"):
-                rows.append(("Page", f"[{esc(self.label(cid))}]({cid})"))
-            count = len(self.inbound.get(cid, [])) + sum(cid in self.d.resource_components.get(r.id, [])
-                                                         for r in self.resources if cid.startswith("comp:"))
-            if cid.startswith("theme:"):   # a data theme: its use cases, and the pilots they belong to
-                ucs = sorted({x for x, _ in self.inbound.get(cid, []) if x in self.kb.by_id
-                              and self.kb.by_id[x].type == "ldt4ssc:UseCase"}, key=lambda x: self.label(x).lower())
-                if ucs:
-                    rows.append(("Use cases", self.links(ucs)))
-                    pilots = [p.id for p in self.pilots if set(p.values("dcterms:subject")) & set(ucs)]
-                    rows.append(("Pilots", self.links(pilots)))
-            elif count:
-                rows.append(("Records", str(count)))
-            rows.append(("Id", f"`{cid}`"))
-            out.append('<div class="kb-meta" markdown>\n\n' +
-                       "\n".join(f"{n}\n:   {v}\n" for n, v in rows) + "\n</div>\n")
+            meta.append(f"Source: {source_md(scheme['source'])}")
+        meta.append(f"Address: <{scheme['iri']}>")
+        meta.append("[All lists in Turtle](" + GRAPH + "vocab.ttl)")
+        out.append('<p class="kb-meta kb-dataline kb-dataline--top" markdown>' + " · ".join(meta) + "</p>\n")
+
+        children = {cid: [c for c in order if c in self.narrower.get(cid, [])] for cid in order}
+        tops = [c for c in order if not any(b in values for b in self.d.broader.get(c, []))]
+        if scheme["folder"] == "component":   # by the Blueprint's high-level components, as in the explorer
+            groups = [(h, [c for c in order if self.high_level.get(c) == h]) for h in HIGH_LEVEL]
+            groups.append(("", [c for c in order if self.high_level.get(c) not in HIGH_LEVEL]))
+            for h, ids in groups:
+                if not ids:
+                    continue
+                if h:
+                    slug = re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-")
+                    out.append(f'## {esc(h)} {{ #{slug} .kb-layer__title style="--kb-c:var(--kb-hlc-{slug})" }}\n')
+                out.append('<div class="kb-concepts" markdown>\n')
+                out.extend(self.concept_md(c, scheme, 3, None, True) for c in ids)
+                out.append("</div>\n")
+            return "\n".join(out)
+
+        def render(ids, level, parent):
+            leaves = [c for c in ids if not children.get(c)]
+            if leaves:   # values without narrower ones: a grid of cards
+                out.append('<div class="kb-concepts" markdown>\n')
+                out.extend(self.concept_md(c, scheme, min(level, 6), parent, True) for c in leaves)
+                out.append("</div>\n")
+            for c in ids:   # values with narrower ones: a section, its cards below
+                if children.get(c):
+                    out.append(self.concept_md(c, scheme, min(level, 6), parent, False))
+                    render(children[c], level + 1, c)
+
+        render(tops, 2, None)
         return "\n".join(out)
 
     # -- components and the explorer -----------------------------------------------
@@ -779,31 +826,40 @@ class Site:
     # -- the glossary -------------------------------------------------------------
 
     def glossary_page(self) -> str:
-        here = "glossary/index.md"
         terms = sorted((r for r in self.kb.records if r.type == "ldt4ssc:GlossaryTerm"), key=lambda r: r.title.lower())
         by_letter = defaultdict(list)
         for t in terms:
             first = kblib.norm_name(t.title)[:1].upper()
             by_letter[first if first.isalpha() else "#"].append(t)
         letters = sorted(by_letter, key=lambda l: (l == "#", l))
+        key = lambda l: l.lower() if l != "#" else "other"
+        # The letters replace the table of contents, which would list every term; docs/js/kb_glossary.js adds a filter.
         out = [front_matter({"title": "Glossary", "description": "The terms and abbreviations used on the LDT4SSC "
-                                                                 "Knowledge Hub, A to Z."}),
+                                                                 "Knowledge Hub, A to Z.", "hide": ["toc"]}),
                "# Glossary\n",
-               "The terms and abbreviations used on the Knowledge Hub. Across the Hub, the first mention of a term on a "
-               "page is underlined: hover it for its definition, or open it for its page.\n",
-               " · ".join(f"[{l}](#letter-{l.lower() if l != '#' else 'other'})" for l in letters) + "\n"]
+               f"The {len(terms)} terms and abbreviations used on the Knowledge Hub. Across the Hub, the first mention of "
+               "a term on a page is underlined: hover it for its definition, or open it for its page.\n",
+               '<nav class="kb-meta kb-az" markdown>' +
+               "".join(f"[{l}](#letter-{key(l)})" for l in letters) + "</nav>\n"]
         for l in letters:
-            out.append(f"## {l} {{ #letter-{l.lower() if l != '#' else 'other'} }}\n")
+            out.append(f'<div class="kb-gloss-letter" markdown>\n\n## {l} {{ #letter-{key(l)} }}\n')
             for t in by_letter[l]:
-                out.append(f"### {t.title} {{ #{anchor(t.id)} }}\n")
-                if t.values("skos:altLabel"):
-                    out.append(f'<div class="kb-meta" markdown>\n\n**Abbreviation:** '
-                               f'{", ".join(esc(a) for a in t.values("skos:altLabel"))}\n\n</div>\n')
-                out.append((str(t.fields.get("skos:definition") or "").strip() or "*No definition yet.*") + "\n")
+                abbr = ", ".join(esc(a) for a in t.values("skos:altLabel"))
+                definition = str(t.fields.get("skos:definition") or "").strip()
                 more = [f"[Term page]({t.id})"]
                 if t.values("rdfs:seeAlso"):
-                    more.append("see also " + self.values_md(t.values("rdfs:seeAlso")))
-                out.append('<div class="kb-meta" markdown>\n\n' + " · ".join(more) + "\n\n</div>\n")
+                    more.append("See also " + self.values_md(t.values("rdfs:seeAlso")))
+                out.append(
+                    '<div class="kb-gloss" markdown>\n'
+                    '<div class="kb-gloss__term" markdown>\n\n'
+                    f"### {t.title} {{ #{anchor(t.id)} }}\n\n"
+                    + (f'<p class="kb-meta"><abbr class="kb-gloss__abbr">{abbr}</abbr></p>\n\n' if abbr else "")
+                    + "</div>\n"
+                    '<div class="kb-gloss__def" markdown>\n\n'
+                    + (definition if definition else '<p class="kb-gloss__none">No definition yet.</p>') + "\n\n"
+                    + f'<p class="kb-meta kb-gloss__more" markdown>{" · ".join(more)}</p>\n\n'
+                    "</div>\n</div>\n")
+            out.append("</div>\n")
         return "\n".join(out)
 
     # -- facets, removed records, the ontology, the index --------------------------
@@ -845,28 +901,136 @@ class Site:
                    "Ids never change and are never reused.\n")
         return "\n".join(out)
 
+    def model_fields(self, g, shape) -> list[dict]:
+        """A shape's fields, in the order a record is written: required, recommended, then the others."""
+        from rdflib import BNode, URIRef
+        from rdflib.collection import Collection
+        from rdflib.namespace import RDF, RDFS, SH, XSD
+
+        def list_of(node):   # shp:InStage → the Stage list, linked
+            label = str(g.value(node, RDFS.label) or "")
+            iri = next((o for p in g.objects(node, SH.property) for o in g.objects(p, SH.hasValue)), None)
+            name = label.replace("a value of the ", "")
+            folder = str(iri).rsplit("/", 1)[-1] if iri is not None else ""
+            return f"[{esc(name)}](../id/{folder}/index.md)" if folder in {sc["folder"] for sc in self.schemes.values()} else esc(name)
+
+        rows = []
+        for prop in g.objects(shape, SH.property):
+            path = g.value(prop, SH.path)
+            if not isinstance(path, URIRef):
+                continue
+            name = str(g.value(prop, SH.name) or compact(str(path)))
+            min_c, max_c = g.value(prop, SH.minCount), g.value(prop, SH.maxCount)
+            qualified = g.value(prop, SH.qualifiedValueShape)
+            if qualified is not None:   # "at least one value from this list", among other values
+                min_c = g.value(prop, SH.qualifiedMinCount)
+            warn = g.value(prop, SH.severity) == SH.Warning
+            need = "required" if min_c and int(min_c) > 0 and not warn else "recommended" if min_c and int(min_c) > 0 else "optional"
+            values = []
+            cls = g.value(prop, SH["class"])
+            if cls is not None:
+                c = compact(str(cls))
+                values.append(f"[{esc(self.class_label(c))}](#{c.split(':', 1)[1]})" if c in self.model_kinds else f"`{c}`")
+            node = g.value(prop, SH.node)
+            if node is not None and not isinstance(node, BNode):
+                values.append(list_of(node))
+            if qualified is not None and not isinstance(qualified, BNode):
+                values.append(list_of(qualified))
+            alts = g.value(prop, SH["or"])
+            if alts is not None:
+                values.append(" or ".join(list_of(n) for n in Collection(g, alts)))
+            dt = g.value(prop, SH.datatype)
+            if dt is not None:
+                values.append({XSD.string: "Text", XSD.date: "Date"}.get(dt, f"`{compact(str(dt))}`"))
+            if g.value(prop, SH.pattern) is not None and "dr8" in str(g.value(prop, SH.pattern)):
+                values.append("An EIRA building block")
+            if not values and isinstance(node, BNode):
+                values.append("A structured value")
+            if not values and g.value(prop, SH.nodeKind) == SH.IRI:
+                values.append("A web address")
+            rows.append({"name": name, "path": compact(str(path)), "need": need,
+                         "many": not (max_c is not None and int(max_c) == 1), "values": "; ".join(values),
+                         "desc": str(g.value(prop, SH.description) or "")})
+        rank = {"required": 0, "recommended": 1, "optional": 2}
+        return sorted(rows, key=lambda r: (rank[r["need"]], r["name"].lower()))
+
     def ns_page(self) -> str:
-        from rdflib import Graph
-        from rdflib.namespace import OWL, RDF, RDFS, SKOS
-        g = Graph().parse(MODEL / "ldt4ssc.ttl")
-        out = [front_matter({"title": "LDT4SSC ontology", "description": "The classes and property of the LDT4SSC "
-                                                                         "Knowledge Base, and its shapes."}),
+        from rdflib import Graph, URIRef
+        from rdflib.namespace import OWL, RDF, RDFS, SH, SKOS
+        onto = Graph().parse(MODEL / "ldt4ssc.ttl")
+        shapes = Graph().parse(MODEL / "shapes.ttl")
+        kinds = {compact(str(shapes.value(sh, SH.targetClass))): sh for sh in shapes.subjects(RDF.type, SH.NodeShape)
+                 if shapes.value(sh, SH.targetClass) is not None}
+        self.model_kinds = set(kinds)
+        counts = defaultdict(int)
+        for r in self.kb.records + self.kb.pages + self.kb.updates:
+            counts[r.type] += 1
+        order = [c for c in CLASS_ORDER if c in kinds] + sorted(set(kinds) - set(CLASS_ORDER))
+
+        def definition(c):
+            d = onto.value(URIRef(expand(c)), SKOS.definition) if c.startswith("ldt4ssc:") else None
+            return str(d) if d else ""
+
+        out = [front_matter({"title": "LDT4SSC ontology", "description": "The kinds of records in the LDT4SSC Knowledge "
+                                                                         "Base, their fields, and the ontology's own terms."}),
                "# LDT4SSC ontology\n",
-               f"The namespace `{kblib.NS}`: the Knowledge Base's own classes and property. Everything else uses "
-               "standard vocabularies (DCAT, Dublin Core, ADMS, FOAF, SKOS, DOAP, W3C EARL).\n",
-               '<div class="kb-meta" markdown>\n',
-               "| Term | Kind | Definition |\n|---|---|---|"]
-        for s in sorted(set(g.subjects(RDF.type, OWL.Class)) | set(g.subjects(RDF.type, OWL.ObjectProperty)), key=str):
-            kind = "Class" if (s, RDF.type, OWL.Class) in g else "Property"
-            name = compact(str(s))
-            out.append(f"| `{name}` {{ #{name.split(':', 1)[1]} }} | {kind} | "
-                       f"{esc(g.value(s, SKOS.definition) or g.value(s, RDFS.comment) or '')} |")
-        out.append("\n</div>\n")
-        out.append("**Files:** [the ontology (Turtle)](index.ttl) · [the SHACL shapes](shapes.ttl) · "
-                   "[JSON-LD context of the records](context.jsonld) · "
-                   "[JSON-LD context of pilot updates](update-context.jsonld) · "
-                   f"[all lists]({GRAPH}vocab.ttl)\n")
-        out.append(f"How records use them: [kb/README.md]({REPO}/blob/main/kb/README.md).\n")
+               "What the Knowledge Base holds: the kinds of records, and for each the fields a record has, which are "
+               "required, and the values they take. The shapes (`shapes.ttl`) check every record against this; this page "
+               "is drawn from them.\n",
+               '<p class="kb-meta kb-dataline kb-dataline--top" markdown>[The ontology (Turtle)](index.ttl) · '
+               "[The SHACL shapes](shapes.ttl) · [JSON-LD context of the records](context.jsonld) · "
+               "[JSON-LD context of pilot updates](update-context.jsonld) · "
+               f"[All lists]({GRAPH}vocab.ttl) · [How records use them]({REPO}/blob/main/kb/README.md)</p>\n",
+               "## Kinds of records\n",
+               '<div class="kb-concepts kb-meta" markdown>\n']
+        for c in order:
+            sh = kinds[c]
+            pattern = str(shapes.value(sh, SH.pattern) or "")
+            m = re.search(r"/id/(.+?)/\[", pattern.replace("\\", ""))
+            where = f"`/id/{m.group(1)}/…`" if m else ""
+            out.append(f'<div class="kb-concept" markdown>\n\n'
+                       f'<p class="kb-concept__title" markdown>[{esc(self.class_label(c))}](#{c.split(":", 1)[1]})</p>\n\n'
+                       + (esc(definition(c)) + "\n\n" if definition(c) else "")
+                       + f'<p class="kb-concept__foot" markdown>`{c}`' + (f" · {where}" if where else "")
+                       + (f" · {counts[c]} record{'s' if counts[c] != 1 else ''}" if counts.get(c) else "") + "</p>\n\n</div>\n")
+        out.append("</div>\n")
+
+        need_badge = {"required": '<span class="kb-need kb-need--req">Required</span>',
+                      "recommended": '<span class="kb-need kb-need--rec">Recommended</span>',
+                      "optional": '<span class="kb-need">Optional</span>'}
+        for c in order:
+            sh = kinds[c]
+            local = c.split(":", 1)[1]
+            out.append(f"## {self.class_label(c)} {{ #{local} }}\n")
+            if definition(c):
+                out.append(esc(definition(c)) + "\n")
+            parent = onto.value(URIRef(expand(c)), RDFS.subClassOf) if c.startswith("ldt4ssc:") else None
+            line = [f"Class `{c}`" + (f", a kind of `{compact(str(parent))}`" if parent is not None else "")]
+            if counts.get(c):
+                line.append(f"{counts[c]} record{'s' if counts[c] != 1 else ''}")
+            out.append('<p class="kb-meta kb-dataline kb-dataline--top" markdown>' + " · ".join(line) + "</p>\n")
+            out.append('<div class="kb-meta kb-model" markdown>\n')
+            out.append("| Field | | Values | What it holds |\n|---|---|---|---|")
+            for f in self.model_fields(shapes, sh):
+                many = "one or more" if f["many"] else "one"
+                out.append(f"| **{esc(f['name'])}**<br>`{f['path']}` | {need_badge[f['need']]}<br>"
+                           f"<small>{many}</small> | {f['values']} | {esc(f['desc'])} |")
+            out.append("\n</div>\n")
+
+        props = sorted(onto.subjects(RDF.type, OWL.ObjectProperty), key=str)
+        if props:
+            out.append("## Properties of the ontology\n")
+            out.append("The few terms no standard vocabulary has. Every other field above is a term from Dublin Core, "
+                       "DCAT, ADMS, FOAF, SKOS, DOAP or W3C EARL, used as is.\n")
+            out.append('<div class="kb-meta kb-model" markdown>\n')
+            out.append("| Property | Used on | Definition |\n|---|---|---|")
+            for prop in props:
+                name = compact(str(prop))
+                dom = onto.value(prop, RDFS.domain)
+                out.append(f"| `{name}` {{ #{name.split(':', 1)[1]} }} | "
+                           f"{self.class_label(compact(str(dom))) if dom is not None else ''} | "
+                           f"{esc(onto.value(prop, SKOS.definition) or onto.value(prop, RDFS.comment) or '')} |")
+            out.append("\n</div>\n")
         return "\n".join(out)
 
     def index_page(self, facets: dict[str, list[str]]) -> str:
