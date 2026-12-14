@@ -5,7 +5,7 @@ writing a file, and by the aggregator, which writes each pilot's Journey page (w
 
 Pages link to records the way Hub pages do, with the id as the link target: [PostGIS](res:postgis),
 or [](res:postgis) for the record's title. The hook's link processor (kblib.MentionTreeprocessor)
-turns those into links to the records' pages, with a preview card, and links mentions by name.
+turns those into links to the records' pages, and links mentions by name.
 Generated blocks (fields, "used by", catalogues) sit in <div class="kb-meta">: names are not linked
 there, so a page and the graph (kb.py build) always agree on what a text mentions.
 """

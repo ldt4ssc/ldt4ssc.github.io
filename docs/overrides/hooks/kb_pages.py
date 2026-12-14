@@ -12,7 +12,7 @@
    <!-- kb:pilots -->, <!-- kb:updates --> and, on pilot pages, <!-- kb:adherence pilot:x -->.
    A pilot update's page gets its type, date, pilot and authors, and its comments (the update's Discussion).
 3. Links: a tree processor resolves ids as link targets ([PostGIS](res:postgis)) and records' relative
-   links to record files, and links mentions of records and glossary terms by name, with a preview card.
+   links to record files, and links mentions of records and glossary terms by name; a term shows its definition on hover.
    An external link to a record's address, or named after a record, leads to the record's page instead
    (kblib.Linker.resolve_external); a link followed by { .kb-external } stays as written.
    It uses kblib's matching code, as kb.py build does for the graph's dcterms:references.
@@ -57,22 +57,34 @@ class HubLinks(kblib.MentionTreeprocessor):
         self.reset(subject, source)
         return super().run(root)
 
+    def _term_tip(self, a, rid: str | None, text: str = ""):
+        """A glossary term: a dotted underline, and its name and definition as a tooltip (Material's
+        content.tooltips). Records get no hover at all: a card on every link got in the way of reading."""
+        if not rid or not rid.startswith("term:") or rid not in self.site.kb.by_id:
+            return
+        term = self.site.kb.by_id[rid]
+        definition = kbpages.one_line(term.fields.get("skos:definition") or "", 280)
+        tip = f"{term.title}: {definition}" if definition else (term.title if term.title != text.strip() else "")
+        if tip:
+            a.set("title", tip)
+
     def _make_link(self, parent, rid: str, text: str):
-        a = etree.Element("a", {"href": kbpages.rel(self.here, self.site.page_of(rid)), "data-preview": ""})
+        a = etree.Element("a", {"href": kbpages.rel(self.here, self.site.page_of(rid))})
         if rid.startswith("term:"):
             a.set("class", "kb-term")
+            self._term_tip(a, rid, text)
         a.text = text
         return a
 
     def _external_link(self, parent, a, rid: str, own_address: bool):
-        """An external link about a record leads to the record's page (its card on hover). If it went
+        """An external link about a record leads to the record's page. If it went
         elsewhere than the record's own address (a manual, an article), a small arrow keeps that link."""
         target = self.site.page_of(rid)
         if target is None:
             return
         original = a.get("href", "")
         a.set("href", kbpages.rel(self.here, target))
-        a.set("data-preview", "")
+        self._term_tip(a, rid, "".join(a.itertext()))
         for k in ("target", "rel"):
             a.attrib.pop(k, None)
         if own_address:
@@ -90,8 +102,7 @@ class HubLinks(kblib.MentionTreeprocessor):
         target, rid = hit
         href = a.get("href", "")
         a.set("href", kbpages.rel(self.here, target))
-        if rid:
-            a.set("data-preview", "")
+        self._term_tip(a, rid, "".join(a.itertext()))
         if not (a.text or len(a)):   # [](res:postgis): the record's title
             a.text = self.site.label(rid or href.split("#", 1)[0])
 

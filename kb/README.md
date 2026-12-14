@@ -100,7 +100,7 @@ Write each relation once, on the record it belongs to; the Hub shows the reverse
 
 **In a Hub page, link with the id as the target:** `[PostGIS](res:postgis)`, or `[](res:postgis)` to show the record's title.
 
-**Mentions by name are linked automatically.** At build time, a plain mention of a record's title or other name (`skos:altLabel`) becomes a link to its page, with a card on hover: its first mention in each section of a page, not counting the key facts. Glossary terms are highlighted once per page (both set in `mkdocs.yml`, `extra.kb`).
+**Mentions by name are linked automatically.** At build time, a plain mention of a record's title or other name (`skos:altLabel`) becomes a link to its page (no card on hover; a glossary term shows its definition): its first mention in each section of a page, not counting the key facts. Glossary terms are highlighted once per page (both set in `mkdocs.yml`, `extra.kb`).
 - Every link, explicit or automatic, is recorded in the graph as a mention (`dcterms:references`), and shows on the record's page under "Mentioned in".
 - Glossary terms are highlighted the same way: a dotted underline, and their definition on hover.
 - External links to something the Knowledge Base has a record for lead to the record's page instead. This covers a link whose text is the record's name, or a link to the record's landing page, homepage or repository, as in `[SIMPL Open-Source Platform](https://code.europa.eu/simpl/simpl-open)`. If the link went somewhere else, such as a manual or an article, a small ↗ after it keeps the original link.
