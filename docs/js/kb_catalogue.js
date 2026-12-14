@@ -11,6 +11,8 @@
     "mim:mim4": "#f3888e", "mim:mim5": "#d398c5", "mim:mim6": "#566cb4", "mim:mim7": "#deae7e", "mim:mim8": "#c0b3a9" };
   const MULTI = ["layer", "role", "mim", "ws"];
   const SINGLE = ["bb", "comp", "type", "pilot", "rec", "sort", "q"];
+  // The Blueprint's mark: a green check, on cards and on the filter that keeps only what the Blueprint names.
+  const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function render(el, D) {
     const audience = el.dataset.audience || "technical";
@@ -55,7 +57,9 @@
           ${select("bb", "Building block", bbOpts)}${select("comp", "Component", compOpts)}
           ${select("type", "Type (EIRA)", options("type", byLabel(present("type"))))}${select("pilot", "Used by pilot", options("pilot", byLabel(present("pilot"))))}
         </div>
-        <label class="kb-check"><input type="checkbox" data-f="rec"${state.rec ? " checked" : ""}> Only what the Blueprint recommends or lists as an example</label>
+        <div class="kb-filter"><span class="kb-filter__label">Blueprint</span><div class="kb-chips">
+          <button type="button" class="kb-bpmark kb-bpmark--toggle" data-toggle="rec" aria-pressed="${!!state.rec}"
+            title="Only what the Blueprint recommends (standards) or lists as an example (tools)">${CHECK}In the Blueprint</button></div></div>
         </div></details>
       </div>
       <div class="kb-results"><p class="kb-count" aria-live="polite"></p>
@@ -88,7 +92,7 @@
       if ((r.bl || []).length) bp.push(`lists it, ${r.bl.map(t => "§" + D.bpt[t][0]).join(", ")}`);
       // Not a filter: a mark, a green check, that the Blueprint recommends or lists it (the details on hover).
       const mark = bp.length ? `<p class="kb-bpmark" title="The LDT4SSC Interoperability Blueprint ${esc(bp.join(" and "))}">` +
-        '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        CHECK +
         `In the Blueprint<span class="kb-bpmark__how">${D.recommended.has(r.id) ? " · recommended" : ""}</span></p>` : "";
       const meta = [];
       if ((r.c || []).length && r.c.length < 6) meta.push(["Components", D.links(r.c)]);
@@ -113,6 +117,7 @@
         '<p class="kb-empty">No resource matches these filters.</p>';
       el.querySelector(".kb-more").innerHTML = list.length > shown ? `<button type="button" class="md-button" data-more>Show all ${list.length}</button>` : "";
       el.querySelectorAll(".kb-filters .kb-chip").forEach(b => b.setAttribute("aria-pressed", state[b.dataset.f].has(b.dataset.v)));
+      el.querySelector("[data-toggle=rec]").setAttribute("aria-pressed", String(!!state.rec));
       const p = new URLSearchParams();
       MULTI.forEach(k => state[k].size && p.set(k, [...state[k]].join(",")));
       SINGLE.forEach(k => state[k] && p.set(k, state[k]));
@@ -123,10 +128,11 @@
       const t = e.target.closest("button");
       if (!t) return;
       if (t.dataset.more !== undefined) { shown = Infinity; update(); return; }
+      if (t.dataset.toggle === "rec") { state.rec = state.rec ? "" : "1"; shown = PAGE; update(); return; }
       if (t.dataset.clear !== undefined) {
         MULTI.forEach(k => state[k].clear()); ["bb", "comp", "type", "pilot", "rec", "q"].forEach(k => { state[k] = ""; });
         el.querySelectorAll(".kb-filters select").forEach(s => { if (s.dataset.f !== "sort") s.value = ""; });
-        el.querySelector(".kb-search").value = ""; el.querySelector("[data-f=rec]").checked = false;
+        el.querySelector(".kb-search").value = "";
       } else if (MULTI.includes(t.dataset.f)) {
         const s = state[t.dataset.f];
         s.has(t.dataset.v) && t.closest(".kb-filters") ? s.delete(t.dataset.v) : s.add(t.dataset.v);

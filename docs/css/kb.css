@@ -88,6 +88,13 @@
 .md-typeset .kb-bpmark { display: flex; align-items: center; gap: .35em; margin: -.15rem 0 0; font-size: .62rem; font-weight: 700; color: var(--kb-ok); cursor: help; }
 .md-typeset .kb-bpmark svg { flex: none; width: 1.05em; height: 1.05em; }
 .md-typeset .kb-bpmark__how { font-weight: 400; }
+/* The same mark as a filter: grey until pressed, then green. */
+.md-typeset button.kb-bpmark--toggle { margin: 0; font: inherit; font-size: .64rem; font-weight: 700; cursor: pointer; padding: .2em .7em .2em .45em; border-radius: 1em;
+  color: var(--md-default-fg-color--light); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); }
+.md-typeset button.kb-bpmark--toggle svg { color: var(--md-default-fg-color--lighter); }
+.md-typeset button.kb-bpmark--toggle:hover { border-color: var(--kb-ok); color: var(--kb-ok); }
+.md-typeset button.kb-bpmark--toggle[aria-pressed="true"] { color: var(--kb-ok); border-color: var(--kb-ok); background: color-mix(in srgb, var(--kb-ok) 12%, var(--md-default-bg-color)); }
+.md-typeset button.kb-bpmark--toggle[aria-pressed="true"] svg { color: var(--kb-ok); }
 .md-typeset .kb-card__desc { margin: 0; color: var(--md-default-fg-color--light); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .md-typeset dl.kb-card__meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .6rem; margin: 0; font-size: .62rem; }
 .md-typeset dl.kb-card__meta dt { margin: 0; font-weight: 700; color: var(--md-default-fg-color--light); }
