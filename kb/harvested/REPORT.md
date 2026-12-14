@@ -5,15 +5,15 @@ source of truth: fix problems there (or in the profile, or the registry), not in
 
 | Pilot | Source | Errors | Unknown places | New partners | Unknown ids | To triage | SHACL |
 |---|---|---|---|---|---|---|---|
-| EUTwinLink | registry | 11 | 0 | 10 | 0 | 0 | 0 violations, 7 warnings |
-| MUNICIPAL | repository `bbdfb4d` | 0 | 0 | 7 | 0 | 0 | 0 violations, 7 warnings |
-| UrbanIntelligence | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 7 warnings |
-| ALEX | repository `ac64952` | 0 | 0 | 7 | 0 | 0 | 0 violations, 7 warnings |
-| GeoTwin-ELBG | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 5 warnings |
-| AquaGuard-Twin | registry | 7 | 0 | 6 | 0 | 0 | 0 violations, 5 warnings |
-| CITYRES | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 5 warnings |
-| CivicTwinLab | registry | 2 | 0 | 1 | 0 | 0 | 0 violations, 5 warnings |
-| NeWG+ | repository `9d31de6` | 0 | 0 | 6 | 0 | 0 | 0 violations, 7 warnings |
+| EUTwinLink | registry | 11 | 0 | 10 | 0 | 0 | 0 violations, 6 warnings |
+| MUNICIPAL | repository `bbdfb4d` | 0 | 0 | 7 | 0 | 0 | 0 violations, 6 warnings |
+| UrbanIntelligence | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 6 warnings |
+| ALEX | repository `ac64952` | 0 | 0 | 7 | 0 | 0 | 0 violations, 6 warnings |
+| GeoTwin-ELBG | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 4 warnings |
+| AquaGuard-Twin | registry | 7 | 0 | 6 | 0 | 0 | 0 violations, 4 warnings |
+| CITYRES | registry | 4 | 0 | 3 | 0 | 0 | 0 violations, 4 warnings |
+| CivicTwinLab | registry | 2 | 0 | 1 | 0 | 0 | 0 violations, 4 warnings |
+| NeWG+ | repository `9d31de6` | 0 | 0 | 6 | 0 | 0 | 0 violations, 6 warnings |
 | PERFORM | repository `f577564` | 0 | 0 | 9 | 0 | 0 | 0 violations, 5 warnings |
 
 Totals: 32 validation errors, 0 unknown places, 55 new partner organisations, 0 unknown ids, 0 resources to triage.
@@ -39,7 +39,6 @@ None.
     - kb/pilot-profiles/eu-twinlink.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Ayuntamiento de Cartagena; Almelo Energie; Ertico; iLabs Technologies; FHC Corp; Nunsys; iSHARE; LogiNex; University of the Aegean; HyEnSys
 - **SHACL and links** (from the build):
-    - Warning: `pilot:eu-twinlink` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:eu-twinlink-low-emission-zones` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:eu-twinlink-low-emission-zones` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:eu-twinlink-positive-energy-districts` dcat:theme: Data theme: at least one value expected
@@ -52,7 +51,6 @@ None.
 - **Source:** pilot.yaml in its repository: <https://github.com/ptriantis-ubitech/ldt4ssc-municipal/blob/bbdfb4deda5b2752a7c1ce996cd3572610bac9ca/pilot.yaml> (commit `bbdfb4deda5b2752a7c1ce996cd3572610bac9ca`)
 - **New partner organisations** (in `kb/harvested/agent/`): Ubitech; Technical University of Denmark; OdinS; AI-nergy; University of Cyprus; Murcia Municipality; Nicosia Municipality
 - **SHACL and links** (from the build):
-    - Warning: `pilot:municipal` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:municipal-air-quality` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:municipal-air-quality` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:municipal-mobility` dcat:theme: Data theme: at least one value expected
@@ -70,7 +68,6 @@ None.
     - kb/pilot-profiles/urbanintelligence.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): City of Kranj; Riko; 3fs
 - **SHACL and links** (from the build):
-    - Warning: `pilot:urbanintelligence` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:urbanintelligence-environmental-measure-scenario-analysis` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:urbanintelligence-environmental-measure-scenario-analysis` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:urbanintelligence-predictive-traffic-event-planning` dcat:theme: Data theme: at least one value expected
@@ -83,7 +80,6 @@ None.
 - **Source:** pilot.yaml in its repository: <https://github.com/ALEX-LDT/ldt4ssc-alex/blob/ac6495248bf8db918bc70348a87526ffc2f94d1c/pilot.yaml> (commit `ac6495248bf8db918bc70348a87526ffc2f94d1c`)
 - **New partner organisations** (in `kb/harvested/agent/`): City of Helsinki; Forum Virium Helsinki; Prague Institute of Planning and Development (IPR Praha); Operator ICT; Institute of Computer Science of the Czech Academy of Sciences; National Land Survey of Finland, Finnish Geospatial Research Institute; Visions
 - **SHACL and links** (from the build):
-    - Warning: `pilot:alex` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:alex-building-energy-retrofit-prioritisation` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:alex-building-energy-retrofit-prioritisation` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:alex-climate-action-scenario-simulation` dcat:theme: Data theme: at least one value expected
@@ -101,7 +97,6 @@ None.
     - kb/pilot-profiles/geotwin-elbg.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Lioncode EE; Kavala Chamber of Commerce; Laboratory of Geoinformatics - AUTH (LabGeo)
 - **SHACL and links** (from the build):
-    - Warning: `pilot:geotwin-elbg` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:geotwin-elbg-environmental-policy-scenario-analysis` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:geotwin-elbg-environmental-policy-scenario-analysis` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:geotwin-elbg-predictive-air-quality-risk-assessment` dcat:theme: Data theme: at least one value expected
@@ -120,7 +115,6 @@ None.
     - kb/pilot-profiles/aquaguard-twin.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Multiversal IKE; Lioncode; Union Code X Monoproso pi IKE; Progresso; International Hellenic University (IHU) -- Department of Science and Technology; Fundatia Magdalena Deijs
 - **SHACL and links** (from the build):
-    - Warning: `pilot:aquaguard-twin` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:aquaguard-twin-drainage-maintenance-prioritisation-resilience-planning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:aquaguard-twin-predictive-flood-risk-forecasting` dcat:theme: Data theme: at least one value expected
@@ -136,7 +130,6 @@ None.
     - kb/pilot-profiles/cityres.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Municipality of Kočevje; VTC; Riko
 - **SHACL and links** (from the build):
-    - Warning: `pilot:cityres` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:cityres-multi-hazard-early-warning` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:cityres-multi-hazard-early-warning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:cityres-resilience-impact-assessment-for-spatial-planning` dcat:theme: Data theme: at least one value expected
@@ -150,7 +143,6 @@ None.
     - kb/pilot-profiles/civictwinlab.yaml: contact: 'organisation' is a required property
 - **New partner organisations** (in `kb/harvested/agent/`): Baral Geohaus - Geoconsulting AG
 - **SHACL and links** (from the build):
-    - Warning: `pilot:civictwinlab` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:civictwinlab-emergency-disaster-scenario-planning` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:civictwinlab-emergency-disaster-scenario-planning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:civictwinlab-public-climate-statistics-dashboard` dcat:theme: Data theme: at least one value expected
@@ -161,7 +153,6 @@ None.
 - **Source:** pilot.yaml in its repository: <https://github.com/Capillar-IT/ldt4ssc-newg/blob/9d31de663edfd60a9ec6da983618968eecd07704/pilot.yaml> (commit `9d31de663edfd60a9ec6da983618968eecd07704`)
 - **New partner organisations** (in `kb/harvested/agent/`): Ayuntamiento de Madrid - Dirección General de la Oficina Digital (DGOD); Comune di Codogno; capillar IT; SEAMWARE; Mines Paris - PSL; Politecnico di Milano (POLIMI)
 - **SHACL and links** (from the build):
-    - Warning: `pilot:newg` dcterms:requires: Uses: missing (recommended)
     - Warning: `usecase:newg-agrifood-corridor-simulation-planning` dcat:theme: Data theme: at least one value expected
     - Warning: `usecase:newg-agrifood-corridor-simulation-planning` dcterms:description: Description: missing (recommended)
     - Warning: `usecase:newg-fresh-food-logistics-optimisation` dcat:theme: Data theme: at least one value expected
