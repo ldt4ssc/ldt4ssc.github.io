@@ -86,7 +86,10 @@
       const bp = [];
       if (D.recommended.has(r.id)) bp.push("recommends it");
       if ((r.bl || []).length) bp.push(`lists it, ${r.bl.map(t => "§" + D.bpt[t][0]).join(", ")}`);
-      if (bp.length) badges.push(`<span class="kb-badge kb-badge--bp" title="The LDT4SSC Interoperability Blueprint ${esc(bp.join(" and "))}">Blueprint: ${esc(bp.join("; "))}</span>`);
+      // Not a filter: a mark, a green check, that the Blueprint recommends or lists it (the details on hover).
+      const mark = bp.length ? `<p class="kb-bpmark" title="The LDT4SSC Interoperability Blueprint ${esc(bp.join(" and "))}">` +
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        `In the Blueprint<span class="kb-bpmark__how">${D.recommended.has(r.id) ? " · recommended" : ""}</span></p>` : "";
       const meta = [];
       if ((r.c || []).length && r.c.length < 6) meta.push(["Components", D.links(r.c)]);
       if ((r.pub || []).length) meta.push(["Publisher", D.links(r.pub)]);
@@ -94,7 +97,7 @@
       return `<article class="kb-card"${layers.length ? ` style="--kb-c:var(--kb-hlc-${slug(layers[0])})"` : ""}>
         <div class="kb-card__head"><a class="kb-card__title" href="${esc(D.href(r.id))}">${esc(r.t)}</a>
           <span class="kb-dots">${(r.mim || []).map(m => `<span class="kb-dot" style="background:${MIM[m] || "#999"}" title="${esc(D.label(m))}"></span>`).join("")}</span></div>
-        <div class="kb-card__badges">${badges.join("")}</div>
+        ${mark}<div class="kb-card__badges">${badges.join("")}</div>
         <p class="kb-card__desc">${esc(r.d || "")}</p>
         ${meta.length ? `<dl class="kb-card__meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
         <div class="kb-card__links">${r.lp ? `<a href="${esc(r.lp)}" target="_blank" rel="noopener">${r.run ? "Run online" : "Website"} ↗</a>` : ""}${r.repo ? `<a href="${esc(r.repo)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<a href="${esc(D.href(r.id))}">Details →</a></div>
