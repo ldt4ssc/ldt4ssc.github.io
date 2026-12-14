@@ -53,14 +53,14 @@
         ${group("Work strand", chips("ws", present("ws").sort(), id => D.label(id).split(" ")[0]))}
         <div class="kb-selects">
           ${select("bb", "Building block", bbOpts)}${select("comp", "Component", compOpts)}
-          ${select("type", "Type", options("type", byLabel(present("type"))))}${select("pilot", "Used by pilot", options("pilot", byLabel(present("pilot"))))}
+          ${select("type", "Type (EIRA)", options("type", byLabel(present("type"))))}${select("pilot", "Used by pilot", options("pilot", byLabel(present("pilot"))))}
         </div>
         <label class="kb-check"><input type="checkbox" data-f="rec"${state.rec ? " checked" : ""}> Only what the Blueprint recommends or lists as an example</label>
         </div></details>
       </div>
       <div class="kb-results"><p class="kb-count" aria-live="polite"></p>
         <label class="kb-select kb-select--inline"><span>Sort by</span><select data-f="sort"><option value="">Title</option>
-          <option value="type"${state.sort === "type" ? " selected" : ""}>Type</option><option value="layer"${state.sort === "layer" ? " selected" : ""}>Blueprint layer</option></select></label></div>
+          <option value="type"${state.sort === "type" ? " selected" : ""}>Type (EIRA)</option><option value="layer"${state.sort === "layer" ? " selected" : ""}>Blueprint layer</option></select></label></div>
       <div class="kb-cards"></div>
       <p class="kb-more"></p>
     </div>`;
@@ -82,7 +82,7 @@
         `${style ? ` style="${style}"` : ""} title="${esc(D.label(id))}">${esc(text || D.label(id))}</button>`;
       const shortType = id => D.label(id).replace(/\s*\([^)]*\)\s*$/, "");   // "Data Persistence (ApplicationComponent)" → "Data Persistence"
       const badges = layers.map(h => badge("layer", h, h, "layer", `--kb-c:var(--kb-hlc-${slug(h)})`))
-        .concat(r.ro ? [badge("role", r.ro, null, "role")] : [], (r.ty || []).map(t => badge("type", t, shortType(t), "type")));
+        .concat(r.ro ? [badge("role", r.ro, null, "role")] : [], (r.ty || []).map(t => badge("type", t, "EIRA: " + shortType(t), "type")));
       const bp = [];
       if (D.recommended.has(r.id)) bp.push("recommends it");
       if ((r.bl || []).length) bp.push(`lists it, ${r.bl.map(t => "§" + D.bpt[t][0]).join(", ")}`);

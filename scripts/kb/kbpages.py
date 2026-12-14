@@ -52,7 +52,7 @@ LEVELS = {0: ("Not covered", ":material-circle-outline:"), 1: ("Covered", ":mate
 
 # Facets: Material tags on record pages; each facet has a listing page at tags/<facet>/.
 FACETS = {
-    "type": ("Type", "Resources by type"),
+    "type": ("Type (EIRA)", "Resources by EIRA type"),
     "role": ("Role", "Resources by role"),
     "building-block": ("Building block", "Records by building block"),
     "component": ("Component", "Resources by Blueprint component"),
@@ -74,7 +74,7 @@ FIELD_ORDER = ["dcterms:type", "dcterms:publisher", "dcat:landingPage", "doap:re
                "rdfs:seeAlso", "dcterms:source"]
 NOT_FIELDS = {"id", "type", "hub", "dcterms:title", "foaf:name", "skos:prefLabel", "dcterms:description",
               "skos:definition", "dcterms:references"}
-FALLBACK_LABELS = {"dcterms:type": "Type", "dcterms:source": "Source", "earl:result": "Result"}
+FALLBACK_LABELS = {"dcterms:type": "Type (EIRA)", "dcterms:source": "Source", "earl:result": "Result"}
 # Who points at a record, through which field: the heading of that section on its page.
 INBOUND = [("dcterms:requires", "Used by"), ("dcterms:conformsTo", "Implemented by"),
            ("dcterms:subject@test", "Tests that check it"), ("dcterms:isPartOf", "Has parts"),
@@ -411,7 +411,10 @@ class Site:
                 if res.get("dcterms:date"):
                     rows.append(("Date", esc(res["dcterms:date"])))
                 continue
-            rows.append((labels.get(key) or FALLBACK_LABELS.get(key) or key, self.values_md(values)))
+            label = labels.get(key) or FALLBACK_LABELS.get(key) or key
+            if key == "dcterms:type" and any(str(v).startswith("eira:") for v in values):
+                label = "Type (EIRA)"   # EIRA terms always say so
+            rows.append((label, self.values_md(values)))
             if key == "dcterms:type" and r.type == "adms:Asset":
                 if self.d.role.get(r.id):
                     rows.append(("Role", self.link(self.d.role[r.id])))
