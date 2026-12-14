@@ -344,6 +344,19 @@ def cmd_check(args) -> int:
     kb = kblib.KnowledgeBase()
     links, shacl, _ = check(kb)
     curated, _ = print_findings(links, shacl, args.all)
+    # kb/blueprint-tools.csv: known tables and components; a record that exists or was removed.
+    removed = {line.split(",", 1)[0] for line in (kblib.KB / "REMOVED.csv").read_text(encoding="utf-8").splitlines()[1:]}
+    components = set(kblib.Derived(kb).components)
+    for n, row in enumerate(kblib.blueprint_tools(), start=2):
+        problems = [f"unknown table {row['table']}"] if row["table"] not in kblib.BLUEPRINT_TABLES else []
+        problems += [f"unknown component {c}" for c in row["components"] if c not in components]
+        if not row["components"]:
+            problems.append("no component")
+        if row["record"] and row["record"] not in kb.by_id and row["record"] not in removed:
+            problems.append(f"no record {row['record']}")
+        for p in problems:
+            say(f"kb/blueprint-tools.csv line {n} ({row['tool']}): {p}")
+        curated += len(problems)
     say("\nOK" if not curated else f"\n{curated} problems in curated records.")
     return 1 if curated else 0
 

@@ -566,6 +566,31 @@ def _path_text(g, path) -> str:
 
 
 # ---------------------------------------------------------------------------
+# The Blueprint's tool tables
+# ---------------------------------------------------------------------------
+
+BLUEPRINT_TOOLS = KB / "blueprint-tools.csv"
+# The version of the Blueprint the file copies: its living document of 30 September 2026.
+BLUEPRINT_TOOLS_SOURCE = ("https://spec.knows.idlab.ugent.be/ldt-interoperability-blueprint/all/"
+                          "493f5690ffe73fc7d49e945e4083f3cd5566585f/")
+# Section 6.2 of the Blueprint, one table per high-level component: the anchor of each table.
+BLUEPRINT_TABLES = {"3": ("6.2.1", "how-to-build-data-acquisition"), "4": ("6.2.2", "how-to-build-data-management"),
+                    "5": ("6.2.3", "how-to-build-connectivity"), "6": ("6.2.4", "how-to-build-decision-making"),
+                    "7": ("6.2.5", "how-to-build-analysis"), "8": ("6.2.6", "how-to-build-visualisations")}
+
+
+@lru_cache(maxsize=1)
+def blueprint_tools() -> tuple[dict, ...]:
+    """The rows of the Blueprint's tool tables (section 6.2), as kb/blueprint-tools.csv copies them: the tool, its
+    link, the components the Blueprint says it implements, and the Knowledge Base record for it, if any."""
+    import csv
+    if not BLUEPRINT_TOOLS.exists():
+        return ()
+    with open(BLUEPRINT_TOOLS, encoding="utf-8", newline="") as f:
+        return tuple({**row, "components": row["components"].split()} for row in csv.DictReader(f))
+
+
+# ---------------------------------------------------------------------------
 # What is derived
 # ---------------------------------------------------------------------------
 
@@ -608,10 +633,16 @@ class Derived:
                         todo.append(b)
             return seen
 
+        # The Blueprint's tool tables: which components it lists each record under.
+        self.blueprint_listed: dict[str, list[str]] = {}
+        for row in blueprint_tools():
+            if row["record"]:
+                self.blueprint_listed.setdefault(row["record"], []).extend(row["components"])
+
         self.resource_components: dict[str, list[str]] = {}
         for r in resources:
             themes = r.values("dcat:theme")
-            comps = [t for t in themes if t.startswith("comp:")]
+            comps = [t for t in themes if t.startswith("comp:")] + self.blueprint_listed.get(r.id, [])
             rtype = r.fields.get("dcterms:type", "")
             for c in self.components:
                 if c in comps:

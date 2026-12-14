@@ -120,20 +120,36 @@ Clone the repository, then run `pip install -r scripts/requirements.txt` and `py
 
 ## The Blueprint explorer and adherence
 
-The explorer brings together, for each Blueprint component:
+The explorer maps the Knowledge Base onto the Blueprint's architecture, layer by layer. For each Blueprint component it shows:
 
+- **The Blueprint's example tools:** the tools section 6.2 of the Blueprint lists for the component, marked as in the Knowledge Base, not in it yet, or removed.
+- **Standards and specifications:** what to conform to. The Blueprint's recommendations for the component.
+- **Tools, services and data:** what else the Knowledge Base has to build it with. Future assets and services come here too.
 - **Methodologies and frameworks:** how to go about it. These are non-technical resources, and future capacity building modules.
-- **Standards and specifications:** what to conform to. The Blueprint's recommendations for the component are listed first.
-- **Tools, services and data:** what to build it with. Future assets and services come here too.
 - **Tests and assessments:** how to check it. ITB validators, SHACL shapes, JSON Schemas, API checks, test kits and assessments.
+
+For a building block, it shows its components the same way, then the resources aligned with the building block that no component holds yet.
 
 How these are linked:
 
 - **A resource's role** follows from its resource type. `vocab/resource-type.ttl` groups the types into four collections (`role:`).
-- **A resource's component** comes from three places:
+- **A resource's component** comes from four places:
   - an explicit `comp:` tag;
+  - the Blueprint's tool tables, copied in `blueprint-tools.csv` (below);
   - its resource type, when that matches a component's `skos:closeMatch`;
   - for a standard, the component's recommendations (`dcterms:conformsTo`).
+
+**`blueprint-tools.csv`** copies the tool tables of the Blueprint's section 6.2 (Tables 3 to 8, living document of 30 September 2026), one row per table row:
+
+| Column | What it holds |
+|---|---|
+| `table` | The Blueprint's table number, 3 to 8 |
+| `tool`, `url` | The tool and its link, as the Blueprint gives them |
+| `components` | The components the Blueprint says it implements, as `comp:` ids separated by spaces. Table 8 gives categories instead; all its tools are for Visualisation, the only component of that layer |
+| `category` | Table 4's RDF / NGSI-LD column, or Table 8's category |
+| `record` | The Knowledge Base record for the tool. Empty if there is none yet; a removed record's id if it was removed |
+
+The file says only what the Blueprint says. Edit it when the Blueprint's tables change, or when a record is added for a tool listed there. `python scripts/kb/kb.py check` checks its tables, components and records.
 - **A test** says what it checks with `dcterms:subject`, and the language it is written in with `dcterms:conformsTo`.
 
 **A pilot's adherence** is computed for each component, from the resources it uses or produced and from its test results:

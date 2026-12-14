@@ -57,7 +57,7 @@
           <label class="kb-select"><span>Sort by</span><select data-f="sort"><option value="">Title</option>
             <option value="type"${state.sort === "type" ? " selected" : ""}>Type</option><option value="layer"${state.sort === "layer" ? " selected" : ""}>Blueprint layer</option></select></label>
         </div>
-        <label class="kb-check"><input type="checkbox" data-f="rec"${state.rec ? " checked" : ""}> Only specifications the Blueprint recommends</label>
+        <label class="kb-check"><input type="checkbox" data-f="rec"${state.rec ? " checked" : ""}> Only what the Blueprint recommends or lists as an example</label>
         </div></details>
       </div>
       <p class="kb-count" aria-live="polite"></p>
@@ -67,7 +67,7 @@
 
     const matches = r => MULTI.every(k => !state[k].size || values(r, k).some(v => state[k].has(v))) &&
       ["bb", "comp", "type", "pilot"].every(k => !state[k] || values(r, k).includes(state[k])) &&
-      (!state.rec || D.recommended.has(r.id)) &&
+      (!state.rec || D.recommended.has(r.id) || (r.bl || []).length) &&
       (!state.q || [r.t, r.d, (r.pub || []).map(D.label).join(" ")].join(" ").toLowerCase().includes(state.q.toLowerCase()));
     const sorters = {
       "": (a, b) => a.t.localeCompare(b.t),
@@ -86,7 +86,7 @@
       return `<article class="kb-card"${layers.length ? ` style="--kb-c:var(--kb-hlc-${slug(layers[0])})"` : ""}>
         <div class="kb-card__head"><a class="kb-card__title" href="${esc(D.href(r.id))}">${esc(r.t)}</a>
           <span class="kb-dots">${(r.mim || []).map(m => `<span class="kb-dot" style="background:${MIM[m] || "#999"}" title="${esc(D.label(m))}"></span>`).join("")}</span></div>
-        <div class="kb-card__badges">${badge("role", r.ro)}${(r.ty || []).map(t => badge("type", t)).join("")}${D.recommended.has(r.id) ? '<span class="kb-rec">Recommended by the Blueprint</span>' : ""}</div>
+        <div class="kb-card__badges">${badge("role", r.ro)}${(r.ty || []).map(t => badge("type", t)).join("")}${D.recommended.has(r.id) ? '<span class="kb-rec">Recommended by the Blueprint</span>' : ""}${(r.bl || []).length ? `<span class="kb-rec">Listed by the Blueprint, ${r.bl.map(t => "§" + D.bpt[t][0]).join(", ")}</span>` : ""}</div>
         <p class="kb-card__desc">${esc(r.d || "")}</p>
         ${meta.length ? `<div class="kb-card__meta">${meta.map(m => `<div>${m}</div>`).join("")}</div>` : ""}
         <div class="kb-card__links">${r.lp ? `<a href="${esc(r.lp)}" target="_blank" rel="noopener">${r.run ? "Run online" : "Website"} ↗</a>` : ""}${r.repo ? `<a href="${esc(r.repo)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<a href="${esc(D.href(r.id))}">Details →</a></div>

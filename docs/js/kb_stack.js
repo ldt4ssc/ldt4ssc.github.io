@@ -67,7 +67,12 @@
       const recs = c.rec.length ? `<ul class="kb-list">${c.rec.map(s => `<li class="kb-checkrow">${usedIds.has(s) || conforms.has(s) ? KB.LEVEL_ICON[3] : KB.LEVEL_ICON[0]}${D.link(s)}</li>`).join("")}</ul>`
         : `<p class="kb-empty">The Blueprint recommends no specification for this component.</p>${c.none ? `<p class="kb-note">${esc(c.none)}</p>` : ""}`;
       const results = a && a[2].length ? `<div><h5>Latest results</h5><p>${D.links(a[2])}</p></div>` : "";
-      const options = D.resources.filter(r => !usedIds.has(r.id) && r.ro === "role:tool" && ((r.c || []).includes(selected) || (r.ct || []).some(s => c.rec.includes(s))))
+      const listed = new Set(c.bp.map(x => x[4]).filter(x => x && x !== "-"));
+      const examples = c.bp.length ? `<ul class="kb-list">${c.bp.map(([name, url, , , rec]) => rec && rec !== "-"
+          ? `<li class="kb-checkrow">${usedIds.has(rec) ? KB.LEVEL_ICON[3] : KB.LEVEL_ICON[0]}${D.link(rec)}</li>`
+          : `<li class="kb-checkrow">${KB.LEVEL_ICON[0]}<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a><small>${rec === "-" ? "removed from the KB" : "not in the KB yet"}</small></li>`).join("")}</ul>`
+        : '<p class="kb-empty">The Blueprint lists no example tool for this component.</p>';
+      const options = D.resources.filter(r => !usedIds.has(r.id) && !listed.has(r.id) && r.ro === "role:tool" && ((r.c || []).includes(selected) || (r.ct || []).some(s => c.rec.includes(s))))
         .sort((x, y) => (y.ct || []).filter(s => c.rec.includes(s)).length - (x.ct || []).filter(s => c.rec.includes(s)).length || x.t.localeCompare(y.t));
       const tests = D.resources.filter(r => (r.sb || []).some(s => c.rec.includes(s)));
       el.querySelector(".kb-rail").innerHTML = `
@@ -75,9 +80,10 @@
         <h4 class="kb-rail__title">${D.link(c.id)}</h4><p class="kb-caption">${esc(c.def)}</p>
         <p>${KB.levelBadge(D, a)}</p>
         <div><h5>${esc(pilot.t)} uses</h5>${running}</div>
-        <div><h5>Blueprint recommends</h5>${recs}</div>${results}
+        <div><h5>Blueprint recommends</h5>${recs}</div>
+        <div><h5>Blueprint's example tools</h5>${examples}</div>${results}
         <div><h5>Building blocks</h5><p class="kb-chips">${c.bbs.map(b => `<a class="kb-chip" href="${esc(explorer(b))}">${esc(D.label(b))}</a>`).join("") || '<span class="kb-empty">None listed.</span>'}</p></div>
-        <div><h5>Other options in the Knowledge Base</h5>${options.length ? `<ul class="kb-list">${options.slice(0, 5).map(r => `<li>${D.link(r.id)}<small>${esc(D.label((r.ty || [""])[0]))}</small></li>`).join("")}</ul>${options.length > 5 ? `<p class="kb-caption">and ${options.length - 5} more on the <a href="${esc(D.href(c.id))}">component's page</a></p>` : ""}` : '<p class="kb-empty">No other tool in the Knowledge Base for this component yet.</p>'}</div>
+        <div><h5>Other tools in the Knowledge Base</h5>${options.length ? `<ul class="kb-list">${options.slice(0, 5).map(r => `<li>${D.link(r.id)}<small>${esc(D.label((r.ty || [""])[0]))}</small></li>`).join("")}</ul>${options.length > 5 ? `<p class="kb-caption">and ${options.length - 5} more on the <a href="${esc(D.href(c.id))}">component's page</a></p>` : ""}` : '<p class="kb-empty">No other tool in the Knowledge Base for this component yet.</p>'}</div>
         <div><h5>Test with</h5>${tests.length ? `<ul class="kb-list">${tests.map(r => `<li>${D.link(r.id)}${r.run ? ` · <a href="${esc(r.lp)}" target="_blank" rel="noopener">Run online</a>` : ""}</li>`).join("")}</ul>` : '<p class="kb-empty">No test in the Knowledge Base for these specifications.</p>'}</div>`;
     }
 

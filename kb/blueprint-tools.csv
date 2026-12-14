@@ -1,0 +1,70 @@
+table,tool,url,components,category,record
+3,Apache Kafka,https://kafka.apache.org/41/,comp:etl,,res:apache-kafka
+3,Redpanda,https://github.com/redpanda-data/redpanda,comp:etl,,res:redpanda
+3,Apache Pulsar,https://pulsar.apache.org/docs/4.1.x/,comp:etl,,res:apache-pulsar
+3,Debezium,https://debezium.io/documentation/reference/3.4/,comp:etl,,res:debezium
+3,Kafka Connect,https://docs.confluent.io/platform/current/connect/index.html,comp:etl,,res:kafka-connect
+3,Comunica,https://comunica.dev,comp:etl,,res:comunica
+3,RML.io,https://rml.io,comp:etl,,res:rml-io
+3,LinkedPipes ETL,https://etl.linkedpipes.com/documentation/,comp:etl,,res:linkedpipes-etl
+3,EU LDT Data Platform,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-platform,comp:etl,,res:eu-ldt-data-platform
+4,PostgreSQL,https://www.postgresql.org/docs/18/index.html,comp:data-storage,N/A,res:postgresql
+4,MongoDB,https://github.com/mongodb/mongo,comp:data-storage,N/A,res:mongodb
+4,LDES,https://ldes.tech,comp:data-storage,RDF,res:ldes
+4,LDF,https://linkeddatafragments.org/in-depth/,comp:data-storage,RDF,res:ldf
+4,Stardog,https://www.stardog.com/,comp:data-storage,RDF,res:stardog
+4,Apache Jena Fuseki,https://jena.apache.org/documentation/fuseki2/,comp:data-storage,RDF,res:fuseki
+4,Virtuoso,https://virtuoso.openlinksw.com/,comp:data-storage,RDF,res:virtuoso
+4,EU LDT Data Platform,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-platform,comp:data-storage,N/A,res:eu-ldt-data-platform
+4,Stellio Context Broker,https://stellio.readthedocs.io/en/latest/,comp:data-exchange-component comp:data-model-mediator,NGSI-LD,res:stellio
+4,Scorpio Broker,https://scorpio.readthedocs.io/en/latest/,comp:data-exchange-component comp:data-model-mediator,NGSI-LD,res:scorpio
+4,Orion-LD,https://github.com/FIWARE/context.Orion-LD/tree/develop/doc/manuals-ld,comp:data-exchange-component comp:data-model-mediator,NGSI-LD,res:orion-ld
+4,LDES,https://ldes.tech,comp:data-exchange-component,RDF,res:ldes
+4,LDF,https://linkeddatafragments.org/in-depth/,comp:data-exchange-component,RDF,res:ldf
+4,Stardog,https://www.stardog.com/,comp:data-exchange-component comp:data-model-mediator,RDF,res:stardog
+4,Apache Jena Fuseki,https://jena.apache.org/documentation/fuseki2/,comp:data-exchange-component comp:data-model-mediator,RDF,res:fuseki
+4,Virtuoso,https://virtuoso.openlinksw.com/,comp:data-exchange-component comp:data-model-mediator,RDF,res:virtuoso
+4,RML.io,https://rml.io,comp:data-model-mediator,RDF,res:rml-io
+4,Eyeling,https://github.com/eyereasoner/eyeling/,comp:data-model-mediator,RDF,
+4,Federated Catalog of Eclipse Data Space Components Connector,https://eclipse-edc.github.io/documentation/for-adopters/federated-catalog/,comp:catalogue,N/A,
+4,EU LDT Data Space Ready,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-space-ready,comp:catalogue,N/A,res:eu-ldt-data-space-ready
+5,Eclipse Dataspace Components (EDC) Connector,https://eclipse-edc.github.io/,comp:data-space-connector comp:trust-services,,res:edc-connector
+5,FIWARE Data Space Connector,https://github.com/FIWARE/data-space-connector,comp:data-space-connector,,res:fiware-data-space-connector
+5,SIMPL-Open Agent,https://code.europa.eu/simpl/simpl-open/documentation/user-manual#simpl-open-agents,comp:data-space-connector,,res:simpl-open
+5,EU LDT Data Space Ready,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-space-ready,comp:data-space-connector,,res:eu-ldt-data-space-ready
+5,Keycloak,https://www.keycloak.org/documentation.html,comp:trust-services,,res:keycloak
+5,Keyrock,https://fiware-idm.readthedocs.io/en/latest/index.html,comp:trust-services,,res:keyrock
+5,Gaia-X,https://gaia-x.eu/,comp:trust-services,,res:gaia-x
+5,iSHARE Trust Framework,https://framework.ishare.eu/,comp:trust-services,,res:ishare
+5,EU LDT Identity Manager,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-identity-management,comp:trust-services,,res:eu-ldt-identity-management
+6,Decidim,https://docs.decidim.org/en/develop/index.html,comp:decision-support-channels,,res:decidim
+6,Consul Democracy,https://consuldemocracy.org/,comp:decision-support-channels,,
+6,LimeSurvey,https://github.com/LimeSurvey/LimeSurvey,comp:decision-support-channels,,
+6,Wirecloud,https://wirecloud.readthedocs.io/en/stable/,comp:application-composition,,res:wirecloud
+6,Node-RED,https://nodered.org/,comp:application-composition comp:notifications,,res:node-red
+6,ntfy,https://ntfy.sh/,comp:notifications,,
+6,Apprise,https://github.com/caronc/apprise,comp:notifications,,
+6,EU LDT Participate,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-participate,comp:decision-support-channels,,res:eu-ldt-participate
+6,EU LDT City Innovation Planner,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-city-innovation-planner,comp:decision-support-channels,,res:eu-ldt-city-innovation-planner
+7,KServe,https://kserve.github.io/website/docs/intro,comp:ai-model-catalogue comp:ai-model-manager comp:ai-model-provider comp:ai-model-runner,,res:kserve
+7,Kubeflow,https://www.kubeflow.org/docs/,comp:ai-model-catalogue comp:ai-model-manager comp:ai-model-provider comp:ai-model-runner,,res:kubeflow
+7,EU LDT AI Notebook,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-ai-notebook,comp:ai-model-catalogue comp:ai-model-manager comp:ai-model-provider comp:ai-model-runner,,res:eu-ldt-ai-notebook
+7,CARLA Simulator,https://carla.readthedocs.io/en/latest/,comp:simulation,,res:carla
+7,Unity ML Agents,https://docs.unity3d.com/Packages/com.unity.ml-agents@4.0/manual/index.html,comp:simulation,,res:unity-ml-agents
+7,EU LDT Data Modeller,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-modeller,comp:simulation,,res:eu-ldt-data-modeller
+7,EU LDT Federated Learning,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-federated-learning,comp:ai-model-manager comp:ai-model-provider comp:ai-model-runner,,res:eu-ldt-federated-learning
+8,Unity,https://docs.unity.com/en-us,comp:visualisation,"3D, AR",res:unity
+8,Unreal Engine,https://dev.epicgames.com/documentation/en-us/unreal-engine,comp:visualisation,"3D, AR",res:unreal-engine
+8,Cesium for Unreal,https://cesium.com/platform/cesium-for-unreal/,comp:visualisation,3D,res:cesium-for-unreal
+8,Blender,https://www.blender.org/download/,comp:visualisation,3D,res:blender
+8,Grafana,https://grafana.com/docs/,comp:visualisation,Dashboard,res:grafana
+8,Apache Superset,https://superset.apache.org/docs/6.0.0/intro,comp:visualisation,Dashboard,res:superset
+8,deck.gl,http://deck.gl,comp:visualisation,Geo,res:deck-gl
+8,MapLibre GL JS,https://maplibre.org/maplibre-gl-js/docs/,comp:visualisation,Geo,res:maplibre
+8,kepler.gl,http://kepler.gl,comp:visualisation,Geo,res:kepler-gl
+8,Godot,https://docs.godotengine.org/en/stable/,comp:visualisation,"AR, XR",res:godot-engine
+8,ARKit,https://developer.apple.com/documentation/arkit,comp:visualisation,"AR, XR",res:arkit
+8,ARCore,https://developers.google.com/ar,comp:visualisation,"AR, XR",res:arcore
+8,OpenXR,https://registry.khronos.org/OpenXR/#apispecs,comp:visualisation,"AR, XR",res:openxr
+8,WebXR,https://www.w3.org/TR/webxr/,comp:visualisation,"AR, XR",res:webxr
+8,EU LDT Play & Visualise,https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-play-visualise-1,comp:visualisation,Dashboard,res:eu-ldt-play-and-visualise

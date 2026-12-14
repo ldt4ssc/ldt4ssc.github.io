@@ -70,7 +70,7 @@
 .kb-card__links { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: auto; padding-top: .3rem; border-top: 1px solid var(--kb-line); font-size: .62rem; }
 .md-typeset .kb-more { text-align: center; }
 
-/* The Blueprint explorer: building blocks on the left, four steps of the chain on the right. */
+/* The Blueprint explorer: layers and building blocks on the left, component blocks on the right. */
 .kb-ex { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
 @media (min-width: 60em) { .kb-ex { grid-template-columns: 12.5rem minmax(0, 1fr); align-items: start; } .kb-ex__list { position: sticky; top: 3.6rem; } }
 .kb-ex__list { display: grid; gap: .6rem; padding: .5rem; border: 1px solid var(--kb-line); border-radius: .2rem; }
@@ -82,21 +82,33 @@
 .md-typeset .kb-ex__head h2 { margin: .1em 0 .2em; }
 .md-typeset .kb-lede { color: var(--md-default-fg-color--light); margin: 0 0 .5em; }
 .kb-ex__tools { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; font-size: .65rem; margin-bottom: .8rem; }
-.kb-chain { display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 45em) { .kb-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 76em) { .kb-chain { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.kb-step { display: grid; gap: .45rem; align-content: start; min-width: 0; }
-.kb-step__head { display: flex; align-items: baseline; gap: .4rem; border-bottom: 2px solid var(--md-default-fg-color--lighter); padding-bottom: .25rem; }
-.md-typeset .kb-step__head h3 { font-size: .68rem; margin: 0; }
-.kb-step__n, .kb-step__count { font-size: .58rem; color: var(--md-default-fg-color--light); }
-.kb-step__count { margin-left: auto; }
-.md-typeset .kb-xcard { font: inherit; text-align: left; color: inherit; display: grid; gap: .2rem; min-width: 0; padding: .5rem .6rem; border: 1px solid var(--kb-line); border-radius: .2rem; background: var(--md-default-bg-color); font-size: .64rem; }
-.md-typeset .kb-xcard__t { font-weight: 700; line-height: 1.3; color: var(--md-default-fg-color); }
-.md-typeset a.kb-xcard__t:hover { color: var(--md-accent-fg-color); }
-.kb-xcard__s { color: var(--md-default-fg-color--light); line-height: 1.4; overflow-wrap: anywhere; }
-.md-typeset .kb-xcard--pick { cursor: pointer; }
-.md-typeset .kb-xcard--pick:hover, .md-typeset .kb-xcard--pick[aria-pressed="true"] { border-color: var(--md-accent-fg-color); box-shadow: inset 0 0 0 1px var(--md-accent-fg-color); }
-.kb-dim { opacity: .45; }
+.md-typeset .kb-ex__sum { font-size: .68rem; margin: 0 0 .4rem; }
+.md-typeset ul.kb-legend--chips { margin: .3rem 0 1.2rem; }
+/* Layers and their component blocks. */
+.kb-layer { margin-bottom: 1.2rem; }
+.md-typeset .kb-layer__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .6rem; font-size: .8rem; margin: 0 0 .5rem;
+  padding-bottom: .25rem; border-bottom: 2px solid color-mix(in srgb, var(--kb-c, var(--md-default-fg-color--lighter)) 70%, transparent); }
+.kb-comps { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); align-items: start; }
+.md-typeset .kb-comp { display: grid; gap: .45rem; min-width: 0; padding: .6rem .7rem; font-size: .64rem; border-radius: .2rem;
+  border: 1px solid var(--kb-line); border-top: .2rem solid var(--kb-c, var(--md-default-fg-color--lighter)); background: var(--md-default-bg-color); }
+.kb-comp__head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.md-typeset .kb-comp__head a { font-size: .74rem; font-weight: 700; color: var(--md-default-fg-color); }
+.md-typeset .kb-comp__head a:hover { color: var(--md-accent-fg-color); }
+.md-typeset .kb-comp .kb-caption { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.kb-comp__row { display: grid; gap: .25rem; }
+.md-typeset .kb-comp__row h5 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; margin: 0; font-size: .58rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--md-default-fg-color--light); }
+.md-typeset .kb-comp__row h5 a { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.md-typeset .kb-comp__row h5 .kb-n { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; }
+/* Chips in the explorer: listed by the Blueprint (layer colour), listed but missing (dashed), in the KB only (plain). */
+.md-typeset .kb-chip--bp { font-weight: 600; }
+.md-typeset .kb-chip--kb { background: var(--md-default-bg-color); border-color: var(--md-default-fg-color--lighter); }
+.md-typeset .kb-chip--gap { background: transparent; border: 1px dashed var(--md-default-fg-color--light); color: var(--md-default-fg-color--light); }
+.md-typeset .kb-chip--used { box-shadow: inset 0 0 0 1.5px var(--kb-ok); }
+.md-typeset .kb-chip--used::before { content: "✓ "; color: var(--kb-ok); font-weight: 700; }
+.md-typeset .kb-chip--more { background: none; border-style: dotted; color: var(--md-typeset-a-color); }
+.md-typeset .kb-chips > span { display: contents; }
+.md-typeset .kb-chips > span[hidden] { display: none; }
 .md-typeset .kb-run { font-size: .6rem; padding: .2em .8em; justify-self: start; margin: .2rem 0 0; }
 
 /* A pilot's technical stack: summary, board of components, detail panel, building blocks covered. */

@@ -210,6 +210,17 @@ class Site:
         self.pilots = sorted((r for r in kb.records if r.type == "ldt4ssc:Pilot"), key=lambda r: r.title.lower())
         self.resources = [r for r in kb.records if r.type == "adms:Asset"]
 
+        # The Blueprint's tool tables (section 6.2), by record and by component.
+        self.removed_ids = {row["id"] for row in self.removed}
+        self.bp_rows: dict[str, list[dict]] = defaultdict(list)
+        self.bp_by_comp: dict[str, list[dict]] = defaultdict(list)
+        for row in kblib.blueprint_tools():
+            if row["record"] in kb.by_id:
+                self.bp_rows[row["record"]].append(row)
+            for c in row["components"]:
+                if not any(x["tool"] == row["tool"] for x in self.bp_by_comp[c]):
+                    self.bp_by_comp[c].append(row)
+
     # -- labels and addresses ------------------------------------------------
 
     def _shape_labels(self) -> dict[str, dict[str, str]]:
@@ -401,6 +412,8 @@ class Site:
                     rows.append(("Role", self.link(self.d.role[r.id])))
                 if self.d.resource_components.get(r.id):
                     rows.append(("Blueprint components", self.links(self.d.resource_components[r.id])))
+                if self.bp_rows.get(r.id):
+                    rows.append(("Listed by the Blueprint", self.bp_listing(self.bp_rows[r.id])))
         return rows
 
     def values_md(self, values) -> str:
@@ -572,6 +585,33 @@ class Site:
             by_role[role].sort(key=lambda x: (x not in rec, self.label(x).lower()))
         return by_role
 
+    @staticmethod
+    def bp_section(table: str) -> str:
+        """A link to a table of the Blueprint's section 6.2."""
+        section, anchor = kblib.BLUEPRINT_TABLES[table]
+        return f"[§{section}]({kblib.BLUEPRINT_TOOLS_SOURCE}#{anchor})"
+
+    def bp_listing(self, rows: list[dict]) -> str:
+        """Components a record is listed under, with the tables that list it."""
+        comps = list(dict.fromkeys(c for row in rows for c in row["components"]))
+        tables = list(dict.fromkeys(row["table"] for row in rows))
+        return self.links(comps) + " (" + ", ".join(self.bp_section(t) for t in tables) + ")"
+
+    def bp_tools_md(self, comp: str) -> str:
+        """The tools the Blueprint lists for a component: the Knowledge Base record, or the Blueprint's link."""
+        rows = self.bp_by_comp.get(comp, [])
+        if not rows:
+            return ""
+        out = []
+        for row in rows:
+            if row["record"] in self.kb.by_id:
+                out.append(self.link(row["record"]))
+            else:
+                why = "removed from the Knowledge Base" if row["record"] in self.removed_ids else "not in the Knowledge Base yet"
+                out.append(f"[{esc(row['tool'])}]({row['url']}) ({why})")
+        tables = list(dict.fromkeys(row["table"] for row in rows))
+        return ", ".join(out) + " (" + ", ".join(self.bp_section(t) for t in tables) + ")"
+
     def component_page(self, comp: str) -> str:
         here = f"id/component/{comp[5:]}/index.md"
         title = self.label(comp)
@@ -585,6 +625,8 @@ class Site:
                 ("Closest EIRA building blocks", self.links(self.d.comp_close.get(comp, [])) or "None"),
                 ("Recommended standards", self.links(rec) if rec else
                  "None yet, so pilots can reach adherence level 1 (covered) only. " + NO_STANDARD.get(comp, ""))]
+        if self.bp_tools_md(comp):
+            rows.append(("Example tools in the Blueprint", self.bp_tools_md(comp)))
         out.append('<div class="kb-meta kb-facts" markdown>\n\n' + "\n".join(f"{n}\n:   {v}\n" for n, v in rows) + "\n</div>\n")
         by_role = self.component_resources(comp)
         tabs = ['<div class="kb-meta" markdown>\n']
@@ -627,14 +669,18 @@ class Site:
     def explorer_page(self) -> str:
         here = "blueprint/explorer/index.md"
         out = [front_matter({"title": "Blueprint explorer",
-                             "description": "The components of the LDT4SSC Interoperability Blueprint, with the "
-                                            "methodologies, standards, tools and tests of the Knowledge Base for each.",
-                             "hide": ["navigation", "toc"]}),   # the four columns need the width
+                             "description": "The Knowledge Base mapped onto the LDT4SSC Interoperability Blueprint: "
+                                            "for each layer and component, the Blueprint's example tools and "
+                                            "specifications, and what the Knowledge Base has.",
+                             "hide": ["navigation", "toc"]}),   # the component blocks need the width
                "# Blueprint explorer\n",
-               "Follow a technical building block of the [LDT4SSC Interoperability Blueprint](" + BLUEPRINT + ") to "
-               "the components that provide it, the specifications the Blueprint recommends for them, the Knowledge "
-               "Base resources that implement those specifications, and the tests that check them.\n"]
-        # docs/js/kb_explorer.js draws the explorer here; without JavaScript, the components by high-level component.
+               "The Knowledge Base mapped onto the [LDT4SSC Interoperability Blueprint](" + BLUEPRINT + "). For each "
+               "layer of the Blueprint's architecture and each of its components, see the example tools the Blueprint "
+               "lists in [section 6.2](" + kblib.BLUEPRINT_TOOLS_SOURCE + "#define-implement) and whether the "
+               "Knowledge Base has them, the specifications it recommends, and the other resources the Knowledge Base "
+               "has for that component. Pick a building block to see the resources aligned with it too, including "
+               "those no component holds yet.\n"]
+        # docs/js/kb_explorer.js draws the explorer here; without JavaScript, the components by layer.
         out.append('<div class="kb-explorer kb-meta" markdown>\n')
         groups = defaultdict(list)
         for c in self.d.components:
@@ -642,7 +688,9 @@ class Site:
         for hlc in HIGH_LEVEL + sorted(set(groups) - set(HIGH_LEVEL)):
             comps = sorted(groups.get(hlc, []), key=lambda c: self.label(c).lower())
             if comps:
-                out.append(f"**{esc(hlc or 'Other')}:** " + ", ".join(f"[{esc(self.label(c))}]({c})" for c in comps) + "\n")
+                out.append(f"### {esc(hlc or 'Other')}\n")
+                out.append("\n".join(f"- [{esc(self.label(c))}]({c})" +
+                                     (f": {self.bp_tools_md(c)}" if self.bp_tools_md(c) else "") for c in comps) + "\n")
         out.append("</div>\n")
         out.append("## Blueprint adherence of the pilots\n")
         out.append(LEGEND + "\n")
@@ -929,7 +977,14 @@ class Site:
         for c in self.d.components:
             comps.append({"id": c, "u": self.url_of(c), "def": self.definition.get(c, ""),
                           "hlc": self.high_level.get(c, ""), "bbs": ids(self.d.comp_bbs.get(c, [])),
-                          "rec": ids(self.d.recommends.get(c, [])), "none": NO_STANDARD.get(c, "")})
+                          "rec": ids(self.d.recommends.get(c, [])), "none": NO_STANDARD.get(c, ""),
+                          # The Blueprint's tools: name, link, table, its category, record (or "" / "-" if removed)
+                          "bp": [[row["tool"], row["url"], row["table"], row["category"],
+                                  row["record"] if row["record"] in self.kb.by_id else
+                                  "-" if row["record"] in self.removed_ids else ""]
+                                 for row in self.bp_by_comp.get(c, [])]})
+        for c in comps:
+            ids([x[4] for x in c["bp"] if x[4] not in ("", "-")])
         used = defaultdict(list)
         for p in self.pilots:
             for x in self.d.pilot_resources(p):
@@ -947,7 +1002,8 @@ class Site:
                     "au": [a.split(":", 1)[1] for a in r.values("dcterms:audience")],
                     "pub": ids(r.values("dcterms:publisher")), "p": used.get(r.id, []),
                     "ct": ids(r.values("dcterms:conformsTo")), "sb": ids(r.values("dcterms:subject")),
-                    "lp": r.fields.get("dcat:landingPage") or "", "repo": r.fields.get("doap:repository") or ""}
+                    "lp": r.fields.get("dcat:landingPage") or "", "repo": r.fields.get("doap:repository") or "",
+                    "bl": sorted({row["table"] for row in self.bp_rows.get(r.id, [])})}
             if r.fields.get("dcterms:type") == "eira:ConformanceTestingApplicationService" and item["lp"]:
                 item["run"] = True
             resources.append({k: v for k, v in item.items() if v not in ("", [], None)})
@@ -964,7 +1020,10 @@ class Site:
         urls = {x: self.url_of(x) for x in labels if self.url_of(x)}
         return {"hlc": HIGH_LEVEL, "levels": [LEVELS[n][0] for n in range(4)], "pillars": pillars, "bbs": bbs,
                 "components": comps, "resources": resources, "pilots": pilots, "labels": labels, "urls": urls,
-                "blueprint": BLUEPRINT}
+                "blueprint": BLUEPRINT,
+                "bpt": {t: [sec, kblib.BLUEPRINT_TOOLS_SOURCE + "#" + a] for t, (sec, a) in kblib.BLUEPRINT_TABLES.items()},
+                "bpspecs": kblib.BLUEPRINT_TOOLS_SOURCE + "#standards-protocols",
+                "bptools": kblib.BLUEPRINT_TOOLS_SOURCE + "#define-implement"}
 
     def pilot_directory(self, here: str) -> str:
         by_call = defaultdict(list)
