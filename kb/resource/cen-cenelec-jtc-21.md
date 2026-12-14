@@ -2,6 +2,7 @@
 id: res:cen-cenelec-jtc-21
 type: adms:Asset
 dcterms:title: CEN-CENELEC JTC 21 Artificial Intelligence
+skos:altLabel: [CEN-CENELEC JTC 21]
 dcterms:description: >-
   The joint CEN-CENELEC technical committee drafting the European standards on artificial intelligence, including
   the harmonised standards that support the AI Act. WS3 pilots can follow its work to anticipate conformity requirements.

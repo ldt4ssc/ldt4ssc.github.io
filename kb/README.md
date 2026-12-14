@@ -103,10 +103,12 @@ Write each relation once, on the record it belongs to; the Hub shows the reverse
 **Mentions by name are linked automatically.** At build time, a plain mention of a record's title or other name (`skos:altLabel`) becomes a link to its page, with a card on hover.
 - Every link, explicit or automatic, is recorded in the graph as a mention (`dcterms:references`), and shows on the record's page under "Mentioned in".
 - Glossary terms are highlighted the same way: a dotted underline, and their definition on hover.
-- External links to something the Knowledge Base has a record for lead to the record's page instead. This covers a link whose text is the record's name, or a link to the record's landing page, homepage or repository, as in `[SIMPL Open-Source Platform](https://code.europa.eu/simpl/simpl-open)`. If the link went somewhere else, such as a manual or an article, a small ↗ after it keeps the original link. Some links stay external:
-  - a link whose text says where it goes ("GitHub", "Website", "Download …", a URL);
-  - an acronym that isn't the record's own ("OGC" on the OGC Web Services page's address);
-  - a link followed by `{ .kb-external }`.
+- External links to something the Knowledge Base has a record for lead to the record's page instead. This covers a link whose text is the record's name, or a link to the record's landing page, homepage or repository, as in `[SIMPL Open-Source Platform](https://code.europa.eu/simpl/simpl-open)`. If the link went somewhere else, such as a manual or an article, a small ↗ after it keeps the original link.
+  - When the text is a glossary term's name ("SIMPL"), the link goes to the record named after the term among its `rdfs:seeAlso` (SIMPL-Open), or else to the term's page. Without that `rdfs:seeAlso`, the link stops at the term.
+  - Some links stay external:
+    - a link whose text says where it goes ("GitHub", "Website", "Download …", a URL);
+    - an acronym that isn't the record's own ("OGC" on the OGC Web Services page's address);
+    - a link followed by `{ .kb-external }`.
 - Nothing is written back into the files.
 
 **Every id resolves on the Hub:**

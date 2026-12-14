@@ -779,6 +779,15 @@ GENERIC_LINK_TEXT = {"github", "gitlab", "website", "web site", "site", "link", 
                      "more", "read more", "learn more", "download", "user guide", "user manual", "specification"}
 
 
+def named_after(term: "Record", r: "Record") -> bool:
+    """Whether a record is named after a glossary term: one of its names is the term's name or abbreviation,
+    or contains it as a word ("SIMPL" in "SIMPL-Open", "LORDIMAS" in "LORDIMAS – Local and …")."""
+    keys = [term.title] + [str(n) for n in term.values("skos:altLabel")]
+    names = [r.title] + [str(n) for n in r.values("skos:altLabel")]
+    return any(n.lower() == k.lower() or re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w])", n)
+               for k in keys if len(k) >= NAME_MIN for n in names)
+
+
 def url_key(url: str) -> str:
     """An address compared without its scheme, www., query, fragment, trailing slash or case."""
     url = url.strip().split("#", 1)[0].split("?", 1)[0]
@@ -815,6 +824,7 @@ class Linker:
                 owners.setdefault(key, set()).add(r.id)
                 spelled.setdefault(key, n)
         self.ambiguous = {spelled[k]: sorted(v) for k, v in owners.items() if len(v) > 1}
+        self.owners = owners   # every record with each name, ambiguous ones included (resolve_external)
         # Records by their own addresses, for external links (resolve_external).
         self.by_address: dict[str, set[str]] = {}
         self.addresses: dict[str, set[str]] = {}
@@ -843,16 +853,25 @@ class Linker:
 
     def resolve_external(self, href: str, text: str) -> tuple[str, bool] | None:
         """The record an external link is about, and whether the link goes to the record's own address.
-        A link whose whole text is a record's name (not a glossary term's) is about that record, wherever it
-        goes; a link to a record's landing page, homepage or repository is too, unless its text says where
-        it goes ("GitHub", "Website", "Download …", a URL)."""
+        A link whose whole text is a record's name is about that record, wherever it goes. When the name is a
+        glossary term's, the link is about the record named after the term among its rdfs:seeAlso ("SIMPL" →
+        SIMPL-Open), or else the term itself. A link to a record's landing page, homepage or repository is about
+        that record too, unless its text says where it goes ("GitHub", "Website", "Download …", a URL)."""
         href = href.strip()
         if not re.match(r"^https?://", href, re.I):
             return None
         key = url_key(href)
         name = " ".join(text.split()).strip(" *_()")
-        rid = self.names.get(_name_key(name)) if len(name) >= NAME_MIN else None
-        if rid and not rid.startswith("term:"):
+        owners = self.owners.get(_name_key(name), set()) if len(name) >= NAME_MIN else set()
+        records = [x for x in owners if not x.startswith("term:")]
+        terms = [x for x in owners if x.startswith("term:")]
+        if len(records) == 1:   # a record's name, even if a glossary term has it too: the record
+            return records[0], key in self.addresses.get(records[0], ())
+        if not records and len(terms) == 1:
+            term = self.kb.by_id[terms[0]]
+            named = [x for x in term.values("rdfs:seeAlso") if x in self.kb.by_id and not x.startswith("term:")
+                     and named_after(term, self.kb.by_id[x])]
+            rid = named[0] if len(named) == 1 else term.id
             return rid, key in self.addresses.get(rid, ())
         if generic_link_text(name):   # by address only: not when the text says where it goes
             return None
