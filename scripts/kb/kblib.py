@@ -761,14 +761,18 @@ def _iri(curie: str):
 
 AUTOLINK_EXCLUDE = MODEL / "autolink-exclude.txt"
 NAME_MIN = 3            # never names shorter than this
-CASE_SENSITIVE_UNDER = 6  # names shorter than this match case-sensitively
+CASE_SENSITIVE_UNDER = 6  # names shorter than this, or written in capitals, match case-sensitively
 SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "code", "pre", "a", "script", "style", "kbd", "abbr", "svg"}
 LINKABLE_KINDS = {"adms:Asset", "foaf:Organization", "ldt4ssc:Pilot", "ldt4ssc:UseCase", "ldt4ssc:Demonstrator",
                   "ldt4ssc:OpenCall", "ldt4ssc:GlossaryTerm"}
 
 
 def _name_key(name: str) -> str:
-    return name if len(name) < CASE_SENSITIVE_UNDER else name.lower()
+    """Names match case-insensitively from CASE_SENSITIVE_UNDER letters on, except names written in capitals
+    ("MUNICIPAL", "PERFORM", "INSPIRE"), which name a pilot or an acronym only when written that way."""
+    if len(name) < CASE_SENSITIVE_UNDER or (name == name.upper() and any(c.isalpha() for c in name)):
+        return name
+    return name.lower()
 
 
 # External links to a record: a link to one of these addresses of a record leads to the record's page.
@@ -839,7 +843,7 @@ class Linker:
         alts = []
         for key in sorted(self.names, key=len, reverse=True):
             text = re.escape(spelled[key])
-            alts.append(text if len(key) < CASE_SENSITIVE_UNDER else f"(?i:{text})")
+            alts.append(f"(?i:{text})" if key == key.lower() and key != key.upper() else text)   # any case, or as written
         self.regex = re.compile(r"(?<!\w)(?:" + "|".join(alts) + r")(?!\w)") if alts else None
 
     def find_names(self, text: str):
