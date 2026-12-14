@@ -89,7 +89,9 @@
 .md-typeset .kb-bpmark svg { flex: none; width: 1.05em; height: 1.05em; }
 .md-typeset .kb-bpmark__how { font-weight: 400; }
 /* The same mark as a filter: grey until pressed, then green. */
-.md-typeset button.kb-bpmark--toggle { margin: 0; font: inherit; font-size: .64rem; font-weight: 700; cursor: pointer; padding: .2em .7em .2em .45em; border-radius: 1em;
+/* Its row: the label just before it, both centred on one line. */
+.kb-filter--inline { display: flex; align-items: center; gap: .6rem; }
+.md-typeset button.kb-bpmark--toggle { display: inline-flex; align-items: center; gap: .35em; line-height: 1.2; margin: 0; font: inherit; font-size: .64rem; font-weight: 700; cursor: pointer; padding: .3em .75em .3em .4em; border-radius: 1em;
   color: var(--md-default-fg-color--light); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); }
 .md-typeset button.kb-bpmark--toggle svg { color: var(--md-default-fg-color--lighter); }
 .md-typeset button.kb-bpmark--toggle:hover { border-color: var(--kb-ok); color: var(--kb-ok); }

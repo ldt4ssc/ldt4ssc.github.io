@@ -57,7 +57,7 @@
           ${select("bb", "Building block", bbOpts)}${select("comp", "Component", compOpts)}
           ${select("type", "Type (EIRA)", options("type", byLabel(present("type"))))}${select("pilot", "Used by pilot", options("pilot", byLabel(present("pilot"))))}
         </div>
-        <div class="kb-filter"><span class="kb-filter__label">Blueprint</span><div class="kb-chips">
+        <div class="kb-filter kb-filter--inline"><span class="kb-filter__label">Blueprint</span><div class="kb-chips">
           <button type="button" class="kb-bpmark kb-bpmark--toggle" data-toggle="rec" aria-pressed="${!!state.rec}"
             title="Only what the Blueprint recommends (standards) or lists as an example (tools)">${CHECK}In the Blueprint</button></div></div>
         </div></details>
