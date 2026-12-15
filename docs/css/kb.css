@@ -125,19 +125,23 @@
 .md-typeset .kb-filters .kb-chip[data-f="mim"][aria-pressed="true"] { border-color: var(--kb-ink); box-shadow: inset 0 0 0 .5px var(--kb-ink);
   background: color-mix(in srgb, var(--kb-c) 24%, var(--md-default-bg-color)); }
 /* Kind: a top kind with narrower kinds has a caret. Chosen, its chip becomes a tab, the same size, joined to a
-   drawer under its line of chips that holds the narrower kinds: one outline around both. */
-.kb-chips--kinds { --kb-gap: .3rem; gap: var(--kb-gap); }
+   drawer under its line of chips that holds the narrower kinds: one outline around both. Whole pixels throughout,
+   so that the lines meet cleanly: the drawer rises over the gap and the other chips' 1px bottom border, which its
+   2px top border covers; the tab's foot (::after) covers the drawer's border under the tab and ends where it ends. */
+.kb-chips--kinds { --kb-gap: 6px; --kb-ol: 2px; gap: var(--kb-gap); }
 .md-typeset .kb-caret { display: inline-block; width: 0; height: 0; margin: 0 .45em 0 -.1em; vertical-align: .02em;
   border-left: .42em solid var(--md-default-fg-color--light); border-top: .34em solid transparent; border-bottom: .34em solid transparent; transition: transform .15s; }
 .md-typeset .kb-chip[aria-expanded="true"] .kb-caret { transform: rotate(90deg); border-left-color: currentColor; }
 .md-typeset .kb-chip[aria-expanded="true"] { position: relative; z-index: 2; font-weight: 700; background: var(--md-default-bg-color);
-  border: 1.5px solid var(--md-default-fg-color); border-bottom-color: var(--md-default-bg-color); border-radius: .65rem .65rem 0 0; }
-.md-typeset .kb-chip[aria-expanded="true"]::after { content: ""; position: absolute; top: 100%; left: -1.5px; right: -1.5px; height: 3px;
-  background: var(--md-default-bg-color); border: 1.5px solid var(--md-default-fg-color); border-top: 0; border-bottom: 0; }
+  border: var(--kb-ol) solid var(--md-default-fg-color); border-bottom-color: var(--md-default-bg-color); border-radius: .65rem .65rem 0 0; }
+.md-typeset .kb-chip[aria-expanded="true"]::after { content: ""; position: absolute; top: 100%; left: calc(-1 * var(--kb-ol)); right: calc(-1 * var(--kb-ol));
+  height: calc(var(--kb-ol) + 1px); background: var(--md-default-bg-color);
+  border-left: var(--kb-ol) solid var(--md-default-fg-color); border-right: var(--kb-ol) solid var(--md-default-fg-color); }
 .md-typeset .kb-chip[aria-expanded="true"]:hover, .md-typeset .kb-chip[aria-expanded="true"]:focus-visible { color: var(--md-accent-fg-color);
   border-color: var(--md-default-fg-color); border-bottom-color: var(--md-default-bg-color); }
-.kb-drawer { position: relative; z-index: 1; flex: 0 0 100%; box-sizing: border-box; margin-top: calc(-1 * var(--kb-gap)); display: flex; flex-wrap: wrap; gap: .25rem;
-  padding: .45rem .5rem; border: 1.5px solid var(--md-default-fg-color); border-radius: .45rem; background: var(--md-default-bg-color); }
+.kb-drawer { position: relative; z-index: 1; flex: 0 0 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: .25rem;
+  margin-top: calc(-1 * var(--kb-gap) - 1px); padding: .45rem .5rem;
+  border: var(--kb-ol) solid var(--md-default-fg-color); border-radius: .45rem; background: var(--md-default-bg-color); }
 .md-typeset .kb-drawer .kb-chip { font-size: .58rem; }
 .kb-drawer--flush { border-top-left-radius: 0; }
 .kb-filter[hidden] { display: none; }
