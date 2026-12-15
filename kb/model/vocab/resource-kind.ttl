@@ -178,10 +178,17 @@ rtype:method a skos:Concept ;
     skos:notation "25" ;
     skos:prefLabel "Methodology, canvas or typology"@en .
 
+rtype:law a skos:Concept ;
+    skos:definition "A legal act you must comply with: an EU regulation or directive, or a national law."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "26" ;
+    skos:prefLabel "Law or regulation"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
 rtype:guidance a skos:Concept ;
     skos:definition "Practical advice to follow."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "26" ;
+    skos:notation "27" ;
     skos:prefLabel "Guidance"@en ;
     skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
 
@@ -189,27 +196,27 @@ rtype:guideline a skos:Concept ;
     skos:broader rtype:guidance ;
     skos:definition "Recommendations or requirements on a specific topic, such as accessibility, eco-design or AI rules."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "27" ;
+    skos:notation "28" ;
     skos:prefLabel "Guideline"@en .
 
 rtype:handbook a skos:Concept ;
     skos:broader rtype:guidance ;
     skos:definition "A longer practical guide or collection of solutions to work from."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "28" ;
+    skos:notation "29" ;
     skos:prefLabel "Handbook, guide or booklet"@en .
 
 rtype:rulebook a skos:Concept ;
     skos:broader rtype:guidance ;
     skos:definition "Agreed rules for participants in a scheme or ecosystem."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "29" ;
+    skos:notation "30" ;
     skos:prefLabel "Rulebook or code of practice"@en .
 
 rtype:assessment a skos:Concept ;
     skos:definition "Something you fill in, run or measure yourself against."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "30" ;
+    skos:notation "31" ;
     skos:prefLabel "Assessment or test"@en ;
     skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
 
@@ -217,20 +224,20 @@ rtype:self-assessment a skos:Concept ;
     skos:broader rtype:assessment ;
     skos:definition "A questionnaire, diagnostic or checker to assess your own situation."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "31" ;
+    skos:notation "32" ;
     skos:prefLabel "Self-assessment or checklist"@en .
 
 rtype:conformance-test a skos:Concept ;
     skos:broader rtype:assessment ;
     skos:definition "Tests that check whether an implementation conforms to a specification."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "32" ;
+    skos:notation "33" ;
     skos:prefLabel "Conformance test suite"@en .
 
 rtype:evidence a skos:Concept ;
     skos:definition "Material you read to understand a topic or to learn from others."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "33" ;
+    skos:notation "34" ;
     skos:prefLabel "Evidence"@en ;
     skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
 
@@ -238,34 +245,34 @@ rtype:report a skos:Concept ;
     skos:broader rtype:evidence ;
     skos:definition "A report, study, note or analysis."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "34" ;
+    skos:notation "35" ;
     skos:prefLabel "Report or study"@en .
 
 rtype:article a skos:Concept ;
     skos:broader rtype:evidence ;
     skos:definition "A scientific article that went through peer review."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "35" ;
+    skos:notation "36" ;
     skos:prefLabel "Peer-reviewed article"@en .
 
 rtype:declaration a skos:Concept ;
     skos:broader rtype:evidence ;
     skos:definition "A public commitment or position."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "36" ;
+    skos:notation "37" ;
     skos:prefLabel "Declaration or position paper"@en .
 
 rtype:project a skos:Concept ;
     skos:broader rtype:evidence ;
     skos:definition "A project or initiative whose outputs and lessons are relevant."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "37" ;
+    skos:notation "38" ;
     skos:prefLabel "Project or initiative"@en .
 
 rtype:learning a skos:Concept ;
     skos:definition "Material designed for learning."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "38" ;
+    skos:notation "39" ;
     skos:prefLabel "Learning material"@en ;
     skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
 
@@ -273,25 +280,25 @@ rtype:course a skos:Concept ;
     skos:broader rtype:learning ;
     skos:definition "A course or online learning module."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "39" ;
+    skos:notation "40" ;
     skos:prefLabel "Course or e-learning"@en .
 
 rtype:workshop a skos:Concept ;
     skos:broader rtype:learning ;
     skos:definition "A ready-to-run workshop format."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "40" ;
+    skos:notation "41" ;
     skos:prefLabel "Workshop format"@en .
 
 rtype:faq a skos:Concept ;
     skos:broader rtype:learning ;
     skos:definition "A set of questions and answers on a topic."@en ;
     skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
-    skos:notation "41" ;
+    skos:notation "42" ;
     skos:prefLabel "Questions and answers"@en .
 
 <https://knowledgehub.ldt4ssc.eu/id/resource-kind> a skos:ConceptScheme ;
-    dcterms:description "What kind of thing a resource is, in plain words: a specification, software, an online service, data, a catalogue, an architecture, a framework, guidance, an assessment, evidence or learning material. It sits beside the EIRA resource type, which stays the formal type."@en ;
+    dcterms:description "What kind of thing a resource is, in plain words: a specification, software, an online service, a catalogue, an architecture, a framework, guidance, a law, an assessment, evidence or learning material. It sits beside the EIRA resource type, which stays the formal type."@en ;
     dcterms:publisher agent:ldt4ssc ;
     dcterms:title "Resource kind"@en ;
     skos:hasTopConcept rtype:specification,
@@ -301,6 +308,7 @@ rtype:faq a skos:Concept ;
         rtype:catalogue,
         rtype:architecture,
         rtype:framework,
+        rtype:law,
         rtype:guidance,
         rtype:assessment,
         rtype:evidence,

@@ -9,5 +9,5 @@ dcterms:type: eira:EuropeanLegalActRequirement
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://eur-lex.europa.eu/eli/reg/2024/1183/oj
 dcterms:audience: [aud:technical]
-dcat:theme: [rtype:reference-standard, ws:ws1, ws:ws2, bb:identity-and-attestation-management]
+dcat:theme: [rtype:law, ws:ws1, ws:ws2, bb:identity-and-attestation-management]
 ---

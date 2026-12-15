@@ -10,7 +10,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://knowledge-base.inspire.ec.europa.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [rtype:reference-standard, ws:ws1, ws:ws2, ws:ws3, bb:data-models]
+dcat:theme: [rtype:law, ws:ws1, ws:ws2, ws:ws3, bb:data-models]
 ---
 
 - Online service (INSPIRE Geoportal): <https://inspire-geoportal.ec.europa.eu/>

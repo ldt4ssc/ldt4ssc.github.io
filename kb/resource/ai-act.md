@@ -8,7 +8,7 @@ dcterms:type: eira:EuropeanLegalActRequirement
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 dcterms:audience: [aud:non-technical]
-dcat:theme: [rtype:reference-standard, ws:ws3, bb:regulatory-compliance]
+dcat:theme: [rtype:law, ws:ws3, bb:regulatory-compliance]
 ldt4ssc:stage: [stage:explore]
 ---
 
