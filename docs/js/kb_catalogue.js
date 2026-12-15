@@ -60,16 +60,31 @@
     const select = (key, title, body) => body ? `<label class="kb-select"><span>${title}</span><select data-f="${key}"><option value="">All</option>${body}</select></label>` : "";
 
     // Kind: the top kinds. One with narrower kinds carries a caret; once chosen (it, or a narrower kind under it),
-    // it becomes one outlined box: its own chip, and its narrower kinds just under it. Drawn again on each update.
+    // its chip becomes a tab over a drawer that holds its narrower kinds. The drawer opens under the line of chips
+    // the tab is on (placeDrawer), so that no chip moves but those on the lines below. Drawn again on each update.
     const kindTops = (D.kinds || []).map(k => k.id).filter(id => count("kind")[id]);
     const narrower = id => (D.kinds.find(x => x.id === id) || { n: [] }).n.filter(n => count("kind")[n]);
-    const kindChips = () => kindTops.map(id => {
-      const subs = narrower(id), open = subs.length > 0 && top[state.kind] === id;
-      const head = chip("kind", id, D.label(id), ` title="${esc(def[id] || "")}"` + (subs.length ? ` aria-expanded="${open}"` : ""),
-        subs.length ? '<span class="kb-caret" aria-hidden="true"></span>' : "");
-      return open ? `<div class="kb-kindgroup">${head}<div class="kb-kindgroup__subs">${subs.map(n =>
-        chip("kind", n, D.label(n), ` data-sub="1" title="${esc(D.label(n))}"`)).join("")}</div></div>` : head;
-    }).join("");
+    const kindChips = () => {
+      let drawer = "";
+      const chipsHtml = kindTops.map(id => {
+        const subs = narrower(id), open = subs.length > 0 && top[state.kind] === id;
+        if (open) drawer = `<div class="kb-drawer" role="group" aria-label="${esc(D.label(id))}">${subs.map(n =>
+          chip("kind", n, D.label(n), ` data-sub="1" title="${esc(D.label(n))}"`)).join("")}</div>`;
+        return chip("kind", id, D.label(id), ` title="${esc(def[id] || "")}"` + (subs.length ? ` aria-expanded="${open}"` : ""),
+          subs.length ? '<span class="kb-caret" aria-hidden="true"></span>' : "");
+      }).join("");
+      return chipsHtml + drawer;
+    };
+    const placeDrawer = () => {
+      const box = el.querySelector("[data-kinds]"), tab = box && box.querySelector('[aria-expanded="true"]'), drawer = box && box.querySelector(".kb-drawer");
+      if (!tab || !drawer) return;
+      box.appendChild(drawer);   // at the end first, so the lines of chips are measured without it
+      let last = tab;
+      box.querySelectorAll(":scope > .kb-chip").forEach(c => { if (c.offsetTop === tab.offsetTop) last = c; });
+      last.after(drawer);
+      // A tab at the start of its line meets the drawer's corner: square it, so the outline runs straight down.
+      drawer.classList.toggle("kb-drawer--flush", tab.offsetLeft <= drawer.offsetLeft + 1);
+    };
     // Stage: the methodology's four steps, in order and in its colours. Shown once a quarter of the page's
     // resources have stages, so that a handful (the technical stages are still being confirmed) does not mislead.
     const stageBar = all.filter(r => (r.st || []).length).length >= all.length / 4 ? `<div class="kb-filter"><span class="kb-filter__label">Stage</span>
@@ -187,7 +202,7 @@
         '<p class="kb-empty">No resource matches these filters.</p>';
       el.querySelector(".kb-more").innerHTML = list.length > shown ? `<button type="button" class="md-button" data-more>Show all ${list.length}</button>` : "";
       const kinds = el.querySelector("[data-kinds]");
-      if (kinds) kinds.innerHTML = kindChips();
+      if (kinds) { kinds.innerHTML = kindChips(); placeDrawer(); }
       el.querySelectorAll(".kb-filters .kb-chip, .kb-stage").forEach(b => b.setAttribute("aria-pressed",
         MULTI.includes(b.dataset.f) ? state[b.dataset.f].has(b.dataset.v) : state[b.dataset.f] === b.dataset.v));
       el.querySelectorAll(".kb-bbtile, .kb-seg__btn").forEach(b => b.setAttribute("aria-pressed", String(state[b.dataset.f] === b.dataset.v)));
@@ -228,6 +243,10 @@
       state[f] = e.target.type === "checkbox" ? (e.target.checked ? "1" : "") : e.target.value;
       shown = PAGE; update();
     });
+    // The drawer follows its tab when the chips wrap differently, and once the filters open.
+    let resizing;
+    window.addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(placeDrawer, 100); });
+    el.querySelector(".kb-filters__more").addEventListener("toggle", placeDrawer);
     let timer;
     el.querySelector(".kb-search").addEventListener("input", e => {
       clearTimeout(timer);
