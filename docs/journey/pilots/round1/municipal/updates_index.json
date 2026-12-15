@@ -2,6 +2,53 @@
   {
     "authors": [
       {
+        "name": "Stamatis Diakakis",
+        "organisation": "MUNICIPAL"
+      }
+    ],
+    "date": "2026-12-15",
+    "pilot_name": "MUNICIPAL",
+    "pilot_page_url": "../journey/pilots/round1/municipal/",
+    "short_name": "municipal",
+    "slug": "2026-12-15-municipal-participates-at-the-smart-city-expo-world-congress",
+    "summary": "MUNICIPAL at the Smart City Expo World Congress\r\nOn 3 November 2026, MUNICIPAL participated in the LDT4SSC session \u201cLocal Digital Twins in Action: Early Results from LDT4SSC Pilots\u201d at the Smart City ",
+    "tags": [
+      "ldt4ssc",
+      "scewc-barcelona2026"
+    ],
+    "title": "MUNICIPAL participates at the Smart City Expo World Congress",
+    "topics": [],
+    "type": "event",
+    "work_strand": "WS1",
+    "source": "discussion",
+    "discussion": 19,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/19"
+  },
+  {
+    "authors": [
+      {
+        "name": "Stamatis Diakakis (Ubitech)",
+        "organisation": "MUNICIPAL"
+      }
+    ],
+    "date": "2026-12-15",
+    "pilot_name": "MUNICIPAL",
+    "pilot_page_url": "../journey/pilots/round1/municipal/",
+    "short_name": "municipal",
+    "slug": "2026-12-15-municipal-reaches-m8",
+    "summary": "### MUNICIPAL Pilot: Progress & Key Achievements\r\nMUNICIPAL has entered its 8th month (M8), marking steady progress towards the federated interconnection of the Local Digital Twins (LDTs) of Murcia an",
+    "tags": [],
+    "title": "MUNICIPAL reaches M8",
+    "topics": [],
+    "type": "general",
+    "work_strand": "WS1",
+    "source": "discussion",
+    "discussion": 18,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/18"
+  },
+  {
+    "authors": [
+      {
         "name": "Panagiotis Triantis",
         "organisation": "Ubitech"
       }
