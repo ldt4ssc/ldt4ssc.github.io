@@ -37,6 +37,10 @@
     "type": "general",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/architecture.md",
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/madrid-emt-and-open-data-catalog.md"
+    ],
     "discussion": 6,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/6"
   },
@@ -69,6 +73,11 @@
     "type": "event",
     "work_strand": "WS1",
     "source": "repository",
+    "related_event": {
+      "name": "LDT4SSC Needs Assessment Workshop for Pilots",
+      "location": "Online (LDT4SSC Consortium / ENoLL)",
+      "url": "https://knowledgehub.ldt4ssc.eu/"
+    },
     "discussion": 7,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/7"
   },
@@ -106,6 +115,10 @@
     "type": "milestone",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/architecture.md",
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/data-models/README.md"
+    ],
     "discussion": 8,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/8"
   },
@@ -142,6 +155,11 @@
     "type": "event",
     "work_strand": "WS1",
     "source": "repository",
+    "related_event": {
+      "name": "NeWG+ Madrid Operational Kick-Off at Mercamadrid",
+      "location": "Madrid, Spain",
+      "url": "https://knowledgehub.ldt4ssc.eu/journey/pilots/round2/newg/"
+    },
     "discussion": 9,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/9"
   },
@@ -175,6 +193,11 @@
     "type": "general",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/madrid-open-data-h3-smart-mesh.md",
+      "https://datos.madrid.es/dataset",
+      "https://gemelo.madrid.es/en/"
+    ],
     "discussion": 10,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/10"
   },
@@ -211,6 +234,10 @@
     "type": "milestone",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://gemelo.madrid.es/en/",
+      "https://codogno-digital-twin.netlify.app/"
+    ],
     "discussion": 11,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/11"
   }

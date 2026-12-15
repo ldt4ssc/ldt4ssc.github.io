@@ -11,7 +11,7 @@
     "pilot_page_url": "../journey/pilots/round1/municipal/",
     "short_name": "municipal",
     "slug": "2026-12-15-municipal-participates-at-the-smart-city-expo-world-congress",
-    "summary": "MUNICIPAL at the Smart City Expo World Congress\r\nOn 3 November 2026, MUNICIPAL participated in the LDT4SSC session \u201cLocal Digital Twins in Action: Early Results from LDT4SSC Pilots\u201d at the Smart City ",
+    "summary": "MUNICIPAL at the Smart City Expo World Congress\nOn 3 November 2026, MUNICIPAL participated in the LDT4SSC session \u201cLocal Digital Twins in Action: Early Results from LDT4SSC Pilots\u201d at the Smart City E",
     "tags": [
       "ldt4ssc",
       "scewc-barcelona2026"
@@ -20,6 +20,13 @@
     "topics": [],
     "type": "event",
     "work_strand": "WS1",
+    "related_assets": [
+      "https://lnkd.in/p/df2A8gJ7"
+    ],
+    "related_event": {
+      "name": "Smart City Expo World Congress",
+      "location": "Barcelona"
+    },
     "source": "discussion",
     "discussion": 19,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/19"
@@ -36,7 +43,7 @@
     "pilot_page_url": "../journey/pilots/round1/municipal/",
     "short_name": "municipal",
     "slug": "2026-12-15-municipal-reaches-m8",
-    "summary": "### MUNICIPAL Pilot: Progress & Key Achievements\r\nMUNICIPAL has entered its 8th month (M8), marking steady progress towards the federated interconnection of the Local Digital Twins (LDTs) of Murcia an",
+    "summary": "MUNICIPAL Pilot: Progress & Key Achievements\nMUNICIPAL has entered its 8th month (M8), marking steady progress towards the federated interconnection of the Local Digital Twins (LDTs) of Murcia and Nic",
     "tags": [],
     "title": "MUNICIPAL reaches M8",
     "topics": [],
@@ -70,6 +77,9 @@
     "type": "event",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://ubitech.eu/ubitech-awarded-ldt4ssc-cascading-grant-to-advance-cross-border-digital-twin-interconnection/"
+    ],
     "discussion": 5,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/5"
   }

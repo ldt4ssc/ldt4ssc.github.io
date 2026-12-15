@@ -89,6 +89,10 @@
     "type": "event",
     "work_strand": "WS2",
     "source": "repository",
+    "related_event": {
+      "name": "PERFORM Consortium Meeting in Naoussa",
+      "location": "Naoussa, Greece"
+    },
     "discussion": 13,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/13"
   },
@@ -120,6 +124,10 @@
     "type": "event",
     "work_strand": "WS2",
     "source": "repository",
+    "related_event": {
+      "name": "PERFORM Online Kick-off Meeting",
+      "location": "Online"
+    },
     "discussion": 14,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/14"
   }

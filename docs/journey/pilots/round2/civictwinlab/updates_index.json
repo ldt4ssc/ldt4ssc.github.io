@@ -22,6 +22,11 @@
     "type": "event",
     "work_strand": "WS2",
     "source": "repository",
+    "related_event": {
+      "name": "CIVIC TWIN LAB \u2013 Workshop to Refine Ingolstadt\u2019s Local Digital Twin",
+      "location": "Ingolstadt, Germany",
+      "url": ""
+    },
     "discussion": 16,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/16"
   }

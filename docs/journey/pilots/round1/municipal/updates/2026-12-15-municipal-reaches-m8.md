@@ -9,7 +9,7 @@ authors:
   organisation: MUNICIPAL
 ---
 
-**### MUNICIPAL Pilot: Progress & Key Achievements**
+### MUNICIPAL Pilot: Progress & Key Achievements
 MUNICIPAL has entered its 8th month (M8), marking steady progress towards the federated interconnection of the Local Digital Twins (LDTs) of Murcia and Nicosia. The consortium has established the technical, organisational and governance foundations for secure cross-border data and service exchange, achieving several key milestones, including the submission of four pilot deliverables and the development of an initial laboratory test environment.
 
 **Pilot Deliverables**
