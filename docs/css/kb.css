@@ -76,8 +76,11 @@
 .kb-card__head { display: flex; justify-content: space-between; gap: .5rem; align-items: start; }
 .md-typeset .kb-card__title { font-size: .8rem; font-weight: 700; line-height: 1.3; color: var(--md-default-fg-color); }
 .md-typeset .kb-card__title:hover { color: var(--md-accent-fg-color); }
-.kb-dots { display: inline-flex; gap: 3px; padding-top: .35em; flex: none; }
-.kb-dot { width: .45rem; height: .45rem; border-radius: 50%; }
+/* A card's marks, top right: its MIMs as dots, and below them its stages. Each names itself on hover. */
+.kb-marks { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; padding-top: .35em; flex: none; }
+.kb-marks__row { display: inline-flex; gap: 3px; }
+.kb-dot { display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; }
+.kb-marks .kb-dot, .kb-steps i { cursor: help; }
 .kb-card__badges { display: flex; flex-wrap: wrap; gap: .3rem; }
 /* One badge: the same height, padding and corners whatever it says. */
 .md-typeset .kb-badge { display: inline-flex; align-items: center; max-width: 100%; box-sizing: border-box; margin: 0;
@@ -90,8 +93,8 @@
 .md-typeset .kb-badge--kind { font-weight: 700; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border-color: var(--md-default-fg-color--light); }
 .md-typeset .kb-badge--bb { color: var(--md-default-fg-color); background: var(--md-code-bg-color); border-color: var(--md-default-fg-color--lightest); }
 /* The stages a resource helps with: four short bars in the methodology's order, the ones that apply filled in. */
-.kb-steps { display: inline-flex; gap: 2px; align-items: center; margin-right: .2rem; cursor: help; }
-.kb-steps i { width: .55rem; height: .3rem; border-radius: 1px; background: var(--md-default-fg-color--lightest); }
+.kb-steps { gap: 2px; align-items: center; }
+.kb-steps i { width: .6rem; height: .35rem; border-radius: 1px; background: var(--md-default-fg-color--lightest); }
 .kb-steps i.on { background: var(--kb-c); }
 /* "In the Blueprint": a mark, not a filter badge: a green check and green text, no pill. */
 .md-typeset .kb-bpmark { display: flex; align-items: center; gap: .35em; margin: -.15rem 0 0; font-size: .62rem; font-weight: 700; color: var(--kb-ok); cursor: help; }
@@ -113,9 +116,20 @@
 .kb-card__links { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: auto; padding-top: .45rem; border-top: 1px solid var(--kb-line); font-size: .62rem; }
 .md-typeset .kb-more { text-align: center; }
 /* Filters: the narrower kinds under a chosen kind, indented under it. */
+/* MIM chips: a dot in the MIM's colour, the chip filled with it once chosen. */
+.md-typeset .kb-chip .kb-dot { width: .5rem; height: .5rem; margin-right: .35em; vertical-align: -.02em; background: var(--kb-c); }
+/* Kind: a top kind with narrower kinds has a caret, turned down when open; its narrower kinds are a panel under
+   the chips, indented and joined to them by a rule, smaller and squarer than the top kinds. */
+.md-typeset .kb-caret { display: inline-block; width: 0; height: 0; margin: 0 .45em 0 -.1em; vertical-align: .02em;
+  border-left: .42em solid var(--md-default-fg-color--light); border-top: .34em solid transparent; border-bottom: .34em solid transparent; transition: transform .15s; }
+.md-typeset .kb-chip[aria-expanded="true"] .kb-caret { transform: rotate(90deg); }
+.md-typeset .kb-chip[aria-expanded="true"] { border-bottom-left-radius: .2rem; border-bottom-right-radius: .2rem; }
 .kb-filter--sub { margin-top: -.45rem; }
 .kb-filter[hidden] { display: none; }
-.kb-filter--sub .kb-chips { padding-left: .6rem; border-left: 2px solid var(--kb-line); }
+.kb-filter--sub .kb-sub { align-items: center; margin-left: .5rem; padding: .4rem .55rem; border-left: 3px solid var(--md-default-fg-color--lighter);
+  border-radius: 0 .2rem .2rem 0; background: var(--md-default-bg-color); }
+.md-typeset .kb-sub__lead { font-size: .6rem; font-weight: 700; color: var(--md-default-fg-color--light); margin-right: .2rem; }
+.md-typeset .kb-sub .kb-chip { font-size: .58rem; border-radius: .2rem; }
 /* The stage filter: the methodology's four steps as one bar, each in its colour once chosen. */
 .kb-stepbar { display: flex; flex-wrap: wrap; }
 .md-typeset .kb-stage { font: inherit; font-size: .62rem; line-height: 1.5; padding: .15em .9em .15em 1.1em; margin: 0 0 0 -.35rem; cursor: pointer;

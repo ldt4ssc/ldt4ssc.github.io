@@ -10,7 +10,7 @@ dcterms:type: eira:OpenDataRepresentation
 dcterms:publisher: [agent:open-meteo]
 dcat:landingPage: https://open-meteo.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:data, ws:ws2, bb:data-acquisition]
 doap:repository: https://github.com/open-meteo/open-meteo
 ---
 

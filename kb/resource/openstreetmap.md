@@ -10,7 +10,7 @@ dcterms:type: eira:OpenDataRepresentation
 dcterms:publisher: [agent:osmf]
 dcat:landingPage: https://www.openstreetmap.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:data, ws:ws2, bb:data-acquisition]
 ---
 
 - Download: <https://planet.openstreetmap.org/>

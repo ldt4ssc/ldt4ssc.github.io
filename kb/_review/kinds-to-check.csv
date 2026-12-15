@@ -38,8 +38,3 @@ res:ldt4ssc-pilot-project-repository,LDT4SSC Pilot Project Repository,rtype:soft
 res:ldt4ssc-pilot-example-stories,LDT4SSC Pilot Example Stories,rtype:evidence,fictional example stories. D3.6 type: Stories,
 res:ldt4ssc-methodology-overview,Overview of the LDT4SSC methodology and its workshops,rtype:method,a slide deck presenting the methodology. D3.6 type: Presentation,
 res:ldt-assessment-with-roadmap,LDT assessment with roadmap service,rtype:self-assessment,an expert-led readiness assessment. D3.6 type: Service; could be online-tool,
-res:copernicus,Copernicus,,data: the list has no kind for data,
-res:eea-air-quality-data,EEA air quality data,,data: the list has no kind for data,
-res:eu-ldt-building-database,EU LDT Building Database,,data: the list has no kind for data,
-res:open-meteo,Open-Meteo,,data (a weather API): the list has no kind for data,
-res:openstreetmap,OpenStreetMap,,data: the list has no kind for data,

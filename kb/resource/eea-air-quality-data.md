@@ -9,7 +9,7 @@ dcterms:type: eira:OpenDataRepresentation
 dcterms:publisher: [agent:eea]
 dcat:landingPage: https://www.eea.europa.eu/en/topics/in-depth/air-pollution
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:data, ws:ws2, bb:data-acquisition]
 ---
 
 - Download (Air Quality Download Service): <https://eeadmz1-downloads-webapp.azurewebsites.net/>

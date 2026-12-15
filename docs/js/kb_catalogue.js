@@ -45,10 +45,13 @@
     SINGLE.forEach(k => { state[k] = params.get(k) || ""; });
     let shown = PAGE;
 
-    const chip = (key, id, text, extra = "") =>
-      `<button type="button" class="kb-chip" data-f="${key}" data-v="${esc(id)}"${extra}>${esc(text)}<small>${count(key)[id] || 0}</small></button>`;
+    const chip = (key, id, text, extra = "", lead = "", tail = "") =>
+      `<button type="button" class="kb-chip" data-f="${key}" data-v="${esc(id)}"${extra}>${lead}${esc(text)}<small>${count(key)[id] || 0}</small>${tail}</button>`;
     const chips = (key, ids, label = id => D.label(id)) => ids.map(id =>
-      chip(key, id, label(id), key === "layer" ? ` style="--kb-c:var(--kb-hlc-${slug(id)})"` : "")).join("");
+      key === "layer" ? chip(key, id, label(id), ` style="--kb-c:var(--kb-hlc-${slug(id)})"`) :
+      // MIMs in the colours of the dots on the cards, with their full name on hover.
+      key === "mim" ? chip(key, id, label(id), ` style="--kb-c:${MIM[id] || "#999"}" title="${esc(D.label(id))}"`, '<span class="kb-dot" aria-hidden="true"></span>') :
+      chip(key, id, label(id))).join("");
     const options = (key, ids, label = id => D.label(id)) => ids.map(id =>
       `<option value="${esc(id)}"${state[key] === id ? " selected" : ""}>${esc(label(id))} (${count(key)[id] || 0})</option>`).join("");
     const present = key => Object.keys(count(key));
@@ -58,12 +61,16 @@
 
     // Kind: the top kinds; once one is chosen, its narrower kinds below it.
     const kindTops = (D.kinds || []).map(k => k.id).filter(id => count("kind")[id]);
-    const kindChips = kindTops.map(id => chip("kind", id, D.label(id), ` title="${esc(def[id] || "")}"`)).join("");
+    // A top kind with narrower kinds carries a caret, turned down once it is open.
+    const opens = id => (D.kinds.find(x => x.id === id) || { n: [] }).n.some(n => count("kind")[n]);
+    const kindChips = kindTops.map(id => chip("kind", id, D.label(id), ` title="${esc(def[id] || "")}"` +
+      (opens(id) ? ' aria-expanded="false"' : ""), opens(id) ? '<span class="kb-caret" aria-hidden="true"></span>' : "")).join("");
     const kindNarrow = () => {
       const t = top[state.kind];
       const k = t && D.kinds.find(x => x.id === t);
       const ids = k ? k.n.filter(id => count("kind")[id]) : [];
-      return ids.length ? ids.map(id => chip("kind", id, D.label(id))).join("") : "";
+      return ids.length ? `<span class="kb-sub__lead">${esc(D.label(t))}:</span>` +
+        chip("kind", t, "All", ' data-sub="1"') + ids.map(id => chip("kind", id, D.label(id), ` data-sub="1" title="${esc(D.label(id))}"`)).join("") : "";
     };
     // Stage: the methodology's four steps, in order and in its colours. Shown once a quarter of the page's
     // resources have stages, so that a handful (the technical stages are still being confirmed) does not mislead.
@@ -101,7 +108,7 @@
         <input type="search" class="kb-search" placeholder="Search titles, descriptions and publishers" value="${esc(state.q)}" aria-label="Search">
         <details class="kb-filters__more"${matchMedia("(min-width: 60em)").matches ? " open" : ""}><summary>Filters</summary><div class="kb-filters__body">
         ${group("Kind", kindChips)}
-        <div class="kb-filter kb-filter--sub" hidden><span class="kb-filter__label"></span><div class="kb-chips" data-narrow></div></div>
+        <div class="kb-filter kb-filter--sub" hidden><span class="kb-filter__label"></span><div class="kb-chips kb-sub" data-narrow></div></div>
         ${stageBar}
         ${nt ? srcSwitch : group("Blueprint layer", chips("layer", D.hlc.filter(h => count("layer")[h])))}
         ${nt ? "" : group("MIM", chips("mim", present("mim").sort(), id => D.label(id).split(" ")[0]))}
@@ -154,16 +161,19 @@
       const mark = bp.length ? `<p class="kb-bpmark" title="The LDT4SSC Interoperability Blueprint ${esc(bp.join(" and "))}">` +
         CHECK +
         `In the Blueprint<span class="kb-bpmark__how">${D.recommended.has(r.id) ? " · recommended" : ""}</span></p>` : "";
-      // The stages it helps with: the methodology's four steps, the ones that apply filled in.
-      const steps = (r.st || []).length ? `<span class="kb-steps" title="Stages: ${esc(r.st.map(D.label).join(", "))}">${D.stages.map(s =>
-        `<i class="${r.st.includes(s) ? "on" : ""}" style="--kb-c:var(--kb-${slug(s)})"></i>`).join("")}</span>` : "";
+      // Its MIMs as coloured dots, and below them the stages it helps with: the methodology's four steps, the
+      // ones that apply filled in. Each mark names itself on hover.
+      const dots = (r.mim || []).length ? `<span class="kb-marks__row">${r.mim.map(m =>
+        `<span class="kb-dot" style="background:${MIM[m] || "#999"}" title="${esc(D.label(m))}"></span>`).join("")}</span>` : "";
+      const steps = (r.st || []).length ? `<span class="kb-marks__row kb-steps">${D.stages.map(s =>
+        `<i class="${r.st.includes(s) ? "on" : ""}" style="--kb-c:var(--kb-${slug(s)})" title="${esc(D.label(s))}${r.st.includes(s) ? "" : " (not this stage)"}"></i>`).join("")}</span>` : "";
       const meta = [];
       if (!nt && (r.c || []).length && r.c.length < 6) meta.push(["Components", D.links(r.c)]);
       if ((r.pub || []).length) meta.push(["Publisher", D.links(r.pub)]);
       if ((r.p || []).length) meta.push(["Used by", D.links(r.p)]);
       return `<article class="kb-card"${layers.length ? ` style="--kb-c:var(--kb-hlc-${slug(layers[0])})"` : ""}>
         <div class="kb-card__head"><a class="kb-card__title" href="${esc(D.href(r.id))}">${esc(r.t)}</a>
-          <span class="kb-dots">${steps}${(r.mim || []).map(m => `<span class="kb-dot" style="background:${MIM[m] || "#999"}" title="${esc(D.label(m))}"></span>`).join("")}</span></div>
+          ${dots || steps ? `<span class="kb-marks">${dots}${steps}</span>` : ""}</div>
         ${mark}<div class="kb-card__badges">${badges.join("")}</div>
         <p class="kb-card__desc">${esc(r.d || "")}</p>
         ${meta.length ? `<dl class="kb-card__meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
@@ -184,7 +194,8 @@
       el.querySelector(".kb-filter--sub").hidden = !narrow;
       el.querySelectorAll(".kb-filters .kb-chip, .kb-stage").forEach(b => b.setAttribute("aria-pressed",
         MULTI.includes(b.dataset.f) ? state[b.dataset.f].has(b.dataset.v) :
-          b.dataset.f === "kind" ? (state.kind === b.dataset.v || top[state.kind] === b.dataset.v) : state[b.dataset.f] === b.dataset.v));
+          b.dataset.f === "kind" && !b.dataset.sub ? top[state.kind] === b.dataset.v : state[b.dataset.f] === b.dataset.v));
+      el.querySelectorAll(".kb-filters .kb-chip[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", String(top[state.kind] === b.dataset.v)));
       el.querySelectorAll(".kb-bbtile, .kb-seg__btn").forEach(b => b.setAttribute("aria-pressed", String(state[b.dataset.f] === b.dataset.v)));
       const rec = el.querySelector("[data-toggle=rec]");
       if (rec) rec.setAttribute("aria-pressed", String(!!state.rec));
@@ -209,10 +220,11 @@
         s.has(t.dataset.v) && inFilters ? s.delete(t.dataset.v) : s.add(t.dataset.v);
       } else if (t.dataset.f) {   // a kind chip, a board tile, the source switch, or a badge on a card
         const f = t.dataset.f, v = t.dataset.v;
-        // Choosing again what is chosen clears it; a top kind's chip, pressed while a narrower kind under it is
-        // chosen, clears that too.
-        const chosen = state[f] === v || (f === "kind" && v === top[state.kind] && kindTops.includes(v));
-        state[f] = inFilters && chosen ? "" : v;
+        // Choosing again what is chosen clears it. A top kind's chip opens or closes its narrower kinds; in
+        // those, "All" goes back to the whole top kind, and choosing a narrower kind again too.
+        if (f === "kind" && inFilters && t.dataset.sub) state.kind = state.kind === v ? top[v] : v;
+        else if (f === "kind" && inFilters) state.kind = top[state.kind] === v ? "" : v;
+        else state[f] = inFilters && state[f] === v ? "" : v;
         const sel = el.querySelector(`select[data-f="${f}"]`); if (sel) sel.value = state[f];
       } else return;
       shown = PAGE; update();

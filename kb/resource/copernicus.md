@@ -10,7 +10,7 @@ dcterms:type: eira:OpenDataRepresentation
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://www.copernicus.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:data-acquisition]
+dcat:theme: [rtype:data, ws:ws2, ws:ws3, bb:data-acquisition]
 ---
 
 - Online service (Copernicus Data Space Ecosystem): <https://dataspace.copernicus.eu/>
