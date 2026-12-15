@@ -50,7 +50,7 @@
     const chips = (key, ids, label = id => D.label(id)) => ids.map(id =>
       key === "layer" ? chip(key, id, label(id), ` style="--kb-c:var(--kb-hlc-${slug(id)})"`) :
       // MIMs in the colours of the dots on the cards, with their full name on hover.
-      key === "mim" ? chip(key, id, label(id), ` style="--kb-c:${MIM[id] || "#999"}" title="${esc(D.label(id))}"`, '<span class="kb-dot" aria-hidden="true"></span>') :
+      key === "mim" ? chip(key, id, label(id), ` style="--kb-c:${MIM[id] || "#999"}" title="${esc(D.label(id))}"`) :
       chip(key, id, label(id))).join("");
     const options = (key, ids, label = id => D.label(id)) => ids.map(id =>
       `<option value="${esc(id)}"${state[key] === id ? " selected" : ""}>${esc(label(id))} (${count(key)[id] || 0})</option>`).join("");
@@ -59,19 +59,17 @@
     const group = (title, body, cls = "") => body ? `<div class="kb-filter${cls}"><span class="kb-filter__label">${title}</span><div class="kb-chips">${body}</div></div>` : "";
     const select = (key, title, body) => body ? `<label class="kb-select"><span>${title}</span><select data-f="${key}"><option value="">All</option>${body}</select></label>` : "";
 
-    // Kind: the top kinds; once one is chosen, its narrower kinds below it.
+    // Kind: the top kinds. One with narrower kinds carries a caret; once chosen (it, or a narrower kind under it),
+    // it becomes one outlined box: its own chip, and its narrower kinds just under it. Drawn again on each update.
     const kindTops = (D.kinds || []).map(k => k.id).filter(id => count("kind")[id]);
-    // A top kind with narrower kinds carries a caret, turned down once it is open.
-    const opens = id => (D.kinds.find(x => x.id === id) || { n: [] }).n.some(n => count("kind")[n]);
-    const kindChips = kindTops.map(id => chip("kind", id, D.label(id), ` title="${esc(def[id] || "")}"` +
-      (opens(id) ? ' aria-expanded="false"' : ""), opens(id) ? '<span class="kb-caret" aria-hidden="true"></span>' : "")).join("");
-    const kindNarrow = () => {
-      const t = top[state.kind];
-      const k = t && D.kinds.find(x => x.id === t);
-      const ids = k ? k.n.filter(id => count("kind")[id]) : [];
-      return ids.length ? `<span class="kb-sub__lead">${esc(D.label(t))}:</span>` +
-        chip("kind", t, "All", ' data-sub="1"') + ids.map(id => chip("kind", id, D.label(id), ` data-sub="1" title="${esc(D.label(id))}"`)).join("") : "";
-    };
+    const narrower = id => (D.kinds.find(x => x.id === id) || { n: [] }).n.filter(n => count("kind")[n]);
+    const kindChips = () => kindTops.map(id => {
+      const subs = narrower(id), open = subs.length > 0 && top[state.kind] === id;
+      const head = chip("kind", id, D.label(id), ` title="${esc(def[id] || "")}"` + (subs.length ? ` aria-expanded="${open}"` : ""),
+        subs.length ? '<span class="kb-caret" aria-hidden="true"></span>' : "");
+      return open ? `<div class="kb-kindgroup">${head}<div class="kb-kindgroup__subs">${subs.map(n =>
+        chip("kind", n, D.label(n), ` data-sub="1" title="${esc(D.label(n))}"`)).join("")}</div></div>` : head;
+    }).join("");
     // Stage: the methodology's four steps, in order and in its colours. Shown once a quarter of the page's
     // resources have stages, so that a handful (the technical stages are still being confirmed) does not mislead.
     const stageBar = all.filter(r => (r.st || []).length).length >= all.length / 4 ? `<div class="kb-filter"><span class="kb-filter__label">Stage</span>
@@ -107,8 +105,7 @@
       <div class="kb-filters">
         <input type="search" class="kb-search" placeholder="Search titles, descriptions and publishers" value="${esc(state.q)}" aria-label="Search">
         <details class="kb-filters__more"${matchMedia("(min-width: 60em)").matches ? " open" : ""}><summary>Filters</summary><div class="kb-filters__body">
-        ${group("Kind", kindChips)}
-        <div class="kb-filter kb-filter--sub" hidden><span class="kb-filter__label"></span><div class="kb-chips kb-sub" data-narrow></div></div>
+        ${kindTops.length ? `<div class="kb-filter"><span class="kb-filter__label">Kind</span><div class="kb-chips kb-chips--kinds" data-kinds></div></div>` : ""}
         ${stageBar}
         ${nt ? srcSwitch : group("Blueprint layer", chips("layer", D.hlc.filter(h => count("layer")[h])))}
         ${nt ? "" : group("MIM", chips("mim", present("mim").sort(), id => D.label(id).split(" ")[0]))}
@@ -189,13 +186,10 @@
       el.querySelector(".kb-cards").innerHTML = list.slice(0, shown).map(card).join("") ||
         '<p class="kb-empty">No resource matches these filters.</p>';
       el.querySelector(".kb-more").innerHTML = list.length > shown ? `<button type="button" class="md-button" data-more>Show all ${list.length}</button>` : "";
-      const narrow = kindNarrow();
-      el.querySelector("[data-narrow]").innerHTML = narrow;
-      el.querySelector(".kb-filter--sub").hidden = !narrow;
+      const kinds = el.querySelector("[data-kinds]");
+      if (kinds) kinds.innerHTML = kindChips();
       el.querySelectorAll(".kb-filters .kb-chip, .kb-stage").forEach(b => b.setAttribute("aria-pressed",
-        MULTI.includes(b.dataset.f) ? state[b.dataset.f].has(b.dataset.v) :
-          b.dataset.f === "kind" && !b.dataset.sub ? top[state.kind] === b.dataset.v : state[b.dataset.f] === b.dataset.v));
-      el.querySelectorAll(".kb-filters .kb-chip[aria-expanded]").forEach(b => b.setAttribute("aria-expanded", String(top[state.kind] === b.dataset.v)));
+        MULTI.includes(b.dataset.f) ? state[b.dataset.f].has(b.dataset.v) : state[b.dataset.f] === b.dataset.v));
       el.querySelectorAll(".kb-bbtile, .kb-seg__btn").forEach(b => b.setAttribute("aria-pressed", String(state[b.dataset.f] === b.dataset.v)));
       const rec = el.querySelector("[data-toggle=rec]");
       if (rec) rec.setAttribute("aria-pressed", String(!!state.rec));
@@ -220,10 +214,8 @@
         s.has(t.dataset.v) && inFilters ? s.delete(t.dataset.v) : s.add(t.dataset.v);
       } else if (t.dataset.f) {   // a kind chip, a board tile, the source switch, or a badge on a card
         const f = t.dataset.f, v = t.dataset.v;
-        // Choosing again what is chosen clears it. A top kind's chip opens or closes its narrower kinds; in
-        // those, "All" goes back to the whole top kind, and choosing a narrower kind again too.
+        // Choosing again what is chosen clears it; a narrower kind chosen again goes back to its whole top kind.
         if (f === "kind" && inFilters && t.dataset.sub) state.kind = state.kind === v ? top[v] : v;
-        else if (f === "kind" && inFilters) state.kind = top[state.kind] === v ? "" : v;
         else state[f] = inFilters && state[f] === v ? "" : v;
         const sel = el.querySelector(`select[data-f="${f}"]`); if (sel) sel.value = state[f];
       } else return;
