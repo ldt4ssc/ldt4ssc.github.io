@@ -88,19 +88,23 @@
       box.querySelectorAll(":scope > .kb-chip").forEach(c => { if (c.offsetTop === tab.offsetTop) last = c; });
       last.after(drawer);
       const o = box.getBoundingClientRect(), tr = tab.getBoundingClientRect(), dr = drawer.getBoundingClientRect();
-      const w = 1.5, h = w / 2, chipLine = 0.5;   // the outline's width; the chips' 1px border is centred 0.5px in
+      const w = 1, h = w / 2;                     // the chips' own border: 1px, centred 0.5px in
       const x0 = dr.left - o.left + h, x1 = dr.right - o.left - h, yb = dr.bottom - o.top - h;
-      const y = tr.bottom - o.top - chipLine;     // the line the chips on the tab's line end on
-      const tx0 = tr.left - o.left + chipLine, tx1 = tr.right - o.left - chipLine, ty = tr.top - o.top + chipLine;
-      const r = Math.min(8, (yb - y) / 2), rt = Math.min(9, (y - ty) / 2);
-      const left = tx0 - x0 < r + rt;             // the tab at the start of its line: the outline runs straight down
-      const right = x1 - tx1 < r + rt;
+      const y = tr.bottom - o.top - h;            // the line the chips on the tab's line end on
+      let tx0 = tr.left - o.left + h, tx1 = tr.right - o.left - h;
+      const ty = tr.top - o.top + h, r = Math.min(8, (yb - y) / 2), rt = Math.min(9, (y - ty) / 2);
+      // A tab at an end of its line runs straight into the drawer's side; one near an end gets a corner that fits.
+      const flushL = tx0 - x0 < 2, flushR = x1 - tx1 < 2;
+      if (flushL) tx0 = x0;
+      if (flushR) tx1 = x1;
+      const rl = Math.min(r, tx0 - x0), rr = Math.min(r, x1 - tx1);
       const f = n => n.toFixed(2);
-      const d = [left ? `M${f(x0)} ${f(ty + rt)}` : `M${f(x0)} ${f(y + r)}`,
-        left ? "" : `Q${f(x0)} ${f(y)} ${f(x0 + r)} ${f(y)} L${f(tx0)} ${f(y)} L${f(tx0)} ${f(ty + rt)}`,
+      const d = [flushL ? `M${f(x0)} ${f(ty + rt)}` : `M${f(x0)} ${f(y + rl)} Q${f(x0)} ${f(y)} ${f(x0 + rl)} ${f(y)} L${f(tx0)} ${f(y)} L${f(tx0)} ${f(ty + rt)}`,
         `Q${f(tx0)} ${f(ty)} ${f(tx0 + rt)} ${f(ty)} L${f(tx1 - rt)} ${f(ty)} Q${f(tx1)} ${f(ty)} ${f(tx1)} ${f(ty + rt)}`,
-        right ? `L${f(x1)} ${f(yb - r)}` : `L${f(tx1)} ${f(y)} L${f(x1 - r)} ${f(y)} Q${f(x1)} ${f(y)} ${f(x1)} ${f(y + r)} L${f(x1)} ${f(yb - r)}`,
-        `Q${f(x1)} ${f(yb)} ${f(x1 - r)} ${f(yb)} L${f(x0 + r)} ${f(yb)} Q${f(x0)} ${f(yb)} ${f(x0)} ${f(yb - r)} Z`].join(" ");
+        flushR ? "" : `L${f(tx1)} ${f(y)} L${f(x1 - rr)} ${f(y)} Q${f(x1)} ${f(y)} ${f(x1)} ${f(y + rr)}`,
+        `L${f(x1)} ${f(yb - r)} Q${f(x1)} ${f(yb)} ${f(x1 - r)} ${f(yb)} L${f(x0 + r)} ${f(yb)} Q${f(x0)} ${f(yb)} ${f(x0)} ${f(yb - r)} Z`].join(" ");
+      drawer.classList.toggle("kb-drawer--flushl", flushL);
+      drawer.classList.toggle("kb-drawer--flushr", flushR);
       box.insertAdjacentHTML("beforeend", `<svg class="kb-outline" aria-hidden="true" width="${f(o.width)}" height="${f(o.height)}"` +
         ` viewBox="0 0 ${f(o.width)} ${f(o.height)}"><path d="${d}" stroke-width="${w}"/></svg>`);
     };

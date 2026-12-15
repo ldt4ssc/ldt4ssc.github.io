@@ -137,6 +137,8 @@
 .kb-drawer { flex: 0 0 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: .25rem; margin-top: calc(-1 * var(--kb-gap));
   padding: .5rem .55rem; border-radius: .4rem; background: var(--md-default-bg-color); }
 .md-typeset .kb-drawer .kb-chip { font-size: .58rem; }
+.kb-drawer--flushl { border-top-left-radius: 0; }
+.kb-drawer--flushr { border-top-right-radius: 0; }
 .kb-outline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .kb-outline path { fill: none; stroke: var(--md-default-fg-color); stroke-linejoin: round; }
 .kb-filter[hidden] { display: none; }
