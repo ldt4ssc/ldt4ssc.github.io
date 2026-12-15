@@ -10,7 +10,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:openeo]
 dcat:landingPage: https://openeo.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:interface-standard, ws:ws2, bb:data-acquisition]
 ---
 
 - Specification: <https://api.openeo.org/>

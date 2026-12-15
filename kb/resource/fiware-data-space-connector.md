@@ -9,7 +9,7 @@ dcterms:type: eira:DataSpaceConnectorApplicationService
 dcterms:publisher: [agent:fiware]
 dcat:landingPage: https://github.com/FIWARE/data-space-connector
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-exchange, mim:mim0, mim:mim1, mim:mim3]
+dcat:theme: [rtype:connector, ws:ws1, bb:data-exchange, mim:mim0, mim:mim1, mim:mim3]
 dcterms:conformsTo: [res:ngsi-ld, res:oid4vp, res:vc-data-model, res:odrl, res:tm-forum-open-apis]
 ---
 

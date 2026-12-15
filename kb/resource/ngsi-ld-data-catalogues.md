@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:etsi]
 dcat:landingPage: https://www.etsi.org/deliver/etsi_gr/CIM/001_099/048/01.01.01_60/gr_CIM048v010101p.pdf
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-services-and-offerings-descriptions]
+dcat:theme: [rtype:report, ws:ws1, ws:ws2, ws:ws3, bb:data-services-and-offerings-descriptions]
 ---
 
 See also: [NGSI-LD API (ETSI GS CIM 009)](ngsi-ld.md), [DCAT-AP 3.0](dcat-ap.md).

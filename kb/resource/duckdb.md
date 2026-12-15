@@ -9,7 +9,7 @@ dcterms:type: eira:RelationalDatabaseManagerTechnologyService
 dcterms:publisher: [agent:duckdb]
 dcat:landingPage: https://duckdb.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:platform, ws:ws2, ws:ws3, bb:technical]
 doap:repository: https://github.com/duckdb/duckdb
 ---
 

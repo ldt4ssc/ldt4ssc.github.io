@@ -9,7 +9,7 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://cite.ogc.org/teamengine/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-exchange]
+dcat:theme: [rtype:conformance-test, ws:ws1, ws:ws2, ws:ws3, bb:data-exchange]
 dcterms:subject: [res:ogc-api-features, res:ogc-web-services]
 doap:repository: https://github.com/opengeospatial/teamengine
 ---

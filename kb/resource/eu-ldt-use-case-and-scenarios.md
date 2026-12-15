@@ -10,7 +10,7 @@ dcterms:type: eira:SharedPlatformApplicationComponent
 dcterms:publisher: [agent:eu-ldt-toolbox]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-use-cases-scenarios
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:decision-making, mim:mim8]
+dcat:theme: [rtype:application, ws:ws1, ws:ws2, ws:ws3, bb:decision-making, mim:mim8]
 dcterms:isPartOf: res:eu-ldt-toolbox
 ---
 

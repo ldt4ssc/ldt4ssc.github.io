@@ -9,5 +9,5 @@ dcterms:type: eira:SecurityFrameworkBusinessObject
 dcterms:publisher: [agent:iso-iec]
 dcat:landingPage: https://www.iso.org/standard/27001
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:trust-framework]
+dcat:theme: [rtype:reference-standard, ws:ws1, ws:ws2, ws:ws3, bb:trust-framework]
 ---

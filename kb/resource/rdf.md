@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:w3c]
 dcat:landingPage: https://www.w3.org/RDF/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim1, mim:mim2]
+dcat:theme: [rtype:data-model, ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim1, mim:mim2]
 ---
 
 - Specification (RDF 1.1 Concepts): <https://www.w3.org/TR/rdf11-concepts/>

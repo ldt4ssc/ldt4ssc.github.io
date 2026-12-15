@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://docs.ogc.org/is/17-069r4/17-069r4.html
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-acquisition, mim:mim0, mim:mim7]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, bb:data-acquisition, mim:mim0, mim:mim7]
 ---
 
 - Documentation (Tiles API): <https://docs.ogc.org/is/20-057/20-057.html>

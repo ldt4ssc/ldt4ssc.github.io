@@ -10,7 +10,7 @@ dcterms:type: eira:ContainersManagerTechnologyService
 dcterms:publisher: [agent:docker]
 dcat:landingPage: https://docs.docker.com/compose/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:technical]
+dcat:theme: [rtype:platform, ws:ws1, bb:technical]
 dcterms:requires: [res:docker]
 doap:repository: https://github.com/docker/compose
 ---

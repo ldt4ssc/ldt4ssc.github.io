@@ -10,7 +10,7 @@ dcterms:type: eira:DataPersistenceApplicationComponent
 dcterms:publisher: [agent:3dcitydb]
 dcat:landingPage: https://www.3dcitydb.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:data-models]
+dcat:theme: [rtype:platform, ws:ws3, bb:data-models]
 dcterms:requires: [res:postgis]
 doap:repository: https://github.com/3dcitydb
 ---

@@ -8,7 +8,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:cityjson]
 dcat:landingPage: https://www.cityjson.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-acquisition, mim:mim3, mim:mim7, mim:mim8]
+dcat:theme: [rtype:data-format, ws:ws2, bb:data-acquisition, mim:mim3, mim:mim7, mim:mim8]
 dcterms:conformsTo: [res:citygml]
 doap:repository: https://github.com/cityjson/specs
 ---

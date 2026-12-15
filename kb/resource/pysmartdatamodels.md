@@ -11,7 +11,7 @@ dcterms:type: eira:DataQualityApplicationComponent
 dcterms:publisher: [agent:fiware]
 dcat:landingPage: https://github.com/smart-data-models/data-models/tree/master/pysmartdatamodels
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-models]
+dcat:theme: [rtype:library, ws:ws1, ws:ws2, bb:data-models]
 dcterms:requires: [res:smart-data-models]
 ---
 

@@ -9,7 +9,7 @@ dcterms:type: eira:DataModelDataObject
 dcterms:publisher: [agent:etsi]
 dcat:landingPage: https://cim.etsi.org/NGSI-LD/official/front-page.html
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models]
+dcat:theme: [rtype:data-model, ws:ws1, ws:ws2, ws:ws3, bb:data-models]
 dcterms:requires: [res:json-ld, res:rdf]
 ---
 

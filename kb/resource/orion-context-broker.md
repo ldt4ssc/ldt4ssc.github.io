@@ -9,7 +9,7 @@ dcterms:type: eira:DataExchangeApplicationComponent
 dcterms:publisher: [agent:fiware]
 dcat:landingPage: https://github.com/telefonicaid/fiware-orion
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-exchange]
+dcat:theme: [rtype:platform, ws:ws1, bb:data-exchange]
 ---
 
 - Documentation: <https://fiware-orion.readthedocs.io/>

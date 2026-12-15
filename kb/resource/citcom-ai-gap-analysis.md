@@ -9,7 +9,8 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:citcom-ai]
 dcat:landingPage: https://citcomai-hub.github.io/documentation/local_digital_twins/#how-to-start-with-a-gap-analysis
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:ldt-services-as-data-space-offerings]
+dcat:theme: [rtype:self-assessment, ws:ws1, ws:ws2, ws:ws3, bb:ldt-services-as-data-space-offerings]
+ldt4ssc:stage: [stage:validate, stage:implement]
 dcterms:isPartOf: res:citcom-ai-services
 ---
 

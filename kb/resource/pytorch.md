@@ -9,7 +9,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:pytorch]
 dcat:landingPage: https://pytorch.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim5]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis, mim:mim5]
 doap:repository: https://github.com/pytorch/pytorch
 ---
 

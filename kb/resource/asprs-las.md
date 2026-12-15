@@ -9,6 +9,6 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:asprs]
 dcat:landingPage: https://www.asprs.org/divisions-committees/lidar-division/laser-las-file-format-exchange-activities
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-models]
+dcat:theme: [rtype:data-format, ws:ws2, bb:data-models]
 doap:repository: https://github.com/ASPRSorg/LAS
 ---

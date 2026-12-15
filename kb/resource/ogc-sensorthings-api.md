@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://www.ogc.org/standards/sensorthings/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, bb:data-acquisition]
 ---
 
 - Specification (Part 1: Sensing 1.1): <https://docs.ogc.org/is/18-088/18-088.html>

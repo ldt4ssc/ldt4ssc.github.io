@@ -9,7 +9,7 @@ dcterms:type: eira:DatasetCatalogueDataObject
 dcterms:publisher: [agent:ds4sscc]
 dcat:landingPage: https://www.ds4sscc.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:inventory, ws:ws1, ws:ws2, bb:data-acquisition]
 ---
 
 - Documentation (Reports): <https://www.ds4sscc.eu/reports>

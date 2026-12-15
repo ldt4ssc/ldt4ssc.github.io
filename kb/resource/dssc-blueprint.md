@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:dssc]
 dcat:landingPage: https://dssc.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:trust-framework]
+dcat:theme: [rtype:blueprint, ws:ws1, bb:trust-framework]
 ---
 
 - Documentation (Blueprint 2.0): <https://dssc.eu/space/BVE2/1071251457/>

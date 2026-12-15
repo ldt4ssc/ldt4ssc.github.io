@@ -12,7 +12,8 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:din]
 dcat:landingPage: https://www.dinmedia.de/en/technical-rule/din-spec-91607/384414386
 dcterms:audience: [aud:non-technical, aud:technical]
-dcat:theme: [ws:ws1, ws:ws2]
+dcat:theme: [rtype:reference-standard, ws:ws1, ws:ws2]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
 
 See also: [ISO/IEC 30188 Digital twin – Reference architecture](iso-iec-30188.md), [ITU-T Y.4600](itu-t-y4600.md).

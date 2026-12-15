@@ -9,7 +9,7 @@ dcterms:type: eira:DataQualityApplicationComponent
 dcterms:publisher: [agent:whylabs]
 dcat:landingPage: https://github.com/whylabs/whylogs
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:provenance-traceability-and-observability]
+dcat:theme: [rtype:library, ws:ws3, bb:provenance-traceability-and-observability]
 ---
 
 - Documentation: <https://whylogs.readthedocs.io/en/latest/>

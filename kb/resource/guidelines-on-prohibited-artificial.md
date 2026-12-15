@@ -9,7 +9,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:regulatory-compliance]
+dcat:theme: [rtype:guideline, ws:ws3, bb:regulatory-compliance]
+ldt4ssc:stage: [stage:explore, stage:validate]
 ---
 
 Pilots can use these guidelines to ensure they do not have a prohibited use of AI.

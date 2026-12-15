@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:apple]
 dcat:landingPage: https://developer.apple.com/augmented-reality/arkit/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation]
 ---
 
 - Documentation: <https://developer.apple.com/documentation/arkit>

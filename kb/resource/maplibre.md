@@ -7,7 +7,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:maplibre]
 dcat:landingPage: https://maplibre.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation, mim:mim7, mim:mim8]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation, mim:mim7, mim:mim8]
 dcterms:conformsTo: [res:geojson]
 doap:repository: https://github.com/maplibre/maplibre-gl-js
 ---

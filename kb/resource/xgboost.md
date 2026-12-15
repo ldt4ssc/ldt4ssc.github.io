@@ -9,7 +9,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:dmlc]
 dcat:landingPage: https://xgboost.ai/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis]
 doap:repository: https://github.com/dmlc/xgboost
 ---
 

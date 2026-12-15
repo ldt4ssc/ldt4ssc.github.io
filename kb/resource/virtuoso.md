@@ -6,7 +6,7 @@ dcterms:description: High-performance RDF store supporting semantic queries for 
 dcterms:type: eira:KnowledgeTriplestoreDataObject
 dcat:landingPage: https://virtuoso.openlinksw.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-acquisition, mim:mim0, mim:mim1, mim:mim2]
+dcat:theme: [rtype:platform, ws:ws2, bb:data-acquisition, mim:mim0, mim:mim1, mim:mim2]
 dcterms:conformsTo: [res:sparql]
 doap:repository: https://github.com/openlink/virtuoso-opensource
 ---

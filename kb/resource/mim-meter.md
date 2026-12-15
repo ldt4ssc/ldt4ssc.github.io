@@ -10,7 +10,7 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:oasc-france]
 dcat:landingPage: https://oasc.fr/commons
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:self-assessment, ws:ws1, ws:ws2, ws:ws3, bb:technical]
 dcterms:requires: [res:mims-plus]
 dcterms:subject: [res:mims-plus]
 ---

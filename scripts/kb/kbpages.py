@@ -65,7 +65,7 @@ FACETS = {
 CATALOGUE_FACETS = ["type", "role", "building-block", "component", "work-strand", "mim", "pilot"]
 
 # Field labels where the shapes give none, or give several (dcat:theme, by the value's list).
-THEME_LABELS = {"ws": "Work strand", "bb": "Building block", "comp": "Blueprint component", "mim": "MIM",
+THEME_LABELS = {"rtype": "Kind", "ws": "Work strand", "bb": "Building block", "comp": "Blueprint component", "mim": "MIM",
                 "theme": "Data theme"}
 FIELD_ORDER = ["dcterms:type", "dcterms:publisher", "dcat:landingPage", "doap:repository", "foaf:homepage",
                "skos:altLabel", "dcterms:conformsTo", "dcterms:requires", "dcterms:isPartOf", "dcterms:subject",
@@ -1172,6 +1172,8 @@ class Site:
             item = {"id": r.id, "t": r.title, "u": self.url_of(r.id),
                     "d": one_line(r.fields.get("dcterms:description", ""), 240),
                     "ty": ids([r.fields.get("dcterms:type", "")]), "ro": self.d.role.get(r.id) or "role:tool",
+                    "k": ids([t for t in themes if t.startswith("rtype:")]),
+                    "st": ids([s for s in STAGE_ORDER if s in r.values("ldt4ssc:stage")]),
                     "c": self.d.resource_components.get(r.id, []),
                     "bb": ids([t for t in themes if t.startswith("bb:")]),
                     "ws": ids([t for t in themes if t.startswith("ws:")]),
@@ -1192,10 +1194,21 @@ class Site:
                 ids(a[1] + a[2])
             pilots.append({"id": p.id, "t": p.title, "u": self.url_of(p.id), "adh": adh,
                            "adhu": f"blueprint/adherence/{p.id[6:]}/"})
-        ids(pillars + [b["id"] for b in bbs] + self.d.components + [x for x, _ in ROLES])
+        # The kinds, in the list's order: each top kind with its narrower kinds.
+        from rdflib.namespace import SKOS
+        notation = {compact(str(s)): str(o) for s, o in self.v.subject_objects(SKOS.notation)}
+        kind_ids = sorted((k for k in self.scheme_of if k.startswith("rtype:")), key=lambda k: notation.get(k, k))
+        kinds = [{"id": k, "def": self.definition.get(k, ""), "u": self.url_of(k),
+                  "n": [c for c in kind_ids if k in self.d.broader.get(c, [])]}
+                 for k in kind_ids if not self.d.broader.get(k)]
+        for k in kinds:
+            ids([k["id"]] + k["n"])
+        ids(pillars + [b["id"] for b in bbs] + self.d.components + [x for x, _ in ROLES] + STAGE_ORDER)
         labels.update({x: name for x, name in ROLES})
         urls = {x: self.url_of(x) for x in labels if self.url_of(x)}
         return {"hlc": HIGH_LEVEL, "levels": [LEVELS[n][0] for n in range(4)], "pillars": pillars, "bbs": bbs,
+                "kinds": kinds, "stages": STAGE_ORDER,
+                "ntpillars": [p for p in pillars if "bb:business-and-organisational" in bb_parent.get(p, [])],
                 "components": comps, "resources": resources, "pilots": pilots, "labels": labels, "urls": urls,
                 "blueprint": BLUEPRINT,
                 "bpt": {t: [sec, kblib.BLUEPRINT_TOOLS_SOURCE + "#" + a] for t, (sec, a) in kblib.BLUEPRINT_TABLES.items()},

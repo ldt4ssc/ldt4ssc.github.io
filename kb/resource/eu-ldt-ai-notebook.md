@@ -9,7 +9,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:eu-ldt-toolbox]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-ai-notebook
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim8]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis, mim:mim8]
 dcterms:isPartOf: res:eu-ldt-toolbox
 ---
 

@@ -9,5 +9,5 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:fides]
 dcat:landingPage: https://fidescommunity.github.io/DIIP/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:identity-and-attestation-management]
+dcat:theme: [rtype:interface-standard, ws:ws1, bb:identity-and-attestation-management]
 ---

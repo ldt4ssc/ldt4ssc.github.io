@@ -9,7 +9,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:ietf]
 dcat:landingPage: https://geojson.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim7]
+dcat:theme: [rtype:data-format, ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim7]
 ---
 
 - Specification (RFC 7946): <https://datatracker.ietf.org/doc/html/rfc7946>

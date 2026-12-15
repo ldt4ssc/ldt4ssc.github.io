@@ -8,7 +8,7 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:club-green-it]
 dcat:landingPage: https://club.greenit.fr/referentiel.html
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:responsible-digital-practices]
+dcat:theme: [rtype:guideline, ws:ws1, ws:ws2, ws:ws3, bb:responsible-digital-practices]
 ---
 
 Provides guidelines for establishing sustainable digital infrastructure strategies.

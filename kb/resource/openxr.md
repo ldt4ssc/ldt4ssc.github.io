@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:khronos]
 dcat:landingPage: https://www.khronos.org/openxr/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:interface-standard, ws:ws2, ws:ws3, bb:visualisation]
 ---
 
 - Specification (OpenXR 1.1): <https://registry.khronos.org/OpenXR/>

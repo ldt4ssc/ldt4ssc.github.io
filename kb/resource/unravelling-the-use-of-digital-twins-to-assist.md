@@ -10,7 +10,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:uwk]
 dcat:landingPage: https://arxiv.org/pdf/2405.20916
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:use-case-development]
+dcat:theme: [rtype:article, ws:ws1, ws:ws2, ws:ws3, bb:use-case-development]
+ldt4ssc:stage: [stage:explore]
 ---
 
 Aids pilots in identifying existing applications of digital twins to support decision- and policy-making.

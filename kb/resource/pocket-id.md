@@ -9,7 +9,7 @@ dcterms:type: eira:IdentityProviderTechnologyService
 dcterms:publisher: [agent:pocket-id]
 dcat:landingPage: https://pocket-id.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:identity-and-attestation-management]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, bb:identity-and-attestation-management]
 dcterms:conformsTo: [res:openid-connect-core-1-0]
 doap:repository: https://github.com/pocket-id/pocket-id
 ---

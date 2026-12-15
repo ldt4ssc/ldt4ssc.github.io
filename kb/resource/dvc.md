@@ -9,7 +9,7 @@ dcterms:type: eira:DataManagementApplicationComponent
 dcterms:publisher: [agent:treeverse]
 dcat:landingPage: https://dvc.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:provenance-traceability-and-observability]
+dcat:theme: [rtype:application, ws:ws3, bb:provenance-traceability-and-observability]
 doap:repository: https://github.com/iterative/dvc
 ---
 

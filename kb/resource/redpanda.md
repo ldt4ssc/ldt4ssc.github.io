@@ -8,7 +8,7 @@ dcterms:type: eira:EventManagerTechnologyService
 dcterms:publisher: [agent:redpanda]
 dcat:landingPage: https://www.redpanda.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
 dcterms:conformsTo: [res:apache-kafka]
 doap:repository: https://github.com/redpanda-data/redpanda
 ---

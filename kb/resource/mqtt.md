@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:oasis]
 dcat:landingPage: https://mqtt.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition, mim:mim0]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition, mim:mim0]
 ---
 
 - Specification (MQTT 5.0): <https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html>

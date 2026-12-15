@@ -10,5 +10,5 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://regions-and-cities.ec.europa.eu/cities-portal/eu-initiatives-cities/local-and-regional-digital-maturity-assessment-lordimas_en
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:self-assessment, ws:ws1, ws:ws2, ws:ws3, bb:technical]
 ---

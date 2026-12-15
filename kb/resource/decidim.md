@@ -11,7 +11,7 @@ dcterms:type: eira:SharedPlatformApplicationComponent
 dcterms:publisher: [agent:decidim]
 dcat:landingPage: https://decidim.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:decision-making, mim:mim8]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:decision-making, mim:mim8]
 doap:repository: https://github.com/decidim/decidim
 ---
 

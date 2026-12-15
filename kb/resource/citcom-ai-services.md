@@ -9,7 +9,7 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:citcom-ai]
 dcat:landingPage: https://citcom.ai/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:technical]
+dcat:theme: [rtype:test-bed, ws:ws3, bb:technical]
 ---
 
 - Documentation: <https://citcomai-hub.github.io/>

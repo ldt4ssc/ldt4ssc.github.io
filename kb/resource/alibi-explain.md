@@ -9,7 +9,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:seldon]
 dcat:landingPage: https://docs.seldon.ai/alibi-explain/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim5]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis, mim:mim5]
 doap:repository: https://github.com/SeldonIO/alibi
 ---
 

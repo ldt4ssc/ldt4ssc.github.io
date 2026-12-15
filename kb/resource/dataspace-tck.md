@@ -9,6 +9,6 @@ dcterms:type: eira:ConformanceTestingApplicationComponent
 dcterms:publisher: [agent:eclipse]
 dcat:landingPage: https://projects.eclipse.org/projects/technology.dataspacetck
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-exchange]
+dcat:theme: [rtype:conformance-test, ws:ws1, bb:data-exchange]
 dcterms:subject: [res:dsp]
 ---

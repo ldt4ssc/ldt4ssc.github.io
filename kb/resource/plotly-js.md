@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:plotly]
 dcat:landingPage: https://plotly.com/javascript/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation, mim:mim8]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation, mim:mim8]
 dcterms:requires: [res:d3-js]
 doap:repository: https://github.com/plotly/plotly.js
 ---

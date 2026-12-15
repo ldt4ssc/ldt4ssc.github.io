@@ -9,6 +9,6 @@ dcterms:type: eira:DataModelDataObject
 dcterms:publisher: [agent:tno]
 dcat:landingPage: https://energytransition.gitbook.io/esdl
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-models]
+dcat:theme: [rtype:data-model, ws:ws1, bb:data-models]
 doap:repository: https://github.com/ESDLMapEditorESSIM/esdl-mapeditor
 ---

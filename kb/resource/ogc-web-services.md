@@ -10,7 +10,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://www.ogc.org/standards/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-exchange]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, ws:ws3, bb:data-exchange]
 ---
 
 - Specification (WMS): <https://www.ogc.org/standards/wms/>

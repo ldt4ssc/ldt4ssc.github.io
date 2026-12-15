@@ -11,7 +11,7 @@ dcterms:type: eira:ReportingAndDashboardingTechnologyService
 dcterms:publisher: [agent:fiware]
 dcat:landingPage: https://wirecloud.readthedocs.io/en/stable/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation, mim:mim8]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:visualisation, mim:mim8]
 doap:repository: https://github.com/Wirecloud/wirecloud
 ---
 

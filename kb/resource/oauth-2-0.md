@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ietf]
 dcat:landingPage: https://oauth.net/2/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim4, mim:mim6]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim4, mim:mim6]
 ---
 
 - Specification (RFC 6749): <https://datatracker.ietf.org/doc/html/rfc6749>

@@ -8,5 +8,5 @@ dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:ldt4ssc]
 dcat:landingPage: https://knowledgehub.ldt4ssc.eu/blueprint/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, mim:mim8]
+dcat:theme: [rtype:blueprint, ws:ws1, ws:ws2, ws:ws3, mim:mim8]
 ---

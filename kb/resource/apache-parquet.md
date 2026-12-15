@@ -9,7 +9,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://parquet.apache.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-models]
+dcat:theme: [rtype:data-format, ws:ws1, ws:ws2, bb:data-models]
 doap:repository: https://github.com/apache/parquet-format
 ---
 

@@ -11,7 +11,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:ecui]
 dcat:landingPage: https://cu-project.eu/wp-content/uploads/2026/02/Citiverse_CU_Inclusive-user-research_I_want_to_go_there_now.pdf
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:user-experience]
+dcat:theme: [rtype:report, ws:ws3, bb:user-experience]
+ldt4ssc:stage: [stage:explore, stage:validate]
 ---
 
 This report provides LDT4SSC pilots insights from a real-world citiverse use-case on inclusiveness.

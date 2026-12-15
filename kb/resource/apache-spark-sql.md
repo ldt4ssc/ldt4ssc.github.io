@@ -9,7 +9,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://spark.apache.org/sql/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:analysis]
+dcat:theme: [rtype:platform, ws:ws2, ws:ws3, bb:analysis]
 doap:repository: https://github.com/apache/spark
 ---
 

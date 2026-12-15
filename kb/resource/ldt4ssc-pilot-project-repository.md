@@ -7,5 +7,5 @@ dcterms:type: eira:SoftwareComponentsCatalogueDataObject
 dcterms:publisher: [agent:ldt4ssc]
 dcat:landingPage: https://github.com/ldt4ssc/pilot-template
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, mim:mim8]
+dcat:theme: [rtype:software, ws:ws1, ws:ws2, ws:ws3, mim:mim8]
 ---

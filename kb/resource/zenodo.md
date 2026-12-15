@@ -9,7 +9,7 @@ dcterms:type: eira:E-ArchivingApplicationService
 dcterms:publisher: [agent:cern]
 dcat:landingPage: https://zenodo.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:publication-and-discovery]
+dcat:theme: [rtype:online-tool, ws:ws2, bb:publication-and-discovery]
 doap:repository: https://github.com/zenodo/zenodo
 ---
 

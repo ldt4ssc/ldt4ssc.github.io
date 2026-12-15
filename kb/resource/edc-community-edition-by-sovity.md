@@ -7,7 +7,7 @@ dcterms:type: eira:DataSpaceConnectorApplicationService
 dcterms:publisher: [agent:sovity]
 dcat:landingPage: https://sovity.de/en/connect-to-data-space-en/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-acquisition, mim:mim0, mim:mim1, mim:mim3]
+dcat:theme: [rtype:connector, ws:ws1, bb:data-acquisition, mim:mim0, mim:mim1, mim:mim3]
 dcterms:conformsTo: [res:dsp]
 dcterms:requires: [res:edc-connector]
 doap:repository: https://github.com/sovity/edc-ce

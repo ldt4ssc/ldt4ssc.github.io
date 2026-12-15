@@ -9,7 +9,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:hub-france-ia]
 dcat:landingPage: https://www.hub-franceia.fr/wp-content/uploads/2024/10/Hub-France-IA-A-toolbox-for-managing-risks-of-AI-systems.pdf
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:regulatory-compliance]
+dcat:theme: [rtype:handbook, ws:ws3, bb:regulatory-compliance]
+ldt4ssc:stage: [stage:explore, stage:validate]
 ---
 
 —

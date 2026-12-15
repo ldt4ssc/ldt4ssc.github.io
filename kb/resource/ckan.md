@@ -9,7 +9,7 @@ dcterms:type: eira:DataCatalogueManagementApplicationService
 dcterms:publisher: [agent:okfn]
 dcat:landingPage: https://ckan.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:publication-and-discovery]
+dcat:theme: [rtype:platform, ws:ws2, bb:publication-and-discovery]
 doap:repository: https://github.com/ckan/ckan
 ---
 

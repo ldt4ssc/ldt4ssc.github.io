@@ -11,7 +11,7 @@ dcterms:type: eira:IdentityProviderTechnologyService
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://webgate.ec.europa.eu/cas/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:identity-and-attestation-management]
+dcat:theme: [rtype:online-tool, ws:ws1, bb:identity-and-attestation-management]
 ---
 
 - Manual: <https://wikis.ec.europa.eu/download/attachments/33529367/EU%20Login%20-%20European%20Commission%20Authentication%20Service%20%28pdf%20version%29.pdf>

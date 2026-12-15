@@ -7,7 +7,8 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:regulatory-compliance]
+dcat:theme: [rtype:self-assessment, ws:ws3, bb:regulatory-compliance]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
 
 This self-assessment can be used by pilots to assist them in evaluating whether AI systems and general-purpose AI models they develop meet the requirements set by the AI Act.

@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:iso-iec]
 dcat:landingPage: https://www.iso.org/standard/53308.html
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:reference-architecture, ws:ws1, ws:ws2, ws:ws3, bb:technical]
 ---
 
 See also: [ITU-T Y.4600](itu-t-y4600.md).

@@ -9,6 +9,6 @@ dcterms:type: eira:DatasetCatalogueDataObject
 dcterms:publisher: [agent:publications-office]
 dcat:landingPage: https://data.europa.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
+dcat:theme: [rtype:inventory, ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
 dcterms:conformsTo: [res:dcat-ap]
 ---

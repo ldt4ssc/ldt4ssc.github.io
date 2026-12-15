@@ -10,7 +10,7 @@ dcterms:type: eira:SoftwareComponentsCatalogueDataObject
 dcterms:publisher: [agent:huggingface]
 dcat:landingPage: https://huggingface.co/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim5, mim:mim8]
+dcat:theme: [rtype:inventory, ws:ws3, bb:analysis, mim:mim5, mim:mim8]
 doap:repository: https://github.com/huggingface/transformers
 ---
 

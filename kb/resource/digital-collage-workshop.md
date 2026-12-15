@@ -7,7 +7,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:digital-collage]
 dcat:landingPage: https://digitalcollage.org/
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:responsible-digital-practices]
+dcat:theme: [rtype:workshop, ws:ws1, ws:ws2, ws:ws3, bb:responsible-digital-practices]
+ldt4ssc:stage: [stage:explore]
 ---
 
 Useful in early Explore workshops to open discussion on sustainability, inclusion and organisational priorities.

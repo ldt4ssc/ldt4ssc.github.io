@@ -9,7 +9,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:khronos]
 dcat:landingPage: https://www.khronos.org/gltf/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-models, bb:visualisation]
+dcat:theme: [rtype:data-format, ws:ws2, bb:data-models, bb:visualisation]
 doap:repository: https://github.com/KhronosGroup/glTF
 ---
 

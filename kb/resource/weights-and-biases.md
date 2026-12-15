@@ -8,7 +8,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:coreweave]
 dcat:landingPage: https://wandb.ai/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis]
 doap:repository: https://github.com/wandb/wandb
 ---
 

@@ -9,5 +9,5 @@ dcterms:type: eira:DataModelDataObject
 dcterms:publisher: [agent:unece]
 dcat:landingPage: https://unece.org/trade/uncefact/cl-recommendations
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-models]
+dcat:theme: [rtype:data-model, ws:ws2, bb:data-models]
 ---

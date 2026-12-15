@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:w3c]
 dcat:landingPage: https://www.w3.org/TR/vc-data-model-2.0/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim2, mim:mim4]
+dcat:theme: [rtype:data-model, ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim2, mim:mim4]
 dcterms:requires: [res:json-ld]
 ---
 

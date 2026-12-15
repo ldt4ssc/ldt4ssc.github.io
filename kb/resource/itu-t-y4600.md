@@ -9,5 +9,5 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:itu]
 dcat:landingPage: https://www.itu.int/rec/T-REC-Y.4600
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:reference-standard, ws:ws1, ws:ws2, ws:ws3, bb:technical]
 ---

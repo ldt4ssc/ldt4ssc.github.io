@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:json-schema]
 dcat:landingPage: https://json-schema.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition, mim:mim1, mim:mim2]
+dcat:theme: [rtype:data-format, ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition, mim:mim1, mim:mim2]
 doap:repository: https://github.com/json-schema-org
 ---
 

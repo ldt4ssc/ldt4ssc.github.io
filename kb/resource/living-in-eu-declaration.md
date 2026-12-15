@@ -8,7 +8,7 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:living-in-eu]
 dcat:landingPage: http://living-in.eu/declaration
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3]
+dcat:theme: [rtype:declaration, ws:ws1, ws:ws2, ws:ws3]
 ---
 
 Pilots can reference it to demonstrate alignment with EU community commitments and to frame ethical and governance choices.

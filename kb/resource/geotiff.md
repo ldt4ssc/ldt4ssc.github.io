@@ -10,7 +10,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://www.ogc.org/standards/geotiff/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:data-models]
+dcat:theme: [rtype:data-format, ws:ws2, ws:ws3, bb:data-models]
 ---
 
 - Documentation (Cloud Optimized GeoTIFF): <https://cogeo.org/>

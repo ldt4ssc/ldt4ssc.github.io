@@ -10,5 +10,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:oecd]
 dcat:landingPage: https://www.oecd.org/content/dam/oecd/en/about/programmes/cfe/the-oecd-programme-on-smart-cities-and-inclusive-growth/Issues-Note-AI-for-advancing-smart-cities.pdf
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:use-case-development]
+dcat:theme: [rtype:report, ws:ws3, bb:use-case-development]
+ldt4ssc:stage: [stage:explore, stage:validate]
 ---
+
+For LDT4SSC pilots, it is useful for identifying transferable AI use cases, anticipating implementation barriers, and embedding responsible, inclusive, and effective AI into their LDTs.

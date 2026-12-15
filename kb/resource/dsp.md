@@ -11,7 +11,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:eclipse]
 dcat:landingPage: https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-exchange, mim:mim0, mim:mim1, mim:mim3]
+dcat:theme: [rtype:interface-standard, ws:ws1, bb:data-exchange, mim:mim0, mim:mim1, mim:mim3]
 dcterms:requires: [res:odrl, res:dcat]
 doap:repository: https://github.com/eclipse-dataspace-protocol-base/DataspaceProtocol
 ---

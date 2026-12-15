@@ -10,6 +10,6 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:r5py]
 dcat:landingPage: https://r5py.readthedocs.io/stable/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis]
 doap:repository: https://github.com/r5py/r5py
 ---

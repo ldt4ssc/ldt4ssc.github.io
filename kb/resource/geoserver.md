@@ -9,7 +9,7 @@ dcterms:type: eira:DataExchangeApplicationComponent
 dcterms:publisher: [agent:osgeo]
 dcat:landingPage: https://geoserver.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-exchange]
+dcat:theme: [rtype:platform, ws:ws2, bb:data-exchange]
 dcterms:conformsTo: [res:ogc-web-services]
 doap:repository: https://github.com/geoserver/geoserver
 ---

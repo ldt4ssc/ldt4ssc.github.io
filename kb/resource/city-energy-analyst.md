@@ -9,7 +9,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:eth-zurich]
 dcat:landingPage: https://www.cityenergyanalyst.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis]
 doap:repository: https://github.com/architecture-building-systems/CityEnergyAnalyst
 ---
 

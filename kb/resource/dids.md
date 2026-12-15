@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:w3c]
 dcat:landingPage: https://www.w3.org/TR/did-1.0/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim3, mim:mim4]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim3, mim:mim4]
 ---
 
 Reference version: v1.1.

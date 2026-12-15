@@ -9,7 +9,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:trino]
 dcat:landingPage: https://trino.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:analysis, mim:mim1, mim:mim2, mim:mim3]
+dcat:theme: [rtype:platform, ws:ws2, ws:ws3, bb:analysis, mim:mim1, mim:mim2, mim:mim3]
 doap:repository: https://github.com/trinodb/trino
 ---
 

@@ -9,7 +9,7 @@ dcterms:type: eira:EventManagerTechnologyService
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://pulsar.apache.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
 doap:repository: https://github.com/apache/pulsar/
 ---
 

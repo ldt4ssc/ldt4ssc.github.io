@@ -9,7 +9,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:list]
 dcat:landingPage: https://github.com/aira-list/FAIRGAME
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim8]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis, mim:mim8]
 ---
 
 See also: [AI Fairness 360](ai-fairness-360.md).

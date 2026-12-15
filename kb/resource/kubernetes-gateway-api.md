@@ -10,7 +10,7 @@ dcterms:type: eira:APIGatewayTechnologyService
 dcterms:publisher: [agent:cncf]
 dcat:landingPage: https://gateway-api.sigs.k8s.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [bb:technical]
+dcat:theme: [rtype:interface-standard, bb:technical]
 dcterms:requires: [res:kubernetes]
 doap:repository: https://github.com/kubernetes-sigs/gateway-api
 ---

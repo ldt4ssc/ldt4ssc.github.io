@@ -44,10 +44,9 @@ ldt4ssc:UseCase a owl:Class ;
 
 ldt4ssc:stage a owl:ObjectProperty ;
     rdfs:label "stage"@en ;
-    rdfs:domain ldt4ssc:Pilot ;
     rdfs:isDefinedBy <https://knowledgehub.ldt4ssc.eu/ns> ;
     rdfs:range skos:Concept ;
-    skos:definition "The stage of the LDT4SSC methodology a pilot is in now. Values: the Stage list."@en .
+    skos:definition "For a pilot, the stage of the LDT4SSC methodology it is in now. For a resource, the stages it helps with. Values: the Stage list."@en .
 
 ldt4ssc:Pilot a owl:Class ;
     rdfs:label "Pilot"@en ;

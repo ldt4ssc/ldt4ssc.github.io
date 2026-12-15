@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:google]
 dcat:landingPage: https://developers.google.com/ar
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation]
 doap:repository: https://github.com/google-ar
 ---
 

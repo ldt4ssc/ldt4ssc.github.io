@@ -8,7 +8,7 @@ dcterms:description: >-
 dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcat:landingPage: https://threejs.org/docs/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:visualisation]
+dcat:theme: [rtype:library, ws:ws2, bb:visualisation]
 dcterms:conformsTo: [res:webxr, res:gltf]
 doap:repository: https://github.com/mrdoob/three.js/
 ---

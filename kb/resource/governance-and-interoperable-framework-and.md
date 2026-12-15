@@ -11,7 +11,8 @@ dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:x-cite]
 dcat:landingPage: https://xcitecitiverse.eu/wp-content/uploads/2025/10/x-CITE_D2.1_V1.0.pdf
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:organisational-form-and-governance-authority]
+dcat:theme: [rtype:guideline, ws:ws3, bb:organisational-form-and-governance-authority]
+ldt4ssc:stage: [stage:explore, stage:validate]
 ---
 
 These guidelines can be followed by LDT4SSC pilots that plan to integrate Citiverse components in their projects and want specific guidelines on interoperability, data governance and/or cybersecurity.

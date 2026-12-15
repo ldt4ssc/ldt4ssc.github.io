@@ -10,7 +10,8 @@ dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:dssc]
 dcat:landingPage: https://blueprint.dssc.eu/
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3]
+dcat:theme: [rtype:blueprint, ws:ws1, ws:ws2, ws:ws3]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
 
 See also: [DSSC Blueprint](dssc-blueprint.md).

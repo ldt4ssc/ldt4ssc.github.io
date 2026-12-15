@@ -7,5 +7,5 @@ dcterms:description: >-
 dcterms:type: eira:DataModelDataObject
 dcat:landingPage: https://en.wikipedia.org/wiki/Building_information_modeling
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-acquisition, mim:mim7, mim:mim8]
+dcat:theme: [rtype:data-model, ws:ws2, bb:data-acquisition, mim:mim7, mim:mim8]
 ---

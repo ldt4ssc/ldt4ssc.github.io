@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://echarts.apache.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation]
 doap:repository: https://github.com/apache/echarts
 ---
 

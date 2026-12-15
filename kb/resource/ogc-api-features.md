@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://ogcapi.ogc.org/features/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-exchange, mim:mim0, mim:mim7]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, ws:ws3, bb:data-exchange, mim:mim0, mim:mim7]
 dcterms:isPartOf: res:ogc-apis
 ---
 

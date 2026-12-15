@@ -9,7 +9,7 @@ dcterms:type: eira:TrustServiceProvisioningApplicationComponent
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://hub.ebsi.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:trust-framework]
+dcat:theme: [rtype:online-tool, ws:ws1, bb:trust-framework]
 dcterms:conformsTo: [res:vc-data-model, res:dids]
 ---
 

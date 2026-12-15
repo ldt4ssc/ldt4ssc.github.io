@@ -9,6 +9,6 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ietf]
 dcat:landingPage: https://httpwg.org/specs/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical, mim:mim0]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, ws:ws3, bb:technical, mim:mim0]
 dcterms:requires: [res:tls-1-3]
 ---

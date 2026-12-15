@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:asyncapi]
 dcat:landingPage: https://www.asyncapi.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-exchange]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, ws:ws3, bb:data-exchange]
 doap:repository: https://github.com/asyncapi/spec
 ---
 

@@ -8,7 +8,7 @@ dcterms:type: eira:NoSQLDatabaseManagerTechnologyService
 dcterms:publisher: [agent:mongodb]
 dcat:landingPage: https://www.mongodb.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:technical, mim:mim0, mim:mim1, mim:mim2]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, bb:technical, mim:mim0, mim:mim1, mim:mim2]
 doap:repository: https://github.com/mongodb/mongo
 ---
 

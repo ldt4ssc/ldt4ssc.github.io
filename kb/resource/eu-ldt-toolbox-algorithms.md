@@ -10,7 +10,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:eu-ldt-toolbox]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solutions
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis]
 dcterms:isPartOf: res:eu-ldt-toolbox
 ---
 

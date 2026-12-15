@@ -11,6 +11,7 @@ dcterms:publisher: [agent:grafana]
 dcat:landingPage: https://grafana.com/
 dcterms:audience: [aud:technical]
 dcat:theme:
+- rtype:application
 - ws:ws1
 - ws:ws2
 - ws:ws3

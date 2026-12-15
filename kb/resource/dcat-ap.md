@@ -11,6 +11,7 @@ dcterms:publisher: [agent:semic]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/semic-support-centre/solution/dcat-application-profile-data-portals-europe/release/300
 dcterms:audience: [aud:technical]
 dcat:theme:
+- rtype:data-model
 - ws:ws1
 - ws:ws2
 - ws:ws3

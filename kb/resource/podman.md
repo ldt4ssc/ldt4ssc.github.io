@@ -9,7 +9,7 @@ dcterms:type: eira:ContainersManagerTechnologyService
 dcterms:publisher: [agent:podman]
 dcat:landingPage: https://podman.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, ws:ws3, bb:technical]
 doap:repository: https://github.com/containers/podman
 ---
 

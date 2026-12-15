@@ -8,7 +8,7 @@ dcterms:description: >-
 dcterms:type: eira:ConformanceTestingApplicationComponent
 dcat:landingPage: https://github.com/RDFLib/pySHACL
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models]
+dcat:theme: [rtype:conformance-test, ws:ws1, ws:ws2, ws:ws3, bb:data-models]
 dcterms:subject: [res:shacl]
 dcterms:conformsTo: [res:shacl]
 doap:repository: https://github.com/RDFLib/pySHACL

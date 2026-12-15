@@ -9,6 +9,6 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:microsoft]
 dcat:landingPage: https://lightgbm.readthedocs.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:analysis]
+dcat:theme: [rtype:library, ws:ws2, bb:analysis]
 doap:repository: https://github.com/microsoft/LightGBM
 ---

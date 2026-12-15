@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:unity]
 dcat:landingPage: https://unity.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:visualisation]
 dcterms:conformsTo: [res:openxr]
 ---
 

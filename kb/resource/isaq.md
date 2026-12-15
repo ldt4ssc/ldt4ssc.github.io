@@ -10,7 +10,7 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:ldt4ssc, agent:kereval]
 dcat:landingPage: https://knowledgehub.ldt4ssc.eu/assets/XLSs/LDT4SCC_WP3_interop_questionaire_final.xlsx
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:self-assessment, ws:ws1, ws:ws2, ws:ws3, bb:technical]
 dcterms:subject: [res:eif]
 ---
 

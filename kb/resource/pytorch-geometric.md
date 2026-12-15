@@ -8,7 +8,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:pyg]
 dcat:landingPage: https://pyg.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim1, mim:mim5]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis, mim:mim1, mim:mim5]
 dcterms:requires: [res:pytorch]
 doap:repository: https://github.com/pyg-team/pytorch_geometric
 ---

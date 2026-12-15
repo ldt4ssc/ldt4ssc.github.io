@@ -8,7 +8,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:dssc]
 dcat:landingPage: https://dssc.eu/space/BVE2/1071253931/Regulatory+Compliance
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:regulatory-compliance]
+dcat:theme: [rtype:method, ws:ws1, ws:ws2, ws:ws3, bb:regulatory-compliance]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
 
 Pilots can adopt it to operationalise legal checks.

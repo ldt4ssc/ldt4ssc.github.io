@@ -8,7 +8,7 @@ dcterms:description: >-
 dcterms:type: eira:ConformanceTestingApplicationComponent
 dcat:landingPage: https://github.com/stac-utils/stac-validator
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-services-and-offerings-descriptions]
+dcat:theme: [rtype:conformance-test, ws:ws1, ws:ws2, ws:ws3, bb:data-services-and-offerings-descriptions]
 dcterms:subject: [res:stac]
 doap:repository: https://github.com/stac-utils/stac-validator
 ---

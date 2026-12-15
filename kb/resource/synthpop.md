@@ -10,7 +10,7 @@ dcterms:type: eira:PrivacyApplicationComponent
 dcterms:publisher: [agent:edinburgh]
 dcat:landingPage: https://www.synthpop.org.uk/about-synthpop.html
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis]
 ---
 
 - Download (R package): <https://cran.r-project.org/web/packages/synthpop/index.html>

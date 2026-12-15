@@ -9,7 +9,7 @@ dcterms:type: eira:RelationalDatabaseManagerTechnologyService
 dcterms:publisher: [agent:postgresql]
 dcat:landingPage: https://www.postgresql.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models, bb:technical, mim:mim0, mim:mim1, mim:mim2]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, ws:ws3, bb:data-models, bb:technical, mim:mim0, mim:mim1, mim:mim2]
 doap:repository: https://github.com/postgres/postgres
 ---
 

@@ -10,7 +10,7 @@ dcterms:type: eira:DataSpaceConnectorApplicationService
 dcterms:publisher: [agent:prometheus-x]
 dcat:landingPage: https://github.com/Prometheus-X-association/dataspace-connector
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:data-exchange]
+dcat:theme: [rtype:connector, ws:ws3, bb:data-exchange]
 ---
 
 - Documentation: <https://prometheus-x-association.github.io/docs/>

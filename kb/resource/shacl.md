@@ -10,6 +10,6 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:w3c]
 dcat:landingPage: https://www.w3.org/TR/shacl/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-models]
+dcat:theme: [rtype:data-model, ws:ws1, ws:ws2, bb:data-models]
 dcterms:requires: [res:rdf]
 ---

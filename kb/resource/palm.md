@@ -9,7 +9,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:leibniz-university-hannover]
 dcat:landingPage: https://palm.muk.uni-hannover.de/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis]
 ---
 
 - Source code: <https://gitlab.palm-model.org/>

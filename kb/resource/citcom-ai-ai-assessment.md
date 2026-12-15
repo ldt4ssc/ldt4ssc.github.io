@@ -10,7 +10,8 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:citcom-ai]
 dcat:landingPage: https://citcomai-hub.github.io/documentation/ai_assessment
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:responsible-digital-practices]
+dcat:theme: [rtype:self-assessment, ws:ws3, bb:responsible-digital-practices]
+ldt4ssc:stage: [stage:implement]
 dcterms:isPartOf: res:citcom-ai-services
 ---
 

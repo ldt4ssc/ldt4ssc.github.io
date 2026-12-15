@@ -9,7 +9,7 @@ dcterms:type: eira:OntologiesCatalogueDataObject
 dcterms:publisher: [agent:oeg-upm]
 dcat:landingPage: https://lov.linkeddata.es/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-models]
+dcat:theme: [rtype:inventory, ws:ws1, ws:ws2, bb:data-models]
 ---
 
 - Documentation: <https://lov.linkeddata.es/dataset/lov/about>

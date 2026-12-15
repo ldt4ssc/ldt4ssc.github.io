@@ -7,12 +7,15 @@
   --kb-hlc-data-sources: #a2c4c9; --kb-hlc-data-acquisition: #b6d7a8; --kb-hlc-data-management: #b4a7d6;
   --kb-hlc-analysis: #f1cf5a; --kb-hlc-visualisations: #9fc5e8; --kb-hlc-decision-making: #ea9999;
   --kb-hlc-connectivity: #f3b37a;
+  /* The methodology's stages, in the colours of its diagram. */
+  --kb-stage-explore: #f9a825; --kb-stage-validate: #616161; --kb-stage-define: #1976d2; --kb-stage-implement: #388e3c;
 }
 [data-md-color-scheme="slate"] {
   --kb-ok: #7cc47f; --kb-warn: #f2a65a; --kb-bad: #ef8a8a; --kb-soft: 18%;
   --kb-hlc-data-sources: #5f8b91; --kb-hlc-data-acquisition: #6f9a61; --kb-hlc-data-management: #8577b5;
   --kb-hlc-analysis: #b89a30; --kb-hlc-visualisations: #5f8fbd; --kb-hlc-decision-making: #b86868;
   --kb-hlc-connectivity: #c08350;
+  --kb-stage-explore: #d4a024; --kb-stage-validate: #9e9e9e; --kb-stage-define: #5c9ce0; --kb-stage-implement: #6aae6d;
 }
 .kb-ico { flex: none; width: 1em; height: 1em; vertical-align: -0.15em; }
 .md-typeset .kb-eyebrow { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--md-default-fg-color--light); margin: 0; }
@@ -84,6 +87,12 @@
 .md-typeset button.kb-badge:hover, .md-typeset button.kb-badge:focus-visible { border-color: var(--md-accent-fg-color); color: var(--md-default-fg-color); }
 .md-typeset .kb-badge--layer { color: var(--md-default-fg-color); background: color-mix(in srgb, var(--kb-c) 35%, var(--md-default-bg-color)); border-color: color-mix(in srgb, var(--kb-c) 80%, transparent); }
 .md-typeset .kb-badge--type { background: transparent; border-color: var(--md-default-fg-color--lighter); }
+.md-typeset .kb-badge--kind { font-weight: 700; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border-color: var(--md-default-fg-color--light); }
+.md-typeset .kb-badge--bb { color: var(--md-default-fg-color); background: var(--md-code-bg-color); border-color: var(--md-default-fg-color--lightest); }
+/* The stages a resource helps with: four short bars in the methodology's order, the ones that apply filled in. */
+.kb-steps { display: inline-flex; gap: 2px; align-items: center; margin-right: .2rem; cursor: help; }
+.kb-steps i { width: .55rem; height: .3rem; border-radius: 1px; background: var(--md-default-fg-color--lightest); }
+.kb-steps i.on { background: var(--kb-c); }
 /* "In the Blueprint": a mark, not a filter badge: a green check and green text, no pill. */
 .md-typeset .kb-bpmark { display: flex; align-items: center; gap: .35em; margin: -.15rem 0 0; font-size: .62rem; font-weight: 700; color: var(--kb-ok); cursor: help; }
 .md-typeset .kb-bpmark svg { flex: none; width: 1.05em; height: 1.05em; }
@@ -103,6 +112,41 @@
 .md-typeset dl.kb-card__meta dd { margin: 0; }
 .kb-card__links { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: auto; padding-top: .45rem; border-top: 1px solid var(--kb-line); font-size: .62rem; }
 .md-typeset .kb-more { text-align: center; }
+/* Filters: the narrower kinds under a chosen kind, indented under it. */
+.kb-filter--sub { margin-top: -.45rem; }
+.kb-filter[hidden] { display: none; }
+.kb-filter--sub .kb-chips { padding-left: .6rem; border-left: 2px solid var(--kb-line); }
+/* The stage filter: the methodology's four steps as one bar, each in its colour once chosen. */
+.kb-stepbar { display: flex; flex-wrap: wrap; }
+.md-typeset .kb-stage { font: inherit; font-size: .62rem; line-height: 1.5; padding: .15em .9em .15em 1.1em; margin: 0 0 0 -.35rem; cursor: pointer;
+  color: var(--md-default-fg-color); border: 0; background: color-mix(in srgb, var(--kb-c) 16%, var(--md-default-bg-color));
+  clip-path: polygon(0 0, calc(100% - .45rem) 0, 100% 50%, calc(100% - .45rem) 100%, 0 100%, .45rem 50%); }
+.md-typeset .kb-stage:first-child { margin-left: 0; padding-left: .8em; clip-path: polygon(0 0, calc(100% - .45rem) 0, 100% 50%, calc(100% - .45rem) 100%, 0 100%); }
+.md-typeset .kb-stage small { margin-left: .35em; color: var(--md-default-fg-color--light); font-size: .9em; }
+.md-typeset .kb-stage:hover, .md-typeset .kb-stage:focus-visible { background: color-mix(in srgb, var(--kb-c) 30%, var(--md-default-bg-color)); }
+.md-typeset .kb-stage[aria-pressed="true"] { background: var(--kb-c); color: #fff; font-weight: 700; }
+.md-typeset .kb-stage[aria-pressed="true"] small { color: inherit; }
+/* LDT4SSC or the ecosystem: a segmented switch. */
+.kb-seg { display: inline-flex; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 1em; overflow: hidden; }
+.md-typeset .kb-seg__btn { font: inherit; font-size: .62rem; line-height: 1.5; padding: .12em .8em; margin: 0; border: 0; cursor: pointer; color: var(--md-default-fg-color); background: var(--md-default-bg-color); }
+.md-typeset .kb-seg__btn + .kb-seg__btn { border-left: 1px solid var(--md-default-fg-color--lighter); }
+.md-typeset .kb-seg__btn small { margin-left: .35em; color: var(--md-default-fg-color--light); }
+.md-typeset .kb-seg__btn[aria-pressed="true"] { background: color-mix(in srgb, var(--md-accent-fg-color) 16%, var(--md-default-bg-color)); font-weight: 700; }
+/* The non-technical board: the Blueprint's non-technical pillars, a tile per building block. Click a tile to filter. */
+.kb-ntboard { display: grid; gap: .6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0 .2rem; }
+@media (min-width: 60em) { .kb-ntboard { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 30em) { .kb-ntboard { grid-template-columns: minmax(0, 1fr); } }
+.kb-ntboard__col { display: grid; gap: .35rem; align-content: start; padding: .55rem; border: 1px solid var(--kb-line); border-radius: .3rem; background: var(--md-code-bg-color); }
+.md-typeset .kb-ntboard__pillar { margin: 0 0 .1rem .1rem; font-size: .58rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--md-default-fg-color--light); }
+.kb-ntboard__cross { grid-column: 1 / -1; display: grid; }
+.md-typeset .kb-bbtile { font: inherit; font-size: .66rem; line-height: 1.3; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  padding: .45rem .55rem; margin: 0; cursor: pointer; border-radius: .2rem; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--kb-line); }
+.md-typeset .kb-bbtile small { flex: none; font-weight: 700; font-size: .62rem; min-width: 1.5em; text-align: center; padding: .05em .35em; border-radius: 1em; background: var(--md-default-fg-color--lightest); }
+.md-typeset .kb-bbtile:hover, .md-typeset .kb-bbtile:focus-visible { border-color: var(--md-accent-fg-color); }
+.md-typeset .kb-bbtile[aria-pressed="true"] { border-color: var(--md-accent-fg-color); box-shadow: inset 0 0 0 1px var(--md-accent-fg-color); font-weight: 700;
+  background: color-mix(in srgb, var(--md-accent-fg-color) 10%, var(--md-default-bg-color)); }
+.md-typeset .kb-bbtile--empty { color: var(--md-default-fg-color--light); background: transparent; border-style: dashed; }
+.md-typeset .kb-bbtile--empty small { background: none; font-weight: 400; }
 
 /* The Blueprint explorer: layers and building blocks on the left, component blocks on the right. */
 .kb-ex { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }

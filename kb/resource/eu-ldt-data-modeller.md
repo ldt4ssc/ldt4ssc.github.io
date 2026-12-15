@@ -9,7 +9,7 @@ dcterms:type: eira:MetadataManagementApplicationComponent
 dcterms:publisher: [agent:eu-ldt-toolbox]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-data-modeller
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-models, mim:mim8]
+dcat:theme: [rtype:application, ws:ws1, ws:ws2, bb:data-models, mim:mim8]
 dcterms:isPartOf: res:eu-ldt-toolbox
 ---
 

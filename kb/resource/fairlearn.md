@@ -9,7 +9,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:fairlearn]
 dcat:landingPage: https://fairlearn.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim8]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis, mim:mim8]
 doap:repository: https://github.com/fairlearn/fairlearn
 ---
 

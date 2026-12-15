@@ -10,7 +10,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:iscpif]
 dcat:landingPage: https://openmole.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis]
 doap:repository: https://github.com/openmole/openmole
 ---
 

@@ -9,7 +9,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:cvc-uab]
 dcat:landingPage: https://carla.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:analysis, mim:mim3, mim:mim8]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:analysis, mim:mim3, mim:mim8]
 dcterms:requires: [res:unreal-engine]
 doap:repository: https://github.com/carla-simulator/carla
 ---

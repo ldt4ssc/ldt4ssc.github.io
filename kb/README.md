@@ -70,14 +70,14 @@ Its `updates/` folder gives its updates. Version 1 files remain valid.
 - `dcterms:isPartOf` (part of).
 - `dcterms:requires` (uses): the resources a pilot, demonstrator, use case or resource uses.
 - `dcterms:subject` (about): a pilot's or demonstrator's use cases, or the standards a test checks.
-- `dcat:theme`: work strand (`ws:`), building block (`bb:`), Blueprint component (`comp:`), MIM (`mim:`) and, for use cases, EU data theme (`theme:`).
+- `dcat:theme`: work strand (`ws:`), building block (`bb:`), Blueprint component (`comp:`), MIM (`mim:`), for resources their kind (`rtype:`) and, for use cases, EU data theme (`theme:`).
 - `dcterms:audience` (`aud:`): technical or non-technical, or one of the four user archetypes below them.
 
 **Per entity:**
 
 | Entity | Fields |
 |---|---|
-| Resource | `dcterms:type` (an EIRA 7.0.0 building block), `dcterms:publisher`, `dcat:landingPage`, `dcterms:conformsTo` (implements), `doap:repository` |
+| Resource | `dcterms:type` (an EIRA 7.0.0 building block), its kind (one `rtype:` value in `dcat:theme`, recommended), `ldt4ssc:stage` (the methodology stages it helps with), `dcterms:publisher`, `dcat:landingPage`, `dcterms:conformsTo` (implements), `doap:repository` |
 | Organisation | `foaf:homepage` (recommended: only a person, an informal group or a joint publisher may have none), `skos:altLabel` |
 | Pilot | `ldt4ssc:stage`, `dcterms:spatial` (`place:`), `dcterms:contributor` (partners), `doap:repository` |
 | Pilot update | `dcterms:type` (`utype:`), `dcterms:issued`, `dcterms:creator`, `dcat:keyword`, `dcterms:references` |
@@ -87,6 +87,8 @@ Its `updates/` folder gives its updates. Version 1 files remain valid.
 | Glossary term | `skos:prefLabel`, `skos:altLabel` (abbreviations), `skos:definition`, `rdfs:seeAlso` |
 
 Two more fields: a resource or an organisation may list its other names (`skos:altLabel`), so that mentions of them are linked. An organisation known by an acronym is named "Full name (ACRONYM)", with the acronym and the full name as other names. Other names are names of that same organisation only: not a joint publisher line ("CERN, IETF, W3C, IANA"), a member list, a team or a product. They are also how the harvester recognises a pilot's partner, so a spelling a pilot uses belongs here. And every record gets `dcterms:references` (mentions), computed by the build.
+
+**A resource's kind** says in plain words what it is: a specification, software, an online service, a catalogue, an architecture, a framework, guidance, an assessment, evidence or learning material, each with narrower kinds (`model/vocab/resource-kind.ttl`). Give the narrowest that fits. It sits beside the EIRA resource type, which stays the formal type that ADMS-AP asks for; the catalogues filter and badge by kind. **A resource's stages** are the stages of the LDT4SSC methodology it helps with, as many as apply. For the non-technical resources they come from D3.6. For the technical ones, `_review/technical-stages.csv` proposes stages by kind for an editor to confirm; `_review/kinds-to-check.csv` lists the kinds that were hard to choose.
 
 Which fields each entity requires is in `model/shapes.ttl`. The build stops on a violation of a required field and reports a missing recommended field as a warning. A `hub:` block holds settings for the Hub's scripts, such as a pilot's registered GitHub usernames; it is not part of the Knowledge Base.
 
@@ -175,7 +177,7 @@ The file says only what the Blueprint says. Edit it when the Blueprint's tables 
 
 They are in `model/vocab/`, one SKOS file per list:
 
-- **Our own:** audience, work strand, building block, Blueprint component, MIM, stage, update type, place.
+- **Our own:** audience, work strand, building block, Blueprint component, MIM, resource kind, stage, update type, place.
 - **Copied so values can be checked offline:**
   - the EU data themes;
   - the EIRA 7.0.0 building blocks in use, with their roles;
@@ -187,7 +189,7 @@ Any EIRA building block is a valid resource type: add it to `resource-type.ttl` 
 
 | File | What it is |
 |---|---|
-| `model/ldt4ssc.ttl` | Our seven classes and one property (`ldt4ssc:stage`) |
+| `model/ldt4ssc.ttl` | Our seven classes and one property (`ldt4ssc:stage`, for pilots and resources) |
 | `model/shapes.ttl` | SHACL: which fields each entity uses, and which values they take |
 | `model/context.jsonld` | JSON-LD context for the records' front matter |
 | `model/update-context.jsonld` | JSON-LD context for update format v1 |
@@ -198,4 +200,5 @@ Any EIRA building block is a valid resource type: add it to `resource-type.ttl` 
 | `pilot-profiles/` | Profiles of pilots that have no repository yet |
 | `harvested/` | Generated: what the aggregator harvested from pilots and the conformance job |
 | `INDEX.md` | Generated: every record, with its id, class, title and file |
+| `_review/` | Proposals for an editor to confirm, not read by the build: technical resources' stages, and kinds that were hard to choose |
 | `REMOVED.csv` | Removed records: id, date, reason, replaced by |

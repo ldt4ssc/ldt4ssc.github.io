@@ -9,7 +9,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:osrm]
 dcat:landingPage: https://project-osrm.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:analysis]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:analysis]
 doap:repository: https://github.com/Project-OSRM/osrm-backend
 ---
 

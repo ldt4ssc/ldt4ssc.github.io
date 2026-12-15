@@ -10,7 +10,7 @@ dcterms:type: eira:DataExtractionTransformationAndLoadingApplicationComponent
 dcterms:publisher: [agent:debezium]
 dcat:landingPage: https://debezium.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
+dcat:theme: [rtype:connector, ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
 dcterms:requires: [res:kafka-connect]
 doap:repository: https://github.com/debezium/debezium
 ---

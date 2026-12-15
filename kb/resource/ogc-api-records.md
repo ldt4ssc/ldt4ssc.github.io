@@ -9,6 +9,6 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://ogcapi.ogc.org/records/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-exchange, bb:publication-and-discovery]
+dcat:theme: [rtype:interface-standard, ws:ws1, bb:data-exchange, bb:publication-and-discovery]
 dcterms:isPartOf: res:ogc-apis
 ---

@@ -11,7 +11,7 @@ dcterms:type: eira:DataCatalogueManagementApplicationService
 dcterms:publisher: [agent:fiware]
 dcat:landingPage: https://github.com/FIWARE-TMForum/Business-API-Ecosystem
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:publication-and-discovery]
+dcat:theme: [rtype:platform, ws:ws1, bb:publication-and-discovery]
 dcterms:conformsTo: [res:tm-forum-open-apis]
 doap:repository: https://github.com/FIWARE-TMForum/business-ecosystem-logic-proxy
 ---

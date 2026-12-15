@@ -9,4 +9,5 @@ dcterms:type: eira:SoftwareComponentsCatalogueDataObject
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox
 dcterms:audience: [aud:technical]
+dcat:theme: [rtype:inventory]
 ---

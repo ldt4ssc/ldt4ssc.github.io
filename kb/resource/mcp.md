@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:agentic-ai-foundation]
 dcat:landingPage: https://modelcontextprotocol.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:analysis, mim:mim5, mim:mim8]
+dcat:theme: [rtype:interface-standard, ws:ws2, ws:ws3, bb:analysis, mim:mim5, mim:mim8]
 doap:repository: https://github.com/modelcontextprotocol
 ---
 

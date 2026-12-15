@@ -9,7 +9,7 @@ dcterms:type: eira:DataMappingDataObject
 dcterms:publisher: [agent:uio]
 dcat:landingPage: https://ottr.xyz/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-models]
+dcat:theme: [rtype:data-model, ws:ws1, ws:ws2, bb:data-models]
 doap:repository: https://gitlab.com/ottr
 ---
 

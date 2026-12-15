@@ -9,7 +9,7 @@ dcterms:type: eira:DesktopAppBusinessInterface
 dcterms:publisher: [agent:blender]
 dcat:landingPage: https://www.blender.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation, mim:mim2]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:visualisation, mim:mim2]
 dcterms:conformsTo: [res:gltf]
 doap:repository: https://projects.blender.org/blender/blender
 ---

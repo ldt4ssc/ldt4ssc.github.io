@@ -10,7 +10,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:cen-cenelec]
 dcat:landingPage: https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/artificial-intelligence/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:technical]
+dcat:theme: [rtype:reference-standard, ws:ws3, bb:technical]
 ---
 
 See also: [ISO/IEC 22989 AI concepts and terminology](iso-eic-22989.md).

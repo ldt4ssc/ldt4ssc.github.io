@@ -11,7 +11,7 @@ dcterms:type: eira:SoftwareComponentsCatalogueDataObject
 dcterms:publisher: [agent:eu-ldt-toolbox]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-marketplace
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:publication-and-discovery, mim:mim8]
+dcat:theme: [rtype:marketplace, ws:ws3, bb:publication-and-discovery, mim:mim8]
 dcterms:isPartOf: res:eu-ldt-toolbox
 doap:repository: https://code.europa.eu/ldt-toolbox/EU_LDT_Marketplace
 ---

@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:epic-games]
 dcat:landingPage: https://www.unrealengine.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:visualisation]
 dcterms:conformsTo: [res:openxr]
 doap:repository: https://github.com/epicgames
 ---

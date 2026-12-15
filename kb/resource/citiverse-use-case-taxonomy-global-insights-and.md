@@ -12,7 +12,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:itu]
 dcat:landingPage: https://www.itu.int/epublications/en/publication/citiverse-use-case-taxonomy-global-insights-and-implementation-pathways
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:use-case-development]
+dcat:theme: [rtype:report, ws:ws3, bb:use-case-development]
+ldt4ssc:stage: [stage:explore]
 ---
 
 This report can help cities to identify the use cases that are in operation now and for which they can draw lessons learned from others.

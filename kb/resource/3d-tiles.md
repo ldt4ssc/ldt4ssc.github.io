@@ -9,7 +9,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://www.ogc.org/standards/3dtiles/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:data-models, bb:visualisation]
+dcat:theme: [rtype:data-format, ws:ws2, bb:data-models, bb:visualisation]
 dcterms:requires: [res:gltf]
 doap:repository: https://github.com/CesiumGS/3d-tiles
 ---

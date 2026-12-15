@@ -9,7 +9,7 @@ dcterms:type: eira:DataExtractionTransformationAndLoadingApplicationComponent
 dcterms:publisher: [agent:openjs]
 dcat:landingPage: https://nodered.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:connector, ws:ws1, ws:ws2, bb:data-acquisition]
 dcterms:conformsTo: [res:mqtt]
 doap:repository: https://github.com/node-red/node-red
 ---

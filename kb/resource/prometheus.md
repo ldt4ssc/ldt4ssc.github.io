@@ -10,7 +10,7 @@ dcterms:type: eira:TelemetryTechnologyService
 dcterms:publisher: [agent:prometheus]
 dcat:landingPage: https://prometheus.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:provenance-traceability-and-observability]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, ws:ws3, bb:provenance-traceability-and-observability]
 doap:repository: https://github.com/prometheus/prometheus
 ---
 

@@ -8,7 +8,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:mesa]
 dcat:landingPage: https://mesa.readthedocs.io/latest/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis]
 doap:repository: https://github.com/mesa/mesa
 ---
 

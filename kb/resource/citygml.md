@@ -9,7 +9,7 @@ dcterms:type: eira:DataModelDataObject
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://www.ogc.org/standards/citygml/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim3, mim:mim7, mim:mim8]
+dcat:theme: [rtype:data-model, ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim3, mim:mim7, mim:mim8]
 ---
 
 - Specification (CityGML 3.0 Conceptual Model): <https://docs.ogc.org/is/20-010/20-010.html>

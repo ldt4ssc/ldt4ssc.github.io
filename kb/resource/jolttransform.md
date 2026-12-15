@@ -10,7 +10,7 @@ dcterms:type: eira:DataExtractionTransformationAndLoadingApplicationComponent
 dcterms:publisher: [agent:jolt]
 dcat:landingPage: https://jolt-demo.appspot.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:online-tool, ws:ws1, ws:ws2, bb:data-acquisition]
 doap:repository: https://github.com/bazaarvoice/jolt
 ---
 

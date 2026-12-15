@@ -9,7 +9,7 @@ dcterms:type: eira:DataQualityApplicationComponent
 dcterms:publisher: [agent:evidently]
 dcat:landingPage: https://www.evidentlyai.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:provenance-traceability-and-observability, mim:mim8]
+dcat:theme: [rtype:library, ws:ws3, bb:provenance-traceability-and-observability, mim:mim8]
 doap:repository: https://github.com/evidentlyai/evidently
 ---
 

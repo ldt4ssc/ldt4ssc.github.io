@@ -6,6 +6,6 @@ dcterms:description: Privacy-respecting analytics tool for monitoring usage of L
 dcterms:type: eira:DataAnalyticsApplicationComponent
 dcat:landingPage: https://matomo.org/guides/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:visualisation, mim:mim4]
+dcat:theme: [rtype:application, ws:ws1, ws:ws2, ws:ws3, bb:visualisation, mim:mim4]
 doap:repository: https://github.com/matomo-org/matomo
 ---

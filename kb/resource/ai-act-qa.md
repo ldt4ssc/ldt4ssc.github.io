@@ -9,7 +9,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:regulatory-compliance]
+dcat:theme: [rtype:faq, ws:ws3, bb:regulatory-compliance]
+ldt4ssc:stage: [stage:explore, stage:validate]
 ---
 
 This resource can be used by pilots to explore in more depth the AI Act.

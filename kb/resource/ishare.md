@@ -10,7 +10,7 @@ dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:ishare]
 dcat:landingPage: https://ishare.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:trust-framework, mim:mim4, mim:mim6]
+dcat:theme: [rtype:trust-framework, ws:ws1, bb:trust-framework, mim:mim4, mim:mim6]
 dcterms:conformsTo: [res:oauth-2-0]
 doap:repository: https://github.com/iSHAREScheme/
 ---

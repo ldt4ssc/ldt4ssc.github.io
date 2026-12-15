@@ -9,5 +9,5 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:ietf]
 dcat:landingPage: https://datatracker.ietf.org/doc/html/rfc8446
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, ws:ws3, bb:technical]
 ---

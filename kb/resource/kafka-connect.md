@@ -10,7 +10,7 @@ dcterms:type: eira:DataExtractionTransformationAndLoadingApplicationComponent
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://kafka.apache.org/documentation/#connect
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
+dcat:theme: [rtype:connector, ws:ws1, ws:ws2, ws:ws3, bb:data-acquisition]
 dcterms:isPartOf: res:apache-kafka
 ---
 

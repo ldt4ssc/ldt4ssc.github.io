@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:godot]
 dcat:landingPage: https://godotengine.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:visualisation]
 dcterms:conformsTo: [res:openxr, res:gltf]
 doap:repository: https://github.com/godotengine/godot
 ---

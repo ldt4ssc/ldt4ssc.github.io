@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:gaia-x]
 dcat:landingPage: https://gaia-x.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:trust-framework, mim:mim3, mim:mim4, mim:mim8]
+dcat:theme: [rtype:trust-framework, ws:ws1, bb:trust-framework, mim:mim3, mim:mim4, mim:mim8]
 dcterms:conformsTo: [res:vc-data-model, res:dids]
 doap:repository: https://gitlab.com/gaia-x/
 ---

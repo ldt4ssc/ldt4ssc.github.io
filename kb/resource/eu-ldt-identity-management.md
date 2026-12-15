@@ -9,7 +9,7 @@ dcterms:type: eira:IdentityManagementApplicationService
 dcterms:publisher: [agent:eu-ldt-toolbox]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-identity-management
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:identity-and-attestation-management]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, ws:ws3, bb:identity-and-attestation-management]
 dcterms:isPartOf: res:eu-ldt-toolbox
 ---
 

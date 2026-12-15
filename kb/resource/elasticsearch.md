@@ -10,7 +10,7 @@ dcterms:type: eira:NoSQLDatabaseManagerTechnologyService
 dcterms:publisher: [agent:elastic]
 dcat:landingPage: https://www.elastic.co/elasticsearch
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:technical]
+dcat:theme: [rtype:platform, ws:ws1, bb:technical]
 doap:repository: https://github.com/elastic/elasticsearch
 ---
 

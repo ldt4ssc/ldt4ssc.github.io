@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:openid-foundation]
 dcat:landingPage: https://openid.net/sg/openid4vc/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim3, mim:mim4]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, bb:identity-and-attestation-management, mim:mim3, mim:mim4]
 dcterms:requires: [res:oauth-2-0]
 ---
 

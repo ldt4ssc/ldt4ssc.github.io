@@ -9,6 +9,6 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:shap]
 dcat:landingPage: https://shap.readthedocs.io/en/latest/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim5]
+dcat:theme: [rtype:library, ws:ws3, bb:analysis, mim:mim5]
 doap:repository: https://github.com/shap/shap
 ---

@@ -8,7 +8,7 @@ dcterms:type: eira:SoftwareComponentsCatalogueDataObject
 dcterms:publisher: [agent:dome]
 dcat:landingPage: https://dome-marketplace.eu/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:publication-and-discovery, mim:mim2, mim:mim3]
+dcat:theme: [rtype:marketplace, ws:ws3, bb:publication-and-discovery, mim:mim2, mim:mim3]
 dcterms:conformsTo: [res:tm-forum-open-apis]
 ---
 

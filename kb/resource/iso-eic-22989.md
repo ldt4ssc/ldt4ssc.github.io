@@ -9,5 +9,5 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:iso-iec]
 dcat:landingPage: https://www.iso.org/standard/74296.html
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:data-services-and-offerings-descriptions]
+dcat:theme: [rtype:reference-standard, ws:ws3, bb:data-services-and-offerings-descriptions]
 ---

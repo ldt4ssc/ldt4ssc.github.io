@@ -10,7 +10,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:eu-ldt-toolbox]
 dcat:landingPage: https://interoperable-europe.ec.europa.eu/collection/ldttoolbox/solution/eu-ldt-federated-learning
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws3, bb:analysis, mim:mim8]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws3, bb:analysis, mim:mim8]
 dcterms:isPartOf: res:eu-ldt-toolbox
 ---
 

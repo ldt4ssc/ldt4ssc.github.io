@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilityFrameworkBusinessObject
 dcterms:publisher: [agent:idsa]
 dcat:landingPage: https://internationaldataspaces.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:trust-framework]
+dcat:theme: [rtype:reference-architecture, ws:ws1, bb:trust-framework]
 doap:repository: https://github.com/International-Data-Spaces-Association/IDS-RAM_4_0
 ---
 

@@ -9,7 +9,7 @@ dcterms:type: eira:DataExtractionTransformationAndLoadingApplicationComponent
 dcterms:publisher: [agent:linkedpipes]
 dcat:landingPage: https://etl.linkedpipes.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:connector, ws:ws1, ws:ws2, bb:data-acquisition]
 dcterms:conformsTo: [res:sparql]
 doap:repository: https://github.com/linkedpipes/etl
 ---

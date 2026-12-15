@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:w3c]
 dcat:landingPage: https://www.w3.org/TR/webxr/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:interface-standard, ws:ws2, ws:ws3, bb:visualisation]
 ---
 
 See also: [OpenXR](openxr.md).

@@ -9,7 +9,7 @@ dcterms:type: eira:DataExtractionTransformationAndLoadingApplicationComponent
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://nifi.apache.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:data-acquisition]
+dcat:theme: [rtype:connector, ws:ws1, ws:ws2, bb:data-acquisition]
 doap:repository: https://github.com/apache/nifi
 ---
 

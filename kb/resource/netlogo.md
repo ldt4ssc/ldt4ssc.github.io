@@ -10,7 +10,7 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:northwestern]
 dcat:landingPage: https://ccl.northwestern.edu/netlogo/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis]
 doap:repository: https://github.com/NetLogo/NetLogo
 ---
 

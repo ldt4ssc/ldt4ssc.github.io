@@ -11,6 +11,7 @@ dcterms:publisher: [agent:tm-forum]
 dcat:landingPage: https://www.tmforum.org/oda/open-apis/directory
 dcterms:audience: [aud:technical]
 dcat:theme:
+- rtype:interface-standard
 - ws:ws1
 - bb:data-exchange
 - bb:data-services-and-offerings-descriptions

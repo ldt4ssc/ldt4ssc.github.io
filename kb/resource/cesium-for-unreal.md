@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:cesium]
 dcat:landingPage: https://cesium.com/platform/cesium-for-unreal/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation]
 dcterms:conformsTo: [res:3d-tiles]
 dcterms:requires: [res:unreal-engine]
 dcterms:isPartOf: res:cesium

@@ -9,7 +9,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:living-in-eu]
 dcat:landingPage: https://living-in.eu/eu-support-services/procurement-support-materials
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:contractual-framework]
+dcat:theme: [rtype:inventory, ws:ws1, ws:ws2, ws:ws3, bb:contractual-framework]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
 
 For LDT4SSC pilots, these materials simplify tender processes, ensure alignment with EU standards, and embed interoperability, sustainability, and social criteria.

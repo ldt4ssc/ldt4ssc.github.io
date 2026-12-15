@@ -11,7 +11,7 @@ dcterms:type: eira:DataMappingDataObject
 dcterms:publisher: [agent:idlab]
 dcat:landingPage: https://rml.io/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim1, mim:mim2]
+dcat:theme: [rtype:connector, ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim1, mim:mim2]
 doap:repository: https://github.com/RMLio/
 ---
 

@@ -9,7 +9,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:linux-foundation]
 dcat:landingPage: https://mlflow.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, bb:provenance-traceability-and-observability, mim:mim5, mim:mim8]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis, bb:provenance-traceability-and-observability, mim:mim5, mim:mim8]
 doap:repository: https://github.com/mlflow/mlflow
 ---
 

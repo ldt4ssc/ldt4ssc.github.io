@@ -10,7 +10,7 @@ dcterms:type: eira:ReportingAndDashboardingTechnologyService
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://superset.apache.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, bb:visualisation, mim:mim8]
+dcat:theme: [rtype:application, ws:ws2, bb:visualisation, mim:mim8]
 doap:repository: https://github.com/apache/superset
 ---
 

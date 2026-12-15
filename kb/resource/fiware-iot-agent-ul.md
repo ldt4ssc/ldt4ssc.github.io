@@ -10,7 +10,7 @@ dcterms:type: eira:DataExtractionTransformationAndLoadingApplicationComponent
 dcterms:publisher: [agent:fiware]
 dcat:landingPage: https://github.com/telefonicaid/iotagent-ul
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-acquisition]
+dcat:theme: [rtype:connector, ws:ws1, bb:data-acquisition]
 ---
 
 - Documentation: <https://fiware-iotagent-ul.readthedocs.io/>

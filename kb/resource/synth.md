@@ -9,7 +9,7 @@ dcterms:type: eira:PrivacyApplicationComponent
 dcterms:publisher: [agent:openquery]
 dcat:landingPage: https://github.com/shuttle-hq/synth
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim4, mim:mim5]
+dcat:theme: [rtype:application, ws:ws3, bb:analysis, mim:mim4, mim:mim5]
 ---
 
 See also: [synthpop](synthpop.md).

@@ -9,7 +9,7 @@ dcterms:type: eira:APIGatewayTechnologyService
 dcterms:publisher: [agent:apache]
 dcat:landingPage: https://apisix.apache.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:identity-and-attestation-management]
+dcat:theme: [rtype:platform, ws:ws1, ws:ws2, bb:identity-and-attestation-management]
 dcterms:conformsTo: [res:openid-connect-core-1-0]
 doap:repository: https://github.com/apache/apisix
 ---

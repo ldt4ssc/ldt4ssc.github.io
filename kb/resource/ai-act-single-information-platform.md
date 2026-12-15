@@ -9,7 +9,8 @@ dcterms:type: eira:SharedPlatformApplicationComponent
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://ai-act-service-desk.ec.europa.eu/en
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:regulatory-compliance]
+dcat:theme: [rtype:online-tool, ws:ws3, bb:regulatory-compliance]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
 
 This platform can be used by WS3 pilots to determine whether they are subject to legal obligations and understand steps they need to take to comply.

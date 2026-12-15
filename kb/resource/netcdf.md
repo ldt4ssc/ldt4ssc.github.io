@@ -10,7 +10,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:unidata]
 dcat:landingPage: https://www.unidata.ucar.edu/software/netcdf/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:data-models]
+dcat:theme: [rtype:data-format, ws:ws2, ws:ws3, bb:data-models]
 ---
 
 - Specification (OGC netCDF): <https://www.ogc.org/standards/netcdf/>

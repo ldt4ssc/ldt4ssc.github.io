@@ -9,7 +9,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:w3c]
 dcat:landingPage: https://json-ld.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim1, mim:mim2]
+dcat:theme: [rtype:data-format, ws:ws1, ws:ws2, ws:ws3, bb:data-models, mim:mim1, mim:mim2]
 ---
 
 - Specification: <https://www.w3.org/TR/json-ld11/>

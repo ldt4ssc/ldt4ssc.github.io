@@ -9,5 +9,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:ekitia]
 dcat:landingPage: https://ekilearning.com
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3]
+dcat:theme: [rtype:course, ws:ws3]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
+
+It can be leveraged by pilots in addition to the LDT4SSC training programme to learn how to develop ethical and operational approaches to ensure their data and AI-enabled LDT is secure and has a positive impact.

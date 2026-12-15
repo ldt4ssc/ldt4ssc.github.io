@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:openapi]
 dcat:landingPage: https://www.openapis.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:data-exchange, mim:mim0, mim:mim1, mim:mim2, mim:mim3]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, ws:ws3, bb:data-exchange, mim:mim0, mim:mim1, mim:mim2, mim:mim3]
 dcterms:requires: [res:json-schema-2020-12]
 doap:repository: https://github.com/OAI/OpenAPI-Specification/
 ---

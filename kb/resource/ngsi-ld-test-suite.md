@@ -9,7 +9,7 @@ dcterms:type: eira:ConformanceTestScenarioBusinessObject
 dcterms:publisher: [agent:etsi]
 dcat:landingPage: https://forge.etsi.org/rep/cim/ngsi-ld-test-suite
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:technical]
+dcat:theme: [rtype:conformance-test, ws:ws1, ws:ws2, bb:technical]
 dcterms:subject: [res:ngsi-ld]
 ---
 

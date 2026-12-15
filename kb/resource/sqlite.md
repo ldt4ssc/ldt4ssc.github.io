@@ -9,7 +9,7 @@ dcterms:type: eira:RelationalDatabaseManagerTechnologyService
 dcterms:publisher: [agent:sqlite]
 dcat:landingPage: https://sqlite.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:technical]
+dcat:theme: [rtype:platform, ws:ws2, ws:ws3, bb:technical]
 doap:repository: https://sqlite.org/src/
 ---
 

@@ -384,11 +384,24 @@ shp:Resource a sh:NodeShape ;
             sh:nodeKind sh:IRI ;
             sh:path dcterms:type ;
             sh:pattern "^http://data\\.europa\\.eu/dr8/[A-Za-z-]+$" ],
-        [ sh:message "dcat:theme: value not in the lists this entity uses (Work strand, Building block, Component, MIM)"@en ;
+        [ sh:message "dcat:theme: value not in the lists this entity uses (Work strand, Building block, Component, MIM, Resource kind)"@en ;
             sh:name "Classification"@en ;
             sh:nodeKind sh:IRI ;
-            sh:or ( shp:InWorkStrand shp:InBuildingBlock shp:InBlueprintComponent shp:InMim ) ;
+            sh:or ( shp:InWorkStrand shp:InBuildingBlock shp:InBlueprintComponent shp:InMim shp:InResourceKind ) ;
             sh:path dcat:theme ],
+        [ sh:description "What kind of thing it is, in plain words: one value of the Resource kind list, preferably the narrowest that fits. It sits beside the EIRA resource type, which stays the formal type."@en ;
+            sh:message "Resource kind: exactly one value expected"@en ;
+            sh:name "Kind"@en ;
+            sh:path dcat:theme ;
+            sh:qualifiedMaxCount 1 ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape shp:InResourceKind ;
+            sh:severity sh:Warning ],
+        [ sh:description "The stages of the LDT4SSC methodology it helps with."@en ;
+            sh:name "Stage"@en ;
+            sh:node shp:InStage ;
+            sh:nodeKind sh:IRI ;
+            sh:path ldt4ssc:stage ],
         [ sh:class adms:Asset ;
             sh:description "What it is about: a pilot's or demonstrator's use cases; the standards a test or assessment checks."@en ;
             sh:name "About"@en ;
@@ -554,6 +567,12 @@ shp:InPlace a sh:NodeShape ;
     rdfs:label "a value of the Place list"@en ;
     sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/place> ;
             sh:message "Not a value of the Place list"@en ;
+            sh:path skos:inScheme ] .
+
+shp:InResourceKind a sh:NodeShape ;
+    rdfs:label "a value of the Resource kind list"@en ;
+    sh:property [ sh:hasValue <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+            sh:message "Not a value of the Resource kind list"@en ;
             sh:path skos:inScheme ] .
 
 shp:InStage a sh:NodeShape ;

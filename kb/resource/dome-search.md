@@ -10,7 +10,7 @@ dcterms:type: eira:KnowledgeDiscoveryApplicationComponent
 dcterms:publisher: [agent:dome]
 dcat:landingPage: https://github.com/DOME-Marketplace/search
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:publication-and-discovery]
+dcat:theme: [rtype:online-tool, ws:ws1, bb:publication-and-discovery]
 dcterms:isPartOf: res:dome-marketplace
 dcterms:requires: [res:elasticsearch]
 ---

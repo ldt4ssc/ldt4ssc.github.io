@@ -9,5 +9,5 @@ dcterms:type: eira:DataAnalyticsApplicationComponent
 dcterms:publisher: [agent:university-of-twente]
 dcat:landingPage: https://www.utwente.nl/en/eemcs/energy/demkit/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:analysis]
+dcat:theme: [rtype:application, ws:ws1, bb:analysis]
 ---

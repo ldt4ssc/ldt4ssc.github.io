@@ -9,7 +9,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:leaflet]
 dcat:landingPage: https://leafletjs.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation]
 dcterms:conformsTo: [res:geojson]
 doap:repository: https://github.com/Leaflet/Leaflet
 ---

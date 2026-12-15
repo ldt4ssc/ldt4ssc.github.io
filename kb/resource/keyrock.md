@@ -9,7 +9,7 @@ dcterms:type: eira:IdentityProviderTechnologyService
 dcterms:publisher: [agent:fiware]
 dcat:landingPage: https://keyrock-fiware.github.io
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:identity-and-attestation-management]
+dcat:theme: [rtype:platform, ws:ws1, bb:identity-and-attestation-management]
 dcterms:conformsTo: [res:oauth-2-0, res:openid-connect-core-1-0]
 doap:repository: https://github.com/ging/fiware-idm
 ---

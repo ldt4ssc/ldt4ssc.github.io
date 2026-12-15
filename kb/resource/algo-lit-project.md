@@ -9,5 +9,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:algo-lit-partners]
 dcat:landingPage: https://algolit.eu/en/blog/how-to-explain-algorithms-and-train-people-to-do-so
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:user-experience]
+dcat:theme: [rtype:project, ws:ws3, bb:user-experience]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define, stage:implement]
 ---
+
+It can support citizen engagement and participatory governance by providing accessible workshop formats and resources to explain how AI-enabled LDTs work, how they influence public decisions, and how transparency, accountability, and potential biases can be addressed.

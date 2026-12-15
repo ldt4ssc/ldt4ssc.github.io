@@ -9,6 +9,6 @@ dcterms:type: eira:DataSpaceConnectorApplicationService
 dcterms:publisher: [agent:engineering]
 dcat:landingPage: https://github.com/Engineering-Research-and-Development/true-connector
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-exchange]
+dcat:theme: [rtype:connector, ws:ws1, bb:data-exchange]
 dcterms:conformsTo: [res:idsa-ram]
 ---

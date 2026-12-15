@@ -9,7 +9,7 @@ dcterms:type: eira:DataFormatDataObject
 dcterms:publisher: [agent:ogc]
 dcat:landingPage: https://geoparquet.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:data-models]
+dcat:theme: [rtype:data-format, ws:ws3, bb:data-models]
 ---
 
 - Specification: <https://github.com/opengeospatial/geoparquet>

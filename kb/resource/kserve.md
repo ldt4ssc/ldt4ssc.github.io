@@ -8,7 +8,7 @@ dcterms:type: eira:ArtificialIntelligenceApplicationComponent
 dcterms:publisher: [agent:kserve]
 dcat:landingPage: https://kserve.github.io/website/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws3, bb:analysis, mim:mim5, mim:mim8]
+dcat:theme: [rtype:platform, ws:ws3, bb:analysis, mim:mim5, mim:mim8]
 dcterms:conformsTo: [res:oip]
 dcterms:requires: [res:kubernetes]
 doap:repository: https://github.com/kserve/kserve

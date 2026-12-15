@@ -10,7 +10,7 @@ dcterms:type: eira:DataSpaceConnectorApplicationService
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://code.europa.eu/simpl/simpl-open
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:data-exchange, mim:mim0, mim:mim1, mim:mim2, mim:mim3]
+dcat:theme: [rtype:connector, ws:ws1, bb:data-exchange, mim:mim0, mim:mim1, mim:mim2, mim:mim3]
 doap:repository: https://code.europa.eu/simpl/simpl-open/development
 ---
 

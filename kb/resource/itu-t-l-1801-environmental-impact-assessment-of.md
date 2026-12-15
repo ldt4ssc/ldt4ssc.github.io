@@ -9,7 +9,8 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:itu, agent:etsi]
 dcat:landingPage: https://l1801framework.netlify.app/
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:responsible-digital-practices]
+dcat:theme: [rtype:reference-standard, ws:ws3, bb:responsible-digital-practices]
+ldt4ssc:stage: [stage:implement]
 ---
 
 This resource is an educational resource to grasp the main concept of the standard and dimensions of AI’s environmental impact.

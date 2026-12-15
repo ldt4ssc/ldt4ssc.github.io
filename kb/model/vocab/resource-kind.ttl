@@ -1,0 +1,299 @@
+@prefix agent: <https://knowledgehub.ldt4ssc.eu/id/agent/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rtype: <https://knowledgehub.ldt4ssc.eu/id/resource-kind/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rtype:specification a skos:Concept ;
+    skos:definition "A formal definition others implement: a standard, protocol, data model, vocabulary or API."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "01" ;
+    skos:prefLabel "Specification"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:data-model a skos:Concept ;
+    skos:broader rtype:specification ;
+    skos:definition "Defines what data means: an ontology, vocabulary, information model or application profile."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "02" ;
+    skos:prefLabel "Data model or vocabulary"@en .
+
+rtype:interface-standard a skos:Concept ;
+    skos:broader rtype:specification ;
+    skos:definition "Defines how systems talk: an API, messaging protocol, or identity and trust protocol."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "03" ;
+    skos:prefLabel "Interface or protocol standard"@en .
+
+rtype:data-format a skos:Concept ;
+    skos:broader rtype:specification ;
+    skos:definition "Defines how data is written down: a file, serialisation or schema format."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "04" ;
+    skos:prefLabel "Data format or encoding"@en .
+
+rtype:reference-standard a skos:Concept ;
+    skos:broader rtype:specification ;
+    skos:definition "Defines concepts, requirements or mechanisms above any single interface or model: terminology standards, reference specifications, the MIMs."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "05" ;
+    skos:prefLabel "Reference standard"@en .
+
+rtype:software a skos:Concept ;
+    skos:definition "Something you install, deploy or run yourself."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "06" ;
+    skos:prefLabel "Software"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:platform a skos:Concept ;
+    skos:broader rtype:software ;
+    skos:definition "Runs underneath an LDT: brokers, databases, streaming, orchestration, identity and data platforms."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "07" ;
+    skos:prefLabel "Platform or infrastructure"@en .
+
+rtype:connector a skos:Concept ;
+    skos:broader rtype:software ;
+    skos:definition "Moves or transforms data between systems: data-space connectors, ETL, mapping, change-data capture."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "08" ;
+    skos:prefLabel "Connector or data pipeline"@en .
+
+rtype:library a skos:Concept ;
+    skos:broader rtype:software ;
+    skos:definition "Code to build with: machine-learning, explainability, simulation and visualisation libraries."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "09" ;
+    skos:prefLabel "Developer library or framework"@en .
+
+rtype:application a skos:Concept ;
+    skos:broader rtype:software ;
+    skos:definition "Software people use directly: dashboards, 3D and simulation tools, analytics and MLOps tools."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "10" ;
+    skos:prefLabel "Application or tool"@en .
+
+rtype:service a skos:Concept ;
+    skos:definition "Something someone else runs that you use online, without installing it. Described as a dcat:DataService."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "11" ;
+    skos:prefLabel "Online service"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:test-bed a skos:Concept ;
+    skos:broader rtype:service ;
+    skos:definition "An online environment to try, test or validate something."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "12" ;
+    skos:prefLabel "Test bed or sandbox"@en .
+
+rtype:online-tool a skos:Concept ;
+    skos:broader rtype:service ;
+    skos:definition "A hosted tool or information portal used in the browser."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "13" ;
+    skos:prefLabel "Online tool or portal"@en .
+
+rtype:catalogue a skos:Concept ;
+    skos:definition "A curated collection of other resources. Described as a dcat:Catalog."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "14" ;
+    skos:prefLabel "Catalogue or collection"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:inventory a skos:Concept ;
+    skos:broader rtype:catalogue ;
+    skos:definition "A list of tools, use cases, materials or knowledge items to browse."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "15" ;
+    skos:prefLabel "Catalogue or inventory"@en .
+
+rtype:marketplace a skos:Concept ;
+    skos:broader rtype:catalogue ;
+    skos:definition "A catalogue of offerings that can be obtained or procured."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "16" ;
+    skos:prefLabel "Marketplace"@en .
+
+rtype:architecture a skos:Concept ;
+    skos:definition "A reference design to build to."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "17" ;
+    skos:prefLabel "Architecture or blueprint"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:reference-architecture a skos:Concept ;
+    skos:broader rtype:architecture ;
+    skos:definition "A structured architecture model with building blocks and their relations."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "18" ;
+    skos:prefLabel "Reference architecture"@en .
+
+rtype:blueprint a skos:Concept ;
+    skos:broader rtype:architecture ;
+    skos:definition "Design guidance and building blocks for a kind of system, such as a data space or an interoperable LDT."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "19" ;
+    skos:prefLabel "Blueprint"@en .
+
+rtype:trust-framework a skos:Concept ;
+    skos:broader rtype:architecture ;
+    skos:definition "Rules, roles and technical mechanisms that let parties trust each other when sharing data."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "20" ;
+    skos:prefLabel "Trust framework"@en .
+
+rtype:framework a skos:Concept ;
+    skos:definition "A structured approach you apply to your own situation."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "21" ;
+    skos:prefLabel "Framework or methodology"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:policy-framework a skos:Concept ;
+    skos:broader rtype:framework ;
+    skos:definition "A policy-level framework that sets principles and recommendations, such as the EIF."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "22" ;
+    skos:prefLabel "Policy or interoperability framework"@en .
+
+rtype:governance-model a skos:Concept ;
+    skos:broader rtype:framework ;
+    skos:definition "A model of roles, responsibilities or participation to adopt."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "23" ;
+    skos:prefLabel "Governance or participation model"@en .
+
+rtype:method a skos:Concept ;
+    skos:broader rtype:framework ;
+    skos:definition "A step-by-step method, a canvas to work through, or a typology to position yourself."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "24" ;
+    skos:prefLabel "Methodology, canvas or typology"@en .
+
+rtype:guidance a skos:Concept ;
+    skos:definition "Practical advice to follow."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "25" ;
+    skos:prefLabel "Guidance"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:guideline a skos:Concept ;
+    skos:broader rtype:guidance ;
+    skos:definition "Recommendations or requirements on a specific topic, such as accessibility, eco-design or AI rules."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "26" ;
+    skos:prefLabel "Guideline"@en .
+
+rtype:handbook a skos:Concept ;
+    skos:broader rtype:guidance ;
+    skos:definition "A longer practical guide or collection of solutions to work from."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "27" ;
+    skos:prefLabel "Handbook, guide or booklet"@en .
+
+rtype:rulebook a skos:Concept ;
+    skos:broader rtype:guidance ;
+    skos:definition "Agreed rules for participants in a scheme or ecosystem."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "28" ;
+    skos:prefLabel "Rulebook or code of practice"@en .
+
+rtype:assessment a skos:Concept ;
+    skos:definition "Something you fill in, run or measure yourself against."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "29" ;
+    skos:prefLabel "Assessment or test"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:self-assessment a skos:Concept ;
+    skos:broader rtype:assessment ;
+    skos:definition "A questionnaire, diagnostic or checker to assess your own situation."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "30" ;
+    skos:prefLabel "Self-assessment or checklist"@en .
+
+rtype:conformance-test a skos:Concept ;
+    skos:broader rtype:assessment ;
+    skos:definition "Tests that check whether an implementation conforms to a specification."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "31" ;
+    skos:prefLabel "Conformance test suite"@en .
+
+rtype:evidence a skos:Concept ;
+    skos:definition "Material you read to understand a topic or to learn from others."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "32" ;
+    skos:prefLabel "Report or study"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:report a skos:Concept ;
+    skos:broader rtype:evidence ;
+    skos:definition "A report, study, note or analysis."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "33" ;
+    skos:prefLabel "Report or study"@en .
+
+rtype:article a skos:Concept ;
+    skos:broader rtype:evidence ;
+    skos:definition "A scientific article that went through peer review."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "34" ;
+    skos:prefLabel "Peer-reviewed article"@en .
+
+rtype:declaration a skos:Concept ;
+    skos:broader rtype:evidence ;
+    skos:definition "A public commitment or position."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "35" ;
+    skos:prefLabel "Declaration or position paper"@en .
+
+rtype:project a skos:Concept ;
+    skos:broader rtype:evidence ;
+    skos:definition "A project or initiative whose outputs and lessons are relevant."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "36" ;
+    skos:prefLabel "Project or initiative"@en .
+
+rtype:learning a skos:Concept ;
+    skos:definition "Material designed for learning."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "37" ;
+    skos:prefLabel "Learning material"@en ;
+    skos:topConceptOf <https://knowledgehub.ldt4ssc.eu/id/resource-kind> .
+
+rtype:course a skos:Concept ;
+    skos:broader rtype:learning ;
+    skos:definition "A course or online learning module."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "38" ;
+    skos:prefLabel "Course or e-learning"@en .
+
+rtype:workshop a skos:Concept ;
+    skos:broader rtype:learning ;
+    skos:definition "A ready-to-run workshop format."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "39" ;
+    skos:prefLabel "Workshop format"@en .
+
+rtype:faq a skos:Concept ;
+    skos:broader rtype:learning ;
+    skos:definition "A set of questions and answers on a topic."@en ;
+    skos:inScheme <https://knowledgehub.ldt4ssc.eu/id/resource-kind> ;
+    skos:notation "40" ;
+    skos:prefLabel "Questions and answers"@en .
+
+<https://knowledgehub.ldt4ssc.eu/id/resource-kind> a skos:ConceptScheme ;
+    dcterms:description "What kind of thing a resource is, in plain words: a specification, software, an online service, a catalogue, an architecture, a framework, guidance, an assessment, evidence or learning material. It sits beside the EIRA resource type, which stays the formal type."@en ;
+    dcterms:publisher agent:ldt4ssc ;
+    dcterms:title "Resource kind"@en ;
+    skos:hasTopConcept rtype:specification,
+        rtype:software,
+        rtype:service,
+        rtype:catalogue,
+        rtype:architecture,
+        rtype:framework,
+        rtype:guidance,
+        rtype:assessment,
+        rtype:evidence,
+        rtype:learning .

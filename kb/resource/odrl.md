@@ -9,7 +9,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:w3c]
 dcat:landingPage: https://www.w3.org/TR/odrl-model/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, bb:access-and-usage-policies-enforcement, mim:mim3, mim:mim4]
+dcat:theme: [rtype:data-model, ws:ws1, bb:access-and-usage-policies-enforcement, mim:mim3, mim:mim4]
 ---
 
 - Specification (Vocabulary and expression): <https://www.w3.org/TR/odrl-vocab/>

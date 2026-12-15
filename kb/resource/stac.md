@@ -10,7 +10,7 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:radiant-earth]
 dcat:landingPage: https://stacspec.org/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:data-services-and-offerings-descriptions]
+dcat:theme: [rtype:interface-standard, ws:ws2, ws:ws3, bb:data-services-and-offerings-descriptions]
 ---
 
 - Specification: <https://github.com/radiantearth/stac-spec>

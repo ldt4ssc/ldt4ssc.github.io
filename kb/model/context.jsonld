@@ -31,6 +31,7 @@
     "bb": "https://knowledgehub.ldt4ssc.eu/id/building-block/",
     "mim": "https://knowledgehub.ldt4ssc.eu/id/mim/",
     "stage": "https://knowledgehub.ldt4ssc.eu/id/stage/",
+    "rtype": "https://knowledgehub.ldt4ssc.eu/id/resource-kind/",
     "utype": "https://knowledgehub.ldt4ssc.eu/id/update-type/",
     "place": "https://knowledgehub.ldt4ssc.eu/id/place/",
     "comp": "https://knowledgehub.ldt4ssc.eu/id/component/",

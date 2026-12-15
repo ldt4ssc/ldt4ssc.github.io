@@ -8,7 +8,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:openjs]
 dcat:landingPage: https://kepler.gl/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation, mim:mim7, mim:mim8]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:visualisation, mim:mim7, mim:mim8]
 dcterms:requires: [res:deck-gl]
 doap:repository: https://github.com/keplergl/kepler.gl
 ---

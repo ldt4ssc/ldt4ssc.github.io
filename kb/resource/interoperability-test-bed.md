@@ -10,6 +10,6 @@ dcterms:type: eira:ConformanceTestingApplicationService
 dcterms:publisher: [agent:european-commission]
 dcat:landingPage: https://www.itb.ec.europa.eu/docs/itb-ou/latest/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:technical]
+dcat:theme: [rtype:test-bed, ws:ws1, ws:ws2, bb:technical]
 doap:repository: https://github.com/ISAITB/gitb
 ---

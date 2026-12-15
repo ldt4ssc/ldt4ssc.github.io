@@ -14,7 +14,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:itu]
 dcat:landingPage: https://www.itu.int/epublications/en/publication/no-one-left-behind-in-the-citiverse-a-blueprint-for-accessible-ai-powered-virtual-worlds
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws3, bb:responsible-digital-practices]
+dcat:theme: [rtype:report, ws:ws3, bb:responsible-digital-practices]
+ldt4ssc:stage: [stage:explore, stage:validate, stage:define]
 ---
 
 Pilots can use this resource and framework to embed accessibility by-design in their project that includes citiverse components.

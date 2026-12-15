@@ -8,7 +8,7 @@ dcterms:type: eira:ApplicationPresentationEnablersGrouping
 dcterms:publisher: [agent:babylonjs]
 dcat:landingPage: https://www.babylonjs.com/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:visualisation, mim:mim1]
+dcat:theme: [rtype:library, ws:ws2, ws:ws3, bb:visualisation, mim:mim1]
 dcterms:conformsTo: [res:webxr, res:gltf]
 doap:repository: https://github.com/babylonjs
 ---

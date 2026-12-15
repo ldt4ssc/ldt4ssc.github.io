@@ -7,7 +7,7 @@ dcterms:type: eira:DigitalWorkplaceApplicationComponent
 dcterms:publisher: [agent:jitsi]
 dcat:landingPage: https://jitsi.github.io/handbook/docs/devops-guide/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws2, ws:ws3, bb:decision-making]
+dcat:theme: [rtype:application, ws:ws2, ws:ws3, bb:decision-making]
 doap:repository: https://github.com/jitsi/jitsi-meet
 ---
 

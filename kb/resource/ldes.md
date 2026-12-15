@@ -10,7 +10,7 @@ dcterms:type: eira:LinkedDataEventStreamRepresentation
 dcterms:publisher: [agent:semic]
 dcat:landingPage: https://semiceu.github.io/LinkedDataEventStreams/
 dcterms:audience: [aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, bb:provenance-traceability-and-observability]
+dcat:theme: [rtype:interface-standard, ws:ws1, ws:ws2, bb:provenance-traceability-and-observability]
 dcterms:requires: [res:rdf]
 doap:repository: https://github.com/SEMICeu/LinkedDataEventStreams
 ---

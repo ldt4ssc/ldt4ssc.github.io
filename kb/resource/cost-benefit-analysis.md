@@ -9,7 +9,8 @@ dcterms:type: eira:Non-bindingInstrumentRequirement
 dcterms:publisher: [agent:cerema]
 dcat:landingPage: https://cerema.app.box.com/s/po7lz1x3gxjo7kuvqh9h4n2w9yaiffbh
 dcterms:audience: [aud:non-technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3, bb:business-model]
+dcat:theme: [rtype:guideline, ws:ws1, ws:ws2, ws:ws3, bb:business-model]
+ldt4ssc:stage: [stage:explore, stage:implement]
 ---
 
 Pilots should use it to calculate and report economic, social and environmental benefits for PD5.

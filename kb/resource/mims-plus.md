@@ -9,7 +9,8 @@ dcterms:type: eira:InteroperabilitySpecificationContract
 dcterms:publisher: [agent:oasc]
 dcat:landingPage: https://mims.oascities.org/
 dcterms:audience: [aud:non-technical, aud:technical]
-dcat:theme: [ws:ws1, ws:ws2, ws:ws3]
+dcat:theme: [rtype:reference-standard, ws:ws1, ws:ws2, ws:ws3]
+ldt4ssc:stage: [stage:validate, stage:define, stage:implement]
 ---
 
 Pilots must engage with at least the 5 foundation MIMs.
