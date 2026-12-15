@@ -306,9 +306,20 @@ def fetch_yaml_overlay(pilot: dict, github_token: str, gitlab_token: str) -> dic
 # ---------------------------------------------------------------------------
 
 def _strip_markdown(text: str) -> str:
-    text = re.sub(r"^#+\s*", "", text, flags=re.MULTILINE)
+    # Emphasis first, so a heading typed inside bold ("**### Title**") loses its "#" too.
     text = re.sub(r"[*_`\[\]]", "", text)
+    text = re.sub(r"^[ \t]*#+\s*", "", text, flags=re.MULTILINE)
     return text.strip()
+
+
+def _related(fm: dict) -> dict:
+    """The update's related links and event, for the index, so the pilot page can show them."""
+    out = {}
+    if fm.get("related_assets"):
+        out["related_assets"] = list(fm["related_assets"])
+    if fm.get("related_event"):
+        out["related_event"] = dict(fm["related_event"])
+    return out
 
 
 def _parse_front_matter(content: str) -> tuple[dict, str]:
@@ -410,6 +421,7 @@ def fetch_updates(
             "type": fm.get("type", ""),
             "work_strand": pilot["work_strand"],
             "source": "repository",
+            **_related(fm),
         })
         ok += 1
 
@@ -487,6 +499,7 @@ def fetch_discussions(token: str) -> tuple[str, str, list[dict]]:
 
 def parse_form(body: str) -> dict[str, str]:
     """Read the answers of a form-based Discussion: each answer sits under '### <label>'."""
+    body = body.replace("\r\n", "\n")
     found = []
     for label in FORM_LABELS:
         matches = list(re.finditer(rf"^###\s+{re.escape(label)}\s*$", body, flags=re.MULTILINE))
@@ -502,6 +515,11 @@ def parse_form(body: str) -> dict[str, str]:
         value = body[end:stop].strip()
         answers[label] = "" if value == "_No response_" else value
     return answers
+
+
+def _tidy_text(text: str) -> str:
+    """Unwrap a heading typed inside bold or italics ("**### Title**"), which Markdown shows with its "#"."""
+    return re.sub(r"^[ \t]*(\*\*|__|\*|_)(#{1,6})[ \t]+(.+?)[ \t]*\1[ \t]*$", r"\2 \3", text, flags=re.MULTILINE)
 
 
 def _slug(text: str) -> str:
@@ -550,7 +568,7 @@ def discussion_to_update(d: dict, pilots_by_name: dict[str, dict], token: str) -
     errors = _validate_fm(fm, token)
     if errors:
         return pilot, fm, "", "validation failed: " + "; ".join(errors)
-    return pilot, fm, form.get("Update", "").strip(), ""
+    return pilot, fm, _tidy_text(form.get("Update", "").strip()), ""
 
 
 def _index_entry(pilot: dict, fm: dict, slug: str, text: str) -> dict:
@@ -568,6 +586,7 @@ def _index_entry(pilot: dict, fm: dict, slug: str, text: str) -> dict:
         "topics": [],
         "type": fm.get("type", ""),
         "work_strand": pilot["work_strand"],
+        **_related(fm),
     }
 
 

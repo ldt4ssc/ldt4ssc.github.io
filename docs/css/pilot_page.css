@@ -218,6 +218,35 @@
   text-decoration: underline;
 }
 
+/* Event and related links, under the update text */
+.modal-links {
+  border-top: 1px solid #e0e0e0;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.modal-links p {
+  margin: 0 0 0.3rem;
+}
+
+.modal-links ul {
+  margin: 0 0 0.3rem;
+  padding-left: 1.2rem;
+}
+
+.modal-links a {
+  color: #1976d2;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.modal-links a:hover {
+  text-decoration: underline;
+}
+
 /* ---- Tag chips on cards ---- */
 .update-tag-row {
   display: flex;

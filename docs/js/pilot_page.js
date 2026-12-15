@@ -632,6 +632,8 @@ async function openUpdateModal(entry, base) {
   panel.appendChild(closeBtn);
   panel.appendChild(header);
   panel.appendChild(bodyDiv);
+  const links = relatedLinks(entry);
+  if (links) panel.appendChild(links);
   if (entry.discussion) {
     const comments = document.createElement("div");
     comments.className = "modal-comments";
@@ -664,6 +666,48 @@ async function openUpdateModal(entry, base) {
 
   closeBtn.addEventListener("click", closeModal);
   backdrop.addEventListener("click", closeModal);
+}
+
+// The update's event and related links, from its front matter (copied into the index by the aggregator).
+function relatedLinks(entry) {
+  const isWeb = url => /^https?:\/\//i.test(url || "");
+  const link = (url, text) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.textContent = text || url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    return a;
+  };
+  const event = entry.related_event || {};
+  const assets = (entry.related_assets || []).filter(isWeb);
+  if (!event.name && !isWeb(event.url) && !assets.length) return null;
+
+  const box = document.createElement("div");
+  box.className = "modal-links";
+  if (event.name || isWeb(event.url)) {
+    const p = document.createElement("p");
+    const label = document.createElement("strong");
+    label.textContent = "Event: ";
+    p.appendChild(label);
+    if (isWeb(event.url)) p.appendChild(link(event.url, event.name));
+    else p.appendChild(document.createTextNode(event.name));
+    if (event.location) p.appendChild(document.createTextNode(" · " + event.location));
+    box.appendChild(p);
+  }
+  if (assets.length) {
+    const label = document.createElement("p");
+    label.innerHTML = "<strong>Links</strong>";
+    box.appendChild(label);
+    const ul = document.createElement("ul");
+    assets.forEach(url => {
+      const li = document.createElement("li");
+      li.appendChild(link(url));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  return box;
 }
 
 function closeModal() {
