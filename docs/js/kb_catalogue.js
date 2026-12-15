@@ -45,8 +45,11 @@
     SINGLE.forEach(k => { state[k] = params.get(k) || ""; });
     let shown = PAGE;
 
+    // A label that takes the width of its bold self from the start, so a chip, step or switch that turns bold once
+    // chosen keeps its size, and nothing after it moves.
+    const steady = text => `<span class="kb-steady" data-text="${esc(text)}">${esc(text)}</span>`;
     const chip = (key, id, text, extra = "", lead = "", tail = "") =>
-      `<button type="button" class="kb-chip" data-f="${key}" data-v="${esc(id)}"${extra}>${lead}${esc(text)}<small>${count(key)[id] || 0}</small>${tail}</button>`;
+      `<button type="button" class="kb-chip" data-f="${key}" data-v="${esc(id)}"${extra}>${lead}${steady(text)}<small>${count(key)[id] || 0}</small>${tail}</button>`;
     const chips = (key, ids, label = id => D.label(id)) => ids.map(id =>
       key === "layer" ? chip(key, id, label(id), ` style="--kb-c:var(--kb-hlc-${slug(id)})"`) :
       // MIMs in the colours of the dots on the cards, with their full name on hover.
@@ -112,7 +115,7 @@
     // resources have stages, so that a handful (the technical stages are still being confirmed) does not mislead.
     const stageBar = all.filter(r => (r.st || []).length).length >= all.length / 4 ? `<div class="kb-filter"><span class="kb-filter__label">Stage</span>
       <div class="kb-stepbar" role="group" aria-label="Methodology stage">${D.stages.map(s =>
-        `<button type="button" class="kb-stage" data-f="st" data-v="${s}" style="--kb-c:var(--kb-${slug(s)})">${esc(D.label(s))}<small>${count("st")[s] || 0}</small></button>`).join("")}</div></div>` : "";
+        `<button type="button" class="kb-stage" data-f="st" data-v="${s}" style="--kb-c:var(--kb-${slug(s)})">${steady(D.label(s))}<small>${count("st")[s] || 0}</small></button>`).join("")}</div></div>` : "";
 
     const bbOpts = D.pillars.map(p => {
       const ids = byLabel(present("bb").filter(b => b === p || (D.bb[b] && D.bb[b].pillar === p)));
@@ -136,7 +139,7 @@
       <div class="kb-ntboard__cross">${tile(CROSS, "Cross-cutting: across pillars")}</div></div>` : "";
     const srcSwitch = nt ? `<div class="kb-filter kb-filter--inline"><span class="kb-filter__label">From</span><div class="kb-seg" role="group">
       ${[["", "All"], ["ldt4ssc", "LDT4SSC"], ["eco", "The ecosystem"]].map(([v, t]) =>
-        `<button type="button" class="kb-seg__btn" data-f="src" data-v="${v}">${t}${v ? `<small>${count("src")[v] || 0}</small>` : ""}</button>`).join("")}</div></div>` : "";
+        `<button type="button" class="kb-seg__btn" data-f="src" data-v="${v}">${steady(t)}${v ? `<small>${count("src")[v] || 0}</small>` : ""}</button>`).join("")}</div></div>` : "";
 
     el.innerHTML = `<div class="kb-cat${nt ? " kb-cat--nt" : ""}">
       ${board}

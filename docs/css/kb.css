@@ -40,6 +40,11 @@
 .md-typeset .kb-chip:hover, .md-typeset .kb-chip:focus-visible { border-color: var(--md-accent-fg-color); }
 .md-typeset .kb-chip[aria-pressed="true"] { background: var(--kb-c, var(--md-primary-fg-color)); border-color: var(--md-default-fg-color--light); font-weight: 700; }
 .md-typeset .kb-chip--sm { font-size: .58rem; }
+/* Labels that keep their bold width: a hidden bold copy under the label sets its width, so turning bold moves
+   nothing. Counts stay regular. */
+.md-typeset .kb-steady { display: inline-flex; flex-direction: column; }
+.md-typeset .kb-steady::after { content: attr(data-text); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; user-select: none; pointer-events: none; }
+.md-typeset .kb-chip small, .md-typeset .kb-stage small, .md-typeset .kb-seg__btn small { font-weight: 400; }
 .kb-select { display: inline-flex; flex-direction: column; gap: .15rem; font-size: .6rem; color: var(--md-default-fg-color--light); min-width: 0; }
 .kb-select select, .kb-search { font: inherit; font-size: .68rem; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem; padding: .3em .45em; max-width: 100%; }
 .kb-select--inline { flex-direction: row; align-items: center; gap: .5em; }
