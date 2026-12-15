@@ -7,7 +7,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 08:46:13 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 14:49:50 +0000</lastBuildDate>
     <item>
       <title>MUNICIPAL Project Kick-Off in Murcia</title>
       <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-08-07-municipal-kickoff</link>
@@ -81,6 +81,38 @@ These early outputs establish a starting point for organisi</description>
       <description>Through our November bi-weekly technical working sessions between capillar IT and Mines Paris — PSL, we have defined the H3 Spatial Smart Mesh Proof-of-Concept (POC) architecture and the spatial-tempo</description>
       <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-11-19-h3-smart-mesh-poc-and-dynamic-granularity-framework</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>CIVIC TWIN LAB – Workshop to Refine Ingolstadt’s Local Digital Twin</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/civictwinlab/#update=2026-12-11-workshop-update</link>
+      <description>On 2 and 3 December 2026, a workshop was held as part of the CIVIC TWIN LAB project, bringing together representatives from the City of Ingolstadt’s departments for Statistics, Climate Protection, Fir</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/civictwinlab/#update=2026-12-11-workshop-update</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>PERFORM completes its M3 deliverables and enters the Define phase</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-12-14-m3-deliverables-and-define-phase</link>
+      <description>PERFORM has reached another milestone with the submission of two key deliverables: PD3 - Pilot Scope and Architecture and PD5 - Communication, Dissemination and Exploitation.
+
+PD3 defines the technica</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-12-14-m3-deliverables-and-define-phase</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>MUNICIPAL reaches M8</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-reaches-m8</link>
+      <description>MUNICIPAL Pilot: Progress &amp; Key Achievements
+MUNICIPAL has entered its 8th month (M8), marking steady progress towards the federated interconnection of the Local Digital Twins (LDTs) of Murcia and Nic</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-reaches-m8</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>MUNICIPAL participates at the Smart City Expo World Congress</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-participates-at-the-smart-city-expo-world-congress</link>
+      <description>MUNICIPAL at the Smart City Expo World Congress
+On 3 November 2026, MUNICIPAL participated in the LDT4SSC session “Local Digital Twins in Action: Early Results from LDT4SSC Pilots” at the Smart City E</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-participates-at-the-smart-city-expo-world-congress</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>

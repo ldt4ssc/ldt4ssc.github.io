@@ -1286,7 +1286,11 @@ class Site:
         parts += [f"<span>{esc(meta.get('date') or e.get('date', ''))}</span>", f"<span markdown>{pilot_md}</span>"]
         if authors:
             parts.append(f"<span>{esc(authors)}</span>")
-        out = ['<p class="kb-updmeta kb-meta" markdown>' + " ".join(parts) + "</p>\n", markdown.strip() + "\n", "---\n"]
+        out = ['<p class="kb-updmeta kb-meta" markdown>' + " ".join(parts) + "</p>\n", markdown.strip() + "\n"]
+        links = self.update_links(meta, e)
+        if links:
+            out.append(links)
+        out.append("---\n")
         if e.get("discussion"):
             url = e.get("discussion_url") or f"https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/{e['discussion']}"
             out.append(f'<div class="kb-comments kb-meta" data-discussion="{int(e["discussion"])}" markdown>\n\n'
@@ -1295,6 +1299,25 @@ class Site:
         out.append(f'<p class="kb-meta kb-updback" markdown>[:octicons-arrow-left-24: {esc(e.get("pilot_name") or short)}]({rel(here, back)}) · '
                    f"[All updates]({rel(here, 'journey/feed.md')})</p>\n")
         return "\n".join(out)
+
+    @staticmethod
+    def update_links(meta: dict, e: dict) -> str:
+        """The update's event and related links (related_event, related_assets in its front matter), under its text."""
+        web = lambda url: isinstance(url, str) and re.match(r"https?://\S+$", url)
+        event = meta.get("related_event") or e.get("related_event") or {}
+        assets = [u for u in meta.get("related_assets") or e.get("related_assets") or [] if web(u)]
+        lines = []
+        if isinstance(event, dict) and (event.get("name") or web(event.get("url"))):
+            name = esc(event.get("name") or event["url"])
+            line = f"**Event:** [{name}](<{event['url']}>)" if web(event.get("url")) else f"**Event:** {name}"
+            if event.get("location"):
+                line += f" · {esc(event['location'])}"
+            lines.append(line + "\n")
+        if assets:
+            lines.append("**Links**\n\n" + "".join(f"- <{u}>\n" for u in assets))
+        if not lines:
+            return ""
+        return '<div class="kb-updlinks" markdown>\n\n' + "\n".join(lines) + "\n</div>\n"
 
     def expand_markers(self, markdown: str, here: str) -> str:
         def repl(m):

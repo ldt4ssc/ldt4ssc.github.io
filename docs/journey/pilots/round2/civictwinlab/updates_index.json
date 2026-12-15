@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "authors": [
+      {
+        "name": "Kathleen Michl",
+        "organisation": "City of Ingolstadt"
+      }
+    ],
+    "date": "2026-12-11",
+    "pilot_name": "CivicTwinLab",
+    "pilot_page_url": "../journey/pilots/round2/civictwinlab/",
+    "short_name": "civictwinlab",
+    "slug": "2026-12-11-workshop-update",
+    "summary": "On 2 and 3 December 2026, a workshop was held as part of the CIVIC TWIN LAB project, bringing together representatives from the City of Ingolstadt\u2019s departments for Statistics, Climate Protection, Fir",
+    "tags": [
+      "stakeholder-engagement",
+      "mobility",
+      "regional-coordination"
+    ],
+    "title": "CIVIC TWIN LAB \u2013 Workshop to Refine Ingolstadt\u2019s Local Digital Twin",
+    "topics": [],
+    "type": "event",
+    "work_strand": "WS2",
+    "source": "repository",
+    "related_event": {
+      "name": "CIVIC TWIN LAB \u2013 Workshop to Refine Ingolstadt\u2019s Local Digital Twin",
+      "location": "Ingolstadt, Germany",
+      "url": ""
+    },
+    "discussion": 16,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/16"
+  }
+]

@@ -88,7 +88,7 @@
   "round": "round1",
   "short_name": "eu-twinlink",
   "start_date": "2026-05-15",
-  "status": "EXPLORE",
+  "status": "IMPLEMENT",
   "use_cases": [
     {
       "id": "usecase:eu-twinlink-positive-energy-districts",

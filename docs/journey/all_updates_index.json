@@ -2,6 +2,122 @@
   {
     "authors": [
       {
+        "name": "Stamatis Diakakis",
+        "organisation": "MUNICIPAL"
+      }
+    ],
+    "date": "2026-12-15",
+    "pilot_name": "MUNICIPAL",
+    "pilot_page_url": "../journey/pilots/round1/municipal/",
+    "short_name": "municipal",
+    "slug": "2026-12-15-municipal-participates-at-the-smart-city-expo-world-congress",
+    "summary": "MUNICIPAL at the Smart City Expo World Congress\nOn 3 November 2026, MUNICIPAL participated in the LDT4SSC session \u201cLocal Digital Twins in Action: Early Results from LDT4SSC Pilots\u201d at the Smart City E",
+    "tags": [
+      "ldt4ssc",
+      "scewc-barcelona2026"
+    ],
+    "title": "MUNICIPAL participates at the Smart City Expo World Congress",
+    "topics": [],
+    "type": "event",
+    "work_strand": "WS1",
+    "related_assets": [
+      "https://lnkd.in/p/df2A8gJ7"
+    ],
+    "related_event": {
+      "name": "Smart City Expo World Congress",
+      "location": "Barcelona"
+    },
+    "source": "discussion",
+    "discussion": 19,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/19"
+  },
+  {
+    "authors": [
+      {
+        "name": "Stamatis Diakakis (Ubitech)",
+        "organisation": "MUNICIPAL"
+      }
+    ],
+    "date": "2026-12-15",
+    "pilot_name": "MUNICIPAL",
+    "pilot_page_url": "../journey/pilots/round1/municipal/",
+    "short_name": "municipal",
+    "slug": "2026-12-15-municipal-reaches-m8",
+    "summary": "MUNICIPAL Pilot: Progress & Key Achievements\nMUNICIPAL has entered its 8th month (M8), marking steady progress towards the federated interconnection of the Local Digital Twins (LDTs) of Murcia and Nic",
+    "tags": [],
+    "title": "MUNICIPAL reaches M8",
+    "topics": [],
+    "type": "general",
+    "work_strand": "WS1",
+    "source": "discussion",
+    "discussion": 18,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/18"
+  },
+  {
+    "authors": [
+      {
+        "name": "Jasna Veji\u0107",
+        "organisation": "AI-nergy"
+      },
+      {
+        "name": "Christos Papadopoulos",
+        "organisation": "Clockwork"
+      }
+    ],
+    "date": "2026-12-14",
+    "pilot_name": "PERFORM",
+    "pilot_page_url": "../journey/pilots/round2/perform/",
+    "short_name": "perform",
+    "slug": "2026-12-14-m3-deliverables-and-define-phase",
+    "summary": "PERFORM has reached another milestone with the submission of two key deliverables: PD3 - Pilot Scope and Architecture and PD5 - Communication, Dissemination and Exploitation.\n\nPD3 defines the technica",
+    "tags": [
+      "deliverables",
+      "architecture",
+      "interoperability",
+      "local-digital-twins"
+    ],
+    "title": "PERFORM completes its M3 deliverables and enters the Define phase",
+    "topics": [],
+    "type": "milestone",
+    "work_strand": "WS2",
+    "source": "repository",
+    "discussion": 17,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/17"
+  },
+  {
+    "authors": [
+      {
+        "name": "Kathleen Michl",
+        "organisation": "City of Ingolstadt"
+      }
+    ],
+    "date": "2026-12-11",
+    "pilot_name": "CivicTwinLab",
+    "pilot_page_url": "../journey/pilots/round2/civictwinlab/",
+    "short_name": "civictwinlab",
+    "slug": "2026-12-11-workshop-update",
+    "summary": "On 2 and 3 December 2026, a workshop was held as part of the CIVIC TWIN LAB project, bringing together representatives from the City of Ingolstadt\u2019s departments for Statistics, Climate Protection, Fir",
+    "tags": [
+      "stakeholder-engagement",
+      "mobility",
+      "regional-coordination"
+    ],
+    "title": "CIVIC TWIN LAB \u2013 Workshop to Refine Ingolstadt\u2019s Local Digital Twin",
+    "topics": [],
+    "type": "event",
+    "work_strand": "WS2",
+    "source": "repository",
+    "related_event": {
+      "name": "CIVIC TWIN LAB \u2013 Workshop to Refine Ingolstadt\u2019s Local Digital Twin",
+      "location": "Ingolstadt, Germany",
+      "url": ""
+    },
+    "discussion": 16,
+    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/16"
+  },
+  {
+    "authors": [
+      {
         "name": "Andr\u00e9s Juli\u00e1n",
         "organisation": "capillar IT"
       },
@@ -37,6 +153,10 @@
     "type": "general",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/architecture.md",
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/madrid-emt-and-open-data-catalog.md"
+    ],
     "discussion": 6,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/6"
   },
@@ -69,6 +189,11 @@
     "type": "event",
     "work_strand": "WS1",
     "source": "repository",
+    "related_event": {
+      "name": "LDT4SSC Needs Assessment Workshop for Pilots",
+      "location": "Online (LDT4SSC Consortium / ENoLL)",
+      "url": "https://knowledgehub.ldt4ssc.eu/"
+    },
     "discussion": 7,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/7"
   },
@@ -106,6 +231,10 @@
     "type": "milestone",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/architecture.md",
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/data-models/README.md"
+    ],
     "discussion": 8,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/8"
   },
@@ -168,6 +297,10 @@
     "type": "event",
     "work_strand": "WS2",
     "source": "repository",
+    "related_event": {
+      "name": "PERFORM Consortium Meeting in Naoussa",
+      "location": "Naoussa, Greece"
+    },
     "discussion": 13,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/13"
   },
@@ -204,6 +337,11 @@
     "type": "event",
     "work_strand": "WS1",
     "source": "repository",
+    "related_event": {
+      "name": "NeWG+ Madrid Operational Kick-Off at Mercamadrid",
+      "location": "Madrid, Spain",
+      "url": "https://knowledgehub.ldt4ssc.eu/journey/pilots/round2/newg/"
+    },
     "discussion": 9,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/9"
   },
@@ -237,6 +375,11 @@
     "type": "general",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/madrid-open-data-h3-smart-mesh.md",
+      "https://datos.madrid.es/dataset",
+      "https://gemelo.madrid.es/en/"
+    ],
     "discussion": 10,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/10"
   },
@@ -268,6 +411,10 @@
     "type": "event",
     "work_strand": "WS2",
     "source": "repository",
+    "related_event": {
+      "name": "PERFORM Online Kick-off Meeting",
+      "location": "Online"
+    },
     "discussion": 14,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/14"
   },
@@ -304,6 +451,10 @@
     "type": "milestone",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://gemelo.madrid.es/en/",
+      "https://codogno-digital-twin.netlify.app/"
+    ],
     "discussion": 11,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/11"
   },
@@ -331,6 +482,9 @@
     "type": "event",
     "work_strand": "WS1",
     "source": "repository",
+    "related_assets": [
+      "https://ubitech.eu/ubitech-awarded-ldt4ssc-cascading-grant-to-advance-cross-border-digital-twin-interconnection/"
+    ],
     "discussion": 5,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/5"
   }

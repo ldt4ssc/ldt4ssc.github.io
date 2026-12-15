@@ -192,6 +192,23 @@
   text-decoration: underline;
 }
 
+/* Event and related links, under the update text (scripts/kb/kbpages.py, update_page); the modal shows them too */
+.md-typeset .kb-updlinks {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.md-typeset .kb-updlinks p,
+.md-typeset .kb-updlinks ul {
+  margin: 0 0 0.3rem;
+}
+
+.md-typeset .kb-updlinks a {
+  word-break: break-all;
+}
+
 /* ---- Tag chips on cards ---- */
 .update-tag-row {
   display: flex;

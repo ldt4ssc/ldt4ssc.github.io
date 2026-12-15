@@ -90,7 +90,7 @@
   "schema_version": 1,
   "short_name": "municipal",
   "start_date": "2026-05-14",
-  "status": "EXPLORE",
+  "status": "IMPLEMENT",
   "use_cases": [
     {
       "id": "usecase:municipal-mobility",
