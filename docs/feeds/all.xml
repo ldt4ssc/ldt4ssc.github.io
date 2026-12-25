@@ -7,7 +7,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:52:14 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 22:19:41 +0000</lastBuildDate>
     <item>
       <title>MUNICIPAL Project Kick-Off in Murcia</title>
       <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-08-07-municipal-kickoff</link>
@@ -23,11 +23,34 @@
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>PERFORM launches with an online kick-off meeting</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-09-23-perform-online-kick-off-meeting</link>
+      <description>On 23 September 2026, PERFORM held its online kick-off meeting, bringing together 18 participants from all consortium partners. The meeting opened with a presentation by Spiros Vlachos from CLOCKWORK,</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-09-23-perform-online-kick-off-meeting</guid>
+      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Madrid Open Data catalog audit completed to power the multi-resolution H3 Smart Mesh</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-10-15-madrid-open-data-h3-smart-mesh-audit</link>
+      <description>We have completed a comprehensive technical audit and live stream verification of the Madrid Open Data Portal (datos.madrid.es), informo.madrid.es, and mc30.es across 131 catalog entries to map the re</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-10-15-madrid-open-data-h3-smart-mesh-audit</guid>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>NeWG+ Madrid operational kick-off with Mercamadrid, sector associations, and municipal areas</title>
       <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-10-18-mercamadrid-and-municipal-areas-kickoff</link>
       <description>We held the NeWG+ Madrid Operational Kick-Off bringing together Mercamadrid, wholesale and retail sector associations (AEMPM, ADEPESCA, COMAPES), and the five participating municipal areas of Ayuntami</description>
       <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-10-18-mercamadrid-and-municipal-areas-kickoff</guid>
       <pubDate>Sun, 18 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>PERFORM partners meet in Naoussa to advance pilot planning</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-10-19-perform-partners-meet-in-naoussa</link>
+      <description>On 19–20 October 2026, PERFORM partners met in Naoussa, Greece, to review the pilot scope, align technical activities and prepare the first project deliverables.
+
+Both Naoussa and Vila Franca de Xira </description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-10-19-perform-partners-meet-in-naoussa</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>PERFORM submits its first deliverables and completes its initial self-assessment</title>
@@ -46,6 +69,13 @@ These early outputs establish a starting point for organisi</description>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>NeWG+ participates in the LDT4SSC Pilots Needs Assessment Workshop</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-11-18-ldt4ssc-pilots-needs-assessment-workshop</link>
+      <description>Representatives of the NeWG+ consortium participated in the LDT4SSC Needs Assessment Workshop for Pilots organised across Work Strands 1, 2, and 3 to benchmark technical and non-technical building-blo</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-11-18-ldt4ssc-pilots-needs-assessment-workshop</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>H3 Smart Mesh POC architecture and dynamic spatial-temporal granularity framework defined with Mines Paris - PSL</title>
       <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/newg/#update=2026-11-19-h3-smart-mesh-poc-and-dynamic-granularity-framework</link>
       <description>Through our November bi-weekly technical working sessions between capillar IT and Mines Paris — PSL, we have defined the H3 Spatial Smart Mesh Proof-of-Concept (POC) architecture and the spatial-tempo</description>
@@ -58,6 +88,15 @@ These early outputs establish a starting point for organisi</description>
       <description>On 2 and 3 December 2026, a workshop was held as part of the CIVIC TWIN LAB project, bringing together representatives from the City of Ingolstadt’s departments for Statistics, Climate Protection, Fir</description>
       <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/civictwinlab/#update=2026-12-11-workshop-update</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>PERFORM completes its M3 deliverables and enters the Define phase</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-12-14-m3-deliverables-and-define-phase</link>
+      <description>PERFORM has reached another milestone with the submission of two key deliverables: PD3 - Pilot Scope and Architecture and PD5 - Communication, Dissemination and Exploitation.
+
+PD3 defines the technica</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-12-14-m3-deliverables-and-define-phase</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>MUNICIPAL reaches M8</title>
