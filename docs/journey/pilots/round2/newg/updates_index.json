@@ -47,43 +47,6 @@
   {
     "authors": [
       {
-        "name": "Andr\u00e9s Juli\u00e1n",
-        "organisation": "capillar IT"
-      },
-      {
-        "name": "Paula Callejas",
-        "organisation": "Ayuntamiento de Madrid - Pilot Coordination Support"
-      }
-    ],
-    "date": "2026-11-18",
-    "pilot_name": "NeWG+",
-    "pilot_page_url": "../journey/pilots/round2/newg/",
-    "short_name": "newg",
-    "slug": "2026-11-18-ldt4ssc-pilots-needs-assessment-workshop",
-    "summary": "Representatives of the NeWG+ consortium participated in the LDT4SSC Needs Assessment Workshop for Pilots organised across Work Strands 1, 2, and 3 to benchmark technical and non-technical building-blo",
-    "tags": [
-      "methodology",
-      "interoperability",
-      "data-spaces",
-      "capacity-building",
-      "peer-learning"
-    ],
-    "title": "NeWG+ participates in the LDT4SSC Pilots Needs Assessment Workshop",
-    "topics": [],
-    "type": "event",
-    "work_strand": "WS1",
-    "source": "repository",
-    "related_event": {
-      "name": "LDT4SSC Needs Assessment Workshop for Pilots",
-      "location": "Online (LDT4SSC Consortium / ENoLL)",
-      "url": "https://knowledgehub.ldt4ssc.eu/"
-    },
-    "discussion": 7,
-    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/7"
-  },
-  {
-    "authors": [
-      {
         "name": "Fernando \u00c1lvarez Garc\u00eda",
         "organisation": "Ayuntamiento de Madrid - Direcci\u00f3n General de la Oficina Digital (DGOD)"
       },
@@ -162,44 +125,6 @@
     },
     "discussion": 9,
     "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/9"
-  },
-  {
-    "authors": [
-      {
-        "name": "Andr\u00e9s Juli\u00e1n",
-        "organisation": "capillar IT"
-      },
-      {
-        "name": "Javier Esquillor",
-        "organisation": "capillar IT"
-      }
-    ],
-    "date": "2026-10-15",
-    "pilot_name": "NeWG+",
-    "pilot_page_url": "../journey/pilots/round2/newg/",
-    "short_name": "newg",
-    "slug": "2026-10-15-madrid-open-data-h3-smart-mesh-audit",
-    "summary": "We have completed a comprehensive technical audit and live stream verification of the Madrid Open Data Portal (datos.madrid.es), informo.madrid.es, and mc30.es across 131 catalog entries to map the re",
-    "tags": [
-      "smart-mesh",
-      "open-data",
-      "geospatial",
-      "mobility",
-      "green-it",
-      "h3"
-    ],
-    "title": "Madrid Open Data catalog audit completed to power the multi-resolution H3 Smart Mesh",
-    "topics": [],
-    "type": "general",
-    "work_strand": "WS1",
-    "source": "repository",
-    "related_assets": [
-      "https://github.com/Capillar-IT/ldt4ssc-newg/blob/main/docs/madrid-open-data-h3-smart-mesh.md",
-      "https://datos.madrid.es/dataset",
-      "https://gemelo.madrid.es/en/"
-    ],
-    "discussion": 10,
-    "discussion_url": "https://github.com/ldt4ssc/ldt4ssc.github.io/discussions/10"
   },
   {
     "authors": [

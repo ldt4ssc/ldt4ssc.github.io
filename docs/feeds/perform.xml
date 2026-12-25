@@ -8,23 +8,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 03:57:43 +0000</lastBuildDate>
-    <item>
-      <title>PERFORM launches with an online kick-off meeting</title>
-      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-09-23-perform-online-kick-off-meeting</link>
-      <description>On 23 September 2026, PERFORM held its online kick-off meeting, bringing together 18 participants from all consortium partners. The meeting opened with a presentation by Spiros Vlachos from CLOCKWORK,</description>
-      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-09-23-perform-online-kick-off-meeting</guid>
-      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>PERFORM partners meet in Naoussa to advance pilot planning</title>
-      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-10-19-perform-partners-meet-in-naoussa</link>
-      <description>On 19–20 October 2026, PERFORM partners met in Naoussa, Greece, to review the pilot scope, align technical activities and prepare the first project deliverables.
-
-Both Naoussa and Vila Franca de Xira </description>
-      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-10-19-perform-partners-meet-in-naoussa</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
+    <lastBuildDate>Fri, 25 Dec 2026 12:52:14 +0000</lastBuildDate>
     <item>
       <title>PERFORM submits its first deliverables and completes its initial self-assessment</title>
       <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-10-30-first-deliverables-and-self-assessment</link>
@@ -33,15 +17,6 @@ Both Naoussa and Vila Franca de Xira </description>
 These early outputs establish a starting point for organisi</description>
       <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-10-30-first-deliverables-and-self-assessment</guid>
       <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>PERFORM completes its M3 deliverables and enters the Define phase</title>
-      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-12-14-m3-deliverables-and-define-phase</link>
-      <description>PERFORM has reached another milestone with the submission of two key deliverables: PD3 - Pilot Scope and Architecture and PD5 - Communication, Dissemination and Exploitation.
-
-PD3 defines the technica</description>
-      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round2/perform/#update=2026-12-14-m3-deliverables-and-define-phase</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
