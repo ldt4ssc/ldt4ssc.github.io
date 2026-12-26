@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>MUNICIPAL — LDT4SSC Updates</title>
+    <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/</link>
+    <description>The MUNICIPAL pilot demonstrates a networked ecosystem of Local Digital Twins across energy, mobility, and public services by interconnecting the cities of Murcia and Nicosia. It leverages the SIMPL middleware to enable sovereign, cross-border sharing of data and AI-driven digital services.
+</description>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <generator>python-feedgen</generator>
+    <language>en</language>
+    <lastBuildDate>Sat, 26 Dec 2026 21:14:33 +0000</lastBuildDate>
+    <item>
+      <title>MUNICIPAL Project Kick-Off in Murcia</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-08-07-municipal-kickoff</link>
+      <description>The MUNICIPAL pilot project has officially launched following our kick-off meeting hosted by the City Council of Murcia on July 7th and 8th. The event brought together our consortium of seven partners</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-08-07-municipal-kickoff</guid>
+      <pubDate>Fri, 07 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>MUNICIPAL reaches M8</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-reaches-m8</link>
+      <description>MUNICIPAL Pilot: Progress &amp; Key Achievements
+MUNICIPAL has entered its 8th month (M8), marking steady progress towards the federated interconnection of the Local Digital Twins (LDTs) of Murcia and Nic</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-reaches-m8</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>MUNICIPAL participates at the Smart City Expo World Congress</title>
+      <link>https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-participates-at-the-smart-city-expo-world-congress</link>
+      <description>MUNICIPAL at the Smart City Expo World Congress
+On 3 November 2026, MUNICIPAL participated in the LDT4SSC session “Local Digital Twins in Action: Early Results from LDT4SSC Pilots” at the Smart City E</description>
+      <guid isPermaLink="false">https://knowledgehub.ldt4ssc.eu/../journey/pilots/round1/municipal/#update=2026-12-15-municipal-participates-at-the-smart-city-expo-world-congress</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
