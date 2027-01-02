@@ -1,0 +1,62 @@
+{
+  "composition": "City of Ingolstadt, Baral Geohaus - Geoconsulting AG, City of Zagreb",
+  "consortium": [
+    {
+      "country_code": "DE",
+      "name": "Baral Geohaus-Consulting AG",
+      "role": "Pilot lead and technology partner",
+      "website": "https://www.baral-geohaus.de/"
+    },
+    {
+      "country_code": "DE",
+      "name": "City of Ingolstadt",
+      "role": "Public authority and pilot city",
+      "website": "https://www.ingolstadt.de/"
+    },
+    {
+      "country_code": "HR",
+      "name": "City of Zagreb",
+      "role": "Public authority and pilot city",
+      "website": "https://www.zagreb.hr/"
+    }
+  ],
+  "contact": {
+    "email": "wolfgang.hanle@baral-geohaus.de",
+    "name": "Wolfgang Hanle",
+    "organisation": "Baral Geohaus-Consulting AG"
+  },
+  "description": "CivicTwinLab develops interoperable Local Digital Twins for Ingolstadt and Zagreb, integrating fragmented urban data to address climate resilience, disaster management and urban-planning challenges. The pilot enables transparent, data-driven decision-making for public administrations, emergency services and citizens.",
+  "end_date": "2028-02-29",
+  "external_page_url": "../journey/pilots/round2/civictwinlab/",
+  "focus_areas": [
+    "climate-resilience",
+    "disaster-management",
+    "urban planning"
+  ],
+  "github_usernames": [
+    "jp-baral"
+  ],
+  "locations": [
+    {
+      "city": "Ingolstadt",
+      "country": "Germany",
+      "country_code": "DE"
+    },
+    {
+      "city": "Zagreb",
+      "country": "Croatia",
+      "country_code": "HR"
+    }
+  ],
+  "name": "CivicTwinLab",
+  "pilot_id": "civictwinlab",
+  "pilot_page_url": "../journey/pilots/round2/civictwinlab/",
+  "provider": "github",
+  "repository_url": "https://github.com/baral-ag/LDT4SSC_CivicTwinLab",
+  "round": "round2",
+  "schema_version": 1,
+  "short_name": "civictwinlab",
+  "start_date": "2026-08-31",
+  "status": "EXPLORE",
+  "work_strand": "WS2"
+}
